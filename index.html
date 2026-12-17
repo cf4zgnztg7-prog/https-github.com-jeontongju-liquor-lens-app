@@ -3764,6 +3764,8 @@
         if (has('벤네비스', 'bennevis', 'nevis')) return db.ib_carn_mor_ben_nevis_10;
         return db.ib_carn_mor;
       }
+      if (has('prideofislay', '프라이드오브아일레이') && has('thompson', 'thompsonbros', 'dornoch', 'bunnahabhain', 'islay')) return db.ib_thompson_bros;
+      if (has('sutherland') && has('clynelish', '크라이넬리쉬')) return db.ib_sutherland_clynelish_8 || db.clynelish_14;
       if (has('smws', '스코치몰트위스키소사이어티')) return db.ib_smws;
       if (has('케이든헤드', 'cadenhead')) return db.ib_cadenhead;
       if (has('헌터랭', 'hunterlaing', 'omc')) return db.ib_hunter_laing;
@@ -3773,6 +3775,7 @@
       if (has('블랙애더', 'blackadder', 'rawcask')) return db.ib_blackadder;
       if (has('던컨테일러', 'duncantaylor', '옥타브')) return db.ib_duncan_taylor;
       if (has('위미스', 'wemyss')) return db.ib_wemyss;
+      if (has('톰슨브라더스', 'thompsonbros', 'thompson', '도녹', 'dornoch')) return db.ib_thompson_bros;
       if (has('아델피', 'adelphi')) return db.ib_adelphi;
       if (has('엘릭서', 'elixir', 'smos')) return db.ib_elixir_smos;
       if (has('벨리에', 'velier', '카로니', 'caroni')) return db.ib_velier;
@@ -3784,7 +3787,25 @@
       return String(rawText || '')
         .replace(/clvnelish|ciynelish|clynellsh|clynelsh/gi, 'clynelish')
         .replace(/signatorv|signat0ry|signatry/gi, 'signatory')
-        .replace(/disti11ery|distiilery/gi, 'distillery');
+        .replace(/disti11ery|distiilery/gi, 'distillery')
+        .replace(/sar ak|sarak/gi, 'sarak')
+        .replace(/g0ld|go1d/gi, 'gold')
+        .replace(/보해양조/g, '보해');
+    }
+
+    function matchDomesticLabel(rawText) {
+      if (!rawText) return null;
+      const q = normalizeOcrLiquorText(rawText).toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+      const db = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, LENS_DATABASE);
+      const has = (...tokens) => tokens.some(token => q.includes(token));
+
+      if (has('사락골드', 'sarakgold', '골드에디션', 'goldedition') || (has('사락', 'sarak', '보해') && has('골드', 'gold', '한정', 'limited', '리미티드'))) {
+        return db.sarak_gold || LENS_DATABASE.sarak_gold;
+      }
+      if (has('사락', 'sarak') || (has('보해') && has('33', '오크', 'oak'))) {
+        return db.sarak || LENS_DATABASE.sarak;
+      }
+      return null;
     }
 
     // 🌐 전 세계 모든 술 온디맨드 AI 소믈리에 엔진 (Global Dynamic Inference)
@@ -4315,9 +4336,9 @@
           // 저해상도 사진에서도 SIGNATORY / VINTAGE / CLYNELISH 획을 보존하기 위한 패스다.
           const labelCanvas = document.createElement('canvas');
           const labelX = Math.round(testImg.width * 0.16);
-          const labelY = Math.round(testImg.height * 0.28);
+          const labelY = Math.round(testImg.height * 0.20);
           const labelW = Math.round(testImg.width * 0.68);
-          const labelH = Math.round(testImg.height * 0.45);
+          const labelH = Math.round(testImg.height * 0.60);
           labelCanvas.width = 1200;
           labelCanvas.height = 900;
           const labelCtx = labelCanvas.getContext('2d');
@@ -4386,7 +4407,10 @@
                 console.log(`Tesseract ${input.label} Recognized Text:`, text);
               }
               // 브랜드 식별자가 이미 확보되면 추가 패스를 중단해 모바일 메모리를 절약
-              if (/clynelish|clvnelish|signator|vintage|macallan|gordon|mortlach|caol|smws|cadenhead|wemyss|blackadder|whisky|whiskey|distillery|singlemalt|위스키|크라이넬|시그나토리|독립병입/i.test(text)) break;
+              const hasDistillery = /clynelish|clvnelish|bunnahabhain|mortlach|caol|크라이넬|부나하벤/i.test(text);
+              const hasBottler = /signator|gordon|macphail|smws|cadenhead|wemyss|blackadder|thompson|dornoch|prideofislay|sutherland|독립병입/i.test(text);
+              // 증류소명만 읽힌 상태에서는 중단하지 않아 병입사/제품명 패스를 계속 탐색한다.
+              if ((hasDistillery && hasBottler) || /thompson|dornoch|prideofislay|sutherland|signator|sarak|사락|보해|gold|골드/i.test(text)) break;
             } catch (tessErr) {
               console.warn(`Tesseract ${input.label} note:`, tessErr);
               // 한국어 학습 데이터가 아직 캐시되지 않은 첫 실행에서도 영어 라벨은 계속 판독
@@ -4424,7 +4448,7 @@
       let matchedByLabel = null;
       if (detectedText && detectedText.length >= 2) {
           detectedText = normalizeOcrLiquorText(detectedText);
-          const ocrCandidate = matchIndependentBottling(detectedText) || matchLiquorKnowledge(detectedText);
+          const ocrCandidate = matchDomesticLabel(detectedText) || matchIndependentBottling(detectedText) || matchLiquorKnowledge(detectedText);
           if (hasReliableOcrEvidence(detectedText, ocrCandidate)) matchedByLabel = ocrCandidate;
       }
 

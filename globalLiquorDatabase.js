@@ -3624,5 +3624,30 @@ window.GLOBAL_LIQUOR_DATABASE = {
     sweet: "4/5", sour: "3/5", body: "4/5", scent: "5/5",
     foods: ["소고기 찹스테이크", "하몽 멜론", "모듬 치즈"],
     keywords: ["카른모어", "카른모어벤네비스", "carn mor", "carn mor ben nevis", "벤네비스독립병입"]
+  },
+  ib_sutherland_clynelish_8: {
+    name: "[Sutherland] Clynelish 8년 싱글몰트 (From the World Famous Clynelish Distillery)",
+    imageUrl: "https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500&auto=format&fit=crop&q=80",
+    smartOrderPrice: "180,000원 ~ 260,000원 (한정 독립병입/전문 바틀샵)",
+    smartOrderShop: "전문 리쿼샵 · 위스키 경매 · 독립병입 컬렉터 거래",
+    category: "Sutherland 라벨 독립병입 · Clynelish 원액 · Single Cask",
+    origin: "스코틀랜드 하이랜드 Sutherland",
+    abv: "48.0% Vol.",
+    agedYears: 8,
+    ibBrand: "Sutherland",
+    distillery: "Clynelish Distillery",
+    isIndependentBottling: true,
+    isLimited: true,
+    limitedNote: "Sutherland 라벨 한정 병입. 병입 배치와 캐스크에 따라 세부 가격이 달라질 수 있음.",
+    localPrice: "해외 컬렉터 거래가 약 £90 ~ £130",
+    marketPrice: "180,000원 ~ 260,000원 (라벨·캐스크별 상이)",
+    dutyOrResellPrice: "희소 라벨 리셀/경매가 25만원 이상 가능",
+    restaurantPrice: "잔당 25,000원 ~ 40,000원",
+    trend: "Clynelish의 왁시한 질감과 해안성 풍미를 가진 소량 독립병입 라벨",
+    whereToBuy: "독립병입 전문 바틀샵 및 위스키 경매",
+    tasteDesc: "밀랍, 레몬 껍질, 해안성 미네랄과 은은한 오크 스파이스.",
+    sweet: "3/5", sour: "3/5", body: "4/5", scent: "5/5",
+    foods: ["훈제 연어", "숙성 치즈", "구운 관자"],
+    keywords: ["sutherland clynelish", "sutherland", "from the world famous clynelish distillery", "clynelish 8", "크라이넬리쉬 8년", "크라이넬리쉬 독립병입"]
   }
 };
