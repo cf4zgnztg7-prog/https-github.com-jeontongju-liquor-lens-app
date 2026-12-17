@@ -4348,6 +4348,30 @@
           labelCtx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
           labelCtx.drawImage(testImg, labelX, labelY, labelW, labelH, 0, 0, labelCanvas.width, labelCanvas.height);
           ocrInputs.unshift({ src: labelCanvas.toDataURL('image/png'), lang: 'eng', label: '전면라벨확대' });
+
+          // 갈색/금박 병처럼 글자가 세로로 배치된 국내 라벨용 회전 패스
+          const verticalCanvas = document.createElement('canvas');
+          verticalCanvas.width = 1000;
+          verticalCanvas.height = 1400;
+          const verticalCtx = verticalCanvas.getContext('2d');
+          verticalCtx.fillStyle = '#ffffff';
+          verticalCtx.fillRect(0, 0, verticalCanvas.width, verticalCanvas.height);
+          verticalCtx.translate(verticalCanvas.width / 2, verticalCanvas.height / 2);
+          verticalCtx.rotate(-Math.PI / 2);
+          verticalCtx.drawImage(testImg, -verticalCanvas.height / 2, -verticalCanvas.width / 2, verticalCanvas.height, verticalCanvas.width);
+          ocrInputs.push({ src: verticalCanvas.toDataURL('image/png'), lang: 'kor+eng', label: '세로라벨회전' });
+
+          // 사진마다 라벨 위치가 달라 중앙 고정 crop만으로는 놓칠 수 있어 상·중·하 스트립도 검사
+          [0.08, 0.28, 0.48].forEach((top, index) => {
+            const stripCanvas = document.createElement('canvas');
+            stripCanvas.width = 1200;
+            stripCanvas.height = 650;
+            const stripCtx = stripCanvas.getContext('2d');
+            stripCtx.fillStyle = '#ffffff';
+            stripCtx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+            stripCtx.drawImage(testImg, 0, Math.round(testImg.height * top), testImg.width, Math.round(testImg.height * 0.44), 0, 0, stripCanvas.width, stripCanvas.height);
+            ocrInputs.push({ src: stripCanvas.toDataURL('image/jpeg', 0.92), lang: 'kor+eng', label: `라벨스트립${index + 1}` });
+          });
           
           const imgData = pctx.getImageData(0, 0, preCanvas.width, preCanvas.height);
           const d = imgData.data;
@@ -4373,6 +4397,23 @@
           }
           pctx.putImageData(thresholdData, 0, 0);
           ocrInputs.push({ src: preCanvas.toDataURL('image/png'), lang: 'eng', label: '이진화' });
+
+          // 금박/적갈색 잉크는 회색조에서 배경과 합쳐질 수 있어 색상 차이 기반 패스도 추가
+          const inkCanvas = document.createElement('canvas');
+          inkCanvas.width = preCanvas.width;
+          inkCanvas.height = preCanvas.height;
+          const inkCtx = inkCanvas.getContext('2d');
+          inkCtx.drawImage(testImg, 0, 0, inkCanvas.width, inkCanvas.height);
+          const inkData = inkCtx.getImageData(0, 0, inkCanvas.width, inkCanvas.height);
+          for (let i = 0; i < inkData.data.length; i += 4) {
+            const redInk = inkData.data[i] - Math.max(inkData.data[i + 1], inkData.data[i + 2]) * 0.65;
+            const value = redInk > 28 ? 30 : 235;
+            inkData.data[i] = value;
+            inkData.data[i + 1] = value;
+            inkData.data[i + 2] = value;
+          }
+          inkCtx.putImageData(inkData, 0, 0);
+          ocrInputs.push({ src: inkCanvas.toDataURL('image/png'), lang: 'kor+eng', label: '금박색상분리' });
         } catch (prepErr) {
           console.warn("OCR Preprocess note:", prepErr);
         }
@@ -4410,7 +4451,8 @@
               const hasDistillery = /clynelish|clvnelish|bunnahabhain|mortlach|caol|크라이넬|부나하벤/i.test(text);
               const hasBottler = /signator|gordon|macphail|smws|cadenhead|wemyss|blackadder|thompson|dornoch|prideofislay|sutherland|독립병입/i.test(text);
               // 증류소명만 읽힌 상태에서는 중단하지 않아 병입사/제품명 패스를 계속 탐색한다.
-              if ((hasDistillery && hasBottler) || /thompson|dornoch|prideofislay|sutherland|signator|sarak|사락|보해|gold|골드/i.test(text)) break;
+              const hasDomesticLabel = /sarak|사락|보해/i.test(text) && /gold|골드|limited|리미티드|한정/i.test(text);
+              if ((hasDistillery && hasBottler) || hasDomesticLabel || /thompson|dornoch|prideofislay|sutherland|signator/i.test(text)) break;
             } catch (tessErr) {
               console.warn(`Tesseract ${input.label} note:`, tessErr);
               // 한국어 학습 데이터가 아직 캐시되지 않은 첫 실행에서도 영어 라벨은 계속 판독
