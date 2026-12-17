@@ -1114,6 +1114,7 @@
       </div>
       <div class="header-actions">
         <button class="action-btn" id="cameraShortcutBtn" title="AI 카메라"><i data-lucide="camera"></i></button>
+        <button class="action-btn" id="refreshShortcutBtn" title="최신 버전으로 새로고침" aria-label="최신 버전으로 새로고침"><i data-lucide="refresh-cw"></i></button>
         <button class="action-btn" id="timerShortcutBtn" title="타이머"><i data-lucide="timer"></i></button>
       </div>
     </div>
@@ -2844,6 +2845,21 @@
     document.getElementById('tabTimer').onclick = () => switchTab('tabTimer');
     document.getElementById('tabConverter').onclick = () => { switchTab('tabConverter'); updateUnitCalc(); };
     document.getElementById('cameraShortcutBtn').onclick = () => switchTab('tabCamera');
+    const refreshShortcutBtn = document.getElementById('refreshShortcutBtn');
+    if (refreshShortcutBtn) {
+      refreshShortcutBtn.onclick = async () => {
+        refreshShortcutBtn.disabled = true;
+        showToast('🔄 최신 버전으로 새로고침 중...');
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            const registrations = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(registrations.map(registration => registration.update().catch(() => null)));
+          }
+        } finally {
+          window.location.reload();
+        }
+      };
+    }
     document.getElementById('timerShortcutBtn').onclick = () => switchTab('tabTimer');
 
     // AI 카메라
@@ -3471,9 +3487,10 @@
       if (q.includes('참이슬오리지널') || (q.includes('참이슬') && (q.includes('빨간') || q.includes('클래식') || q.includes('20')))) return allDB.chamisul_original_red;
       if (q.includes('참이슬') || q.includes('chamisul') || q.includes('이슬이')) return allDB.chamisul_fresh;
       if (q.includes('처음처럼') || q.includes('chumchurum')) return allDB.chumchurum_soju;
-      if (q.includes('한라산') || q.includes('hallasan')) return allDB.hallasan_21;
-      if (q.includes('새로') || q.includes('saero') || q.includes('새로소주')) return allDB.saero_soju;
-      if (q.includes('진로') || q.includes('jinro') || q.includes('두꺼비') || q.includes('골드')) return allDB.jinro_is_back;
+       if (q.includes('한라산') || q.includes('hallasan')) return allDB.hallasan_21;
+       if (q.includes('새로') || q.includes('saero') || q.includes('새로소주')) return allDB.saero_soju;
+       if (q.includes('사락골드') || (q.includes('사락') && q.includes('골드'))) return allDB.sarak_gold || LENS_DATABASE.sarak_gold;
+       if (q.includes('진로') || q.includes('jinro') || q.includes('두꺼비')) return allDB.jinro_is_back;
       if (q.includes('화요53') || (q.includes('화요') && q.includes('53'))) return allDB.hwayo_53_dragon;
       if (q.includes('화요xp') || (q.includes('화요') && (q.includes('오크') || q.includes('위스키')))) return allDB.hwayo_xp_whisky;
       if (q.includes('화요25') || (q.includes('화요') && q.includes('25'))) return allDB.hwayo_25;
@@ -3485,8 +3502,7 @@
       if (q.includes('원소주클래식') || (q.includes('원소주') && q.includes('28'))) return allDB.won_soju_classic;
       if (q.includes('원소주스피릿') || (q.includes('원소주') && q.includes('24'))) return allDB.won_soju_spirit;
       if (q.includes('원소주') || q.includes('wonsoju') || q.includes('박재범')) return allDB.won_soju_original;
-      if (q.includes('사락골드') || (q.includes('사락') && q.includes('골드'))) return allDB.sarak_gold || LENS_DATABASE.sarak_gold;
-      if (q.includes('사락') || q.includes('sarak')) return allDB.sarak || LENS_DATABASE.sarak;
+       if (q.includes('사락') || q.includes('sarak')) return allDB.sarak || LENS_DATABASE.sarak;
       if (q.includes('문경바람') || q.includes('사과소주')) return allDB.mungyeong_baram_oak;
       if (q.includes('고운달') || q.includes('gowoondal')) return allDB.gowoondal_oak_52;
       if (q.includes('추사') || q.includes('chusa')) return allDB.chusa_40_apple_brandy;
@@ -3499,7 +3515,7 @@
       if (q.includes('김창수') || q.includes('kimchangsoo')) return allDB.kimchangsoo_whisky_cs;
       if (q.includes('기원') || q.includes('kione')) return allDB.ki_one_batch_whisky;
       if (q.includes('새로') || q.includes('saero') || q.includes('새로소주')) return allDB.saero_soju;
-      if (q.includes('진로') || q.includes('jinro') || q.includes('두꺼비') || q.includes('골드')) return allDB.jinro_is_back;
+       if (q.includes('진로') || q.includes('jinro') || q.includes('두꺼비')) return allDB.jinro_is_back;
       if (q.includes('화요25') || (q.includes('화요') && q.includes('25'))) return allDB.hwayo_25;
       if (q.includes('화요41') || (q.includes('화요') && q.includes('41'))) return allDB.hwayo_41;
       if (q.includes('화요') || q.includes('hwayo')) return allDB.hwayo_25;
@@ -3738,14 +3754,14 @@
       if (!rawText || !item) return false;
       const normalize = value => String(value || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
       const text = normalize(rawText);
-      const generic = new Set(['whisky', 'whiskey', 'scotch', 'singlemalt', 'distillery', 'years', 'year', 'aged', 'vol', 'cask', 'strength', 'limited', 'gold', 'black', 'white', 'original', 'reserve', '위스키', '증류소', '숙성', '년', '도', '한정판']);
+      const generic = new Set(['whisky', 'whiskey', 'scotch', 'singlemalt', 'distillery', 'years', 'year', 'aged', 'vol', 'cask', 'strength', 'caskstrength', 'limited', 'gold', 'goldedition', 'black', 'white', 'original', 'reserve', 'edition', '위스키', '증류소', '숙성', '년', '도', '한정판', '골드', '한정']);
       const candidates = [];
       if (Array.isArray(item.keywords)) candidates.push(...item.keywords);
       candidates.push(item.name, item.ibBrand, item.distillery);
       return candidates.some(candidate => {
         const token = normalize(candidate);
         if (token.length < 4 || generic.has(token) || /^\d+$/.test(token)) return false;
-        return text.includes(token);
+         return text.includes(token) && token.length >= 4;
       });
     }
 
@@ -4038,12 +4054,12 @@
       const smartOrderEl = document.getElementById('lensSmartOrderPrice');
       const smartOrderBox = document.getElementById('lensSmartOrderBox');
       if (smartOrderEl && smartOrderBox) {
-        if (officiallySourced && item.smartOrderPrice) {
-          smartOrderBox.style.display = 'flex';
-          smartOrderEl.innerText = item.smartOrderPrice;
-        } else if (officiallySourced && item.marketPrice) {
-          smartOrderBox.style.display = 'flex';
-          smartOrderEl.innerText = `${item.marketPrice.split('(')[0]} (키햐·술장·데일리샷 실시간 스마트오더 픽업가)`;
+         if (item.smartOrderPrice) {
+           smartOrderBox.style.display = 'flex';
+           smartOrderEl.innerText = officiallySourced ? item.smartOrderPrice : `참고 시세 ${item.smartOrderPrice}`;
+         } else if (item.marketPrice) {
+           smartOrderBox.style.display = 'flex';
+           smartOrderEl.innerText = `${officiallySourced ? '' : '참고 시세 '}${item.marketPrice.split('(')[0]} (키햐·술장·데일리샷 스마트오더 참고가)`;
         } else {
           smartOrderBox.style.display = 'none';
         }
@@ -4067,23 +4083,23 @@
       if (dutyLabel) dutyLabel.innerText = isKoreanLiquor ? "✈️ 공항면세 / 온라인특가:" : "✈️ 면세점 / 한정판 리셀가:";
 
       const locEl = document.getElementById('lensLocalPrice');
-      if (locEl) {
-        locEl.innerText = officiallySourced ? (item.localPrice || (item.retailPrice ? `출고가 ${item.retailPrice}` : '공식 가격 확인 필요')) : '공식 출처 가격 확인 필요';
+       if (locEl) {
+         locEl.innerText = item.localPrice || (item.retailPrice ? `참고 출고가 ${item.retailPrice}` : '가격 정보 확인 필요');
       }
 
       const mktEl = document.getElementById('lensMarketPrice');
-      if (mktEl) {
-        mktEl.innerText = officiallySourced ? (item.marketPrice || item.retailPrice || '공식 가격 확인 필요') : '공식 출처 가격 확인 필요';
+       if (mktEl) {
+         mktEl.innerText = item.marketPrice || item.retailPrice || '가격 정보 확인 필요';
       }
 
       const dutyEl = document.getElementById('lensDutyOrResellPrice');
-      if (dutyEl) {
-        dutyEl.innerText = officiallySourced ? (item.dutyOrResellPrice || '공식 면세·판매 가격 확인 필요') : '공식 출처 가격 확인 필요';
+       if (dutyEl) {
+         dutyEl.innerText = item.dutyOrResellPrice || '면세·판매 가격 확인 필요';
       }
 
       const restEl = document.getElementById('lensRestPrice');
-      if (restEl) {
-        restEl.innerText = officiallySourced ? (item.restaurantPrice || '공식 식당·바 가격 확인 필요') : '공식 출처 가격 확인 필요';
+       if (restEl) {
+         restEl.innerText = item.restaurantPrice || '식당·바 가격 확인 필요';
       }
 
       document.getElementById('lensTrend').innerText = item.trend || '실시간 안정 유통';
