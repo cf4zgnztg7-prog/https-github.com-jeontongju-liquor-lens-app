@@ -3744,6 +3744,42 @@
       });
     }
 
+    // IB 라벨은 병입사와 원액 증류소가 따로 읽히므로 일반 브랜드 매칭보다 먼저 판정한다.
+    function matchIndependentBottling(rawText) {
+      if (!rawText) return null;
+      const q = String(rawText).toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+      const db = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, LENS_DATABASE);
+      const has = (...tokens) => tokens.some(token => q.includes(token));
+
+      if (has('시그나토리', 'signatory', 'signator')) {
+        if (has('크라이넬리쉬', 'clynelish', 'clvnelish', 'ciynelish', 'clyne')) return db.ib_signatory_clynelish_14_cs;
+        if (has('쿨일라', 'caolila', 'caol')) return db.ib_signatory_caolila_12;
+        return db.ib_signatory_vintage;
+      }
+      if (has('고든앤맥페일', 'gordon', 'macphail', 'gandm')) {
+        if (has('모르트락', 'mortlach')) return db.ib_gordon_mortlach_15;
+        return db.ib_gordon_macphail;
+      }
+      if (has('카른모어', 'carnmor', '모리슨')) {
+        if (has('벤네비스', 'bennevis', 'nevis')) return db.ib_carn_mor_ben_nevis_10;
+        return db.ib_carn_mor;
+      }
+      if (has('smws', '스코치몰트위스키소사이어티')) return db.ib_smws;
+      if (has('케이든헤드', 'cadenhead')) return db.ib_cadenhead;
+      if (has('헌터랭', 'hunterlaing', 'omc')) return db.ib_hunter_laing;
+      if (has('더글라스랭', 'douglaslaing', '빅피트')) return db.ib_douglas_laing;
+      if (has('베리브라더스', 'berrybros', 'bbr')) return db.ib_berry_bros;
+      if (has('사마롤리', 'samaroli')) return db.ib_samaroli;
+      if (has('블랙애더', 'blackadder', 'rawcask')) return db.ib_blackadder;
+      if (has('던컨테일러', 'duncantaylor', '옥타브')) return db.ib_duncan_taylor;
+      if (has('위미스', 'wemyss')) return db.ib_wemyss;
+      if (has('아델피', 'adelphi')) return db.ib_adelphi;
+      if (has('엘릭서', 'elixir', 'smos')) return db.ib_elixir_smos;
+      if (has('벨리에', 'velier', '카로니', 'caroni')) return db.ib_velier;
+      if (has('렝캉타다', 'encantada')) return db.ib_encantada;
+      return null;
+    }
+
     // 🌐 전 세계 모든 술 온디맨드 AI 소믈리에 엔진 (Global Dynamic Inference)
     // DB에 없는 지구상 어떤 술이라도 도수, 주종, 카테고리를 추론하여 완벽한 소믈리에 카드 생성
     function inferAnyWorldLiquor(rawName, abvHint) {
@@ -4324,7 +4360,7 @@
                 console.log(`Tesseract ${input.label} Recognized Text:`, text);
               }
               // 브랜드 식별자가 이미 확보되면 추가 패스를 중단해 모바일 메모리를 절약
-              if (/clynelish|signator|macallan|gordon|mortlach|caol|whisky|whiskey|위스키|크라이넬|시그나토리/i.test(text)) break;
+              if (/clynelish|signator|macallan|gordon|mortlach|caol|smws|cadenhead|wemyss|blackadder|whisky|whiskey|위스키|크라이넬|시그나토리|독립병입/i.test(text)) break;
             } catch (tessErr) {
               console.warn(`Tesseract ${input.label} note:`, tessErr);
               // 한국어 학습 데이터가 아직 캐시되지 않은 첫 실행에서도 영어 라벨은 계속 판독
@@ -4361,7 +4397,7 @@
       // 4. 라벨 텍스트 기반 100% 핀포인트 주류 정밀 매칭
       let matchedByLabel = null;
       if (detectedText && detectedText.length >= 2) {
-          const ocrCandidate = matchLiquorKnowledge(detectedText);
+          const ocrCandidate = matchIndependentBottling(detectedText) || matchLiquorKnowledge(detectedText);
           if (hasReliableOcrEvidence(detectedText, ocrCandidate)) matchedByLabel = ocrCandidate;
       }
 
