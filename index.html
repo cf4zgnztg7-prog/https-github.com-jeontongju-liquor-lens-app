@@ -1546,6 +1546,7 @@
                 <span id="lensLimitedBadge" style="display: none; background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(220,38,38,0.3)); color: #fde047; font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 800; border: 1px solid rgba(250,204,21,0.5); box-shadow: 0 0 10px rgba(234,179,8,0.3);">🌟 한정판 (LIMITED)</span>
                 <span id="lensSalesRank" style="background: linear-gradient(135deg, rgba(234,179,8,0.2), rgba(217,119,6,0.15)); color: #fef08a; font-size: 11px; padding: 3px 9px; border-radius: 8px; font-weight: 800; border: 1px solid rgba(234,179,8,0.4);">🏆 판매 랭킹: 국내 오크숙성 증류주 1위</span>
               </div>
+              <div id="lensDetectedOcrNote" style="display: none; font-size: 11px; color: #a5f3fc; background: rgba(8,145,178,0.2); border: 1px dashed #22d3ee; padding: 4px 8px; border-radius: 6px; margin: 4px 0;"></div>
               <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px;">
                 <h3 id="lensTitle" style="font-size: 20px; font-weight: 800; color: #fff; margin: 0;">사락 (SARAK 33)</h3>
                 <button id="lensQuickChangeBtn" style="background: rgba(56,189,248,0.15); border: 1px solid #38bdf8; color: #38bdf8; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;">
@@ -3413,9 +3414,50 @@
       }
 
       // =========================================================================
-      // [최우선 0-0] 크라이넬리쉬 & 대한민국 국민 소주 & 대중 위스키 & 막걸리
+      // [최우선 0-0] 전 세계 명문 독립병입 회사 (IB) 브랜드 + 원액 증류소 복합 매칭
+      // =========================================================================
+      // 1. 시그나토리 빈티지 (Signatory Vintage) 복합 판독
+      if (q.includes('시그나토리') || q.includes('signatory') || q.includes('signat')) {
+        if (q.includes('크라이넬리쉬') || q.includes('clynelish') || q.includes('클라이넬리쉬') || q.includes('크넬')) return allDB.ib_signatory_clynelish_14_cs;
+        if (q.includes('쿨일라') || q.includes('caolila') || q.includes('caol')) return allDB.ib_signatory_caolila_12;
+        return allDB.ib_signatory_vintage;
+      }
+
+      // 2. 고든 앤 맥페일 (Gordon & MacPhail) 복합 판독
+      if (q.includes('고든앤맥페일') || q.includes('gordon') || q.includes('macphail') || q.includes('gandm') || q.includes('gm')) {
+        if (q.includes('모르트락') || q.includes('mortlach')) return allDB.ib_gordon_mortlach_15;
+        return allDB.ib_gordon_macphail;
+      }
+
+      // 3. 카른모어 (Càrn Mòr / Morrison) 복합 판독
+      if (q.includes('카른모어') || q.includes('carnmor') || q.includes('carn mor') || q.includes('모리슨')) {
+        if (q.includes('벤네비스') || q.includes('bennevis') || q.includes('nevis')) return allDB.ib_carn_mor_ben_nevis_10;
+        return allDB.ib_carn_mor;
+      }
+
+      if (q.includes('헌터랭') || q.includes('hunterlaing') || q.includes('omc')) return allDB.ib_hunter_laing;
+      if (q.includes('베리브라더스') || q.includes('bbr') || q.includes('berrybros')) return allDB.ib_berry_bros;
+      if (q.includes('smws') || q.includes('스코치몰트위스키소사이어티')) return allDB.ib_smws;
+      if (q.includes('사마롤리') || q.includes('samaroli')) return allDB.ib_samaroli;
+      if (q.includes('렝캉타다') || q.includes('encantada')) return allDB.ib_encantada;
+      if (q.includes('벨리에') || q.includes('velier') || q.includes('카로니') || q.includes('caroni')) return allDB.ib_velier;
+      if (q.includes('블랙애더') || q.includes('blackadder') || q.includes('로우캐스크')) return allDB.ib_blackadder;
+      if (q.includes('톰슨') || q.includes('thompson') || q.includes('도녹')) return allDB.ib_thompson_bros;
+      if (q.includes('위미스') || q.includes('wemyss')) return allDB.ib_wemyss;
+      if (q.includes('던컨테일러') || q.includes('duncantaylor') || q.includes('옥타브')) return allDB.ib_duncan_taylor;
+      if (q.includes('케이든헤드') || q.includes('cadenhead')) return allDB.ib_cadenhead;
+      if (q.includes('더글라스랭') || q.includes('douglaslaing') || q.includes('빅피트')) return allDB.ib_douglas_laing;
+      if (q.includes('아델피') || q.includes('adelphi')) return allDB.ib_adelphi;
+      if (q.includes('엘릭서') || q.includes('elixir') || q.includes('smos')) return allDB.ib_elixir_smos;
+      if (q.includes('도멘드샤롱') || q.includes('charron') || q.includes('샤롱')) return allDB.domaine_de_charron || allDB.ib_charron;
+
+      // =========================================================================
+      // [최우선 0-1] 크라이넬리쉬 & 대한민국 국민 소주 & 대중 위스키 & 막걸리
       // =========================================================================
       if (q.includes('크라이넬리쉬') || q.includes('크라이넬리시') || q.includes('클라이넬리쉬') || q.includes('clynelish') || q.includes('clyne') || q.includes('크넬')) {
+        if (q.includes('시그나토리') || q.includes('signatory') || q.includes('독립병입') || q.includes('cs') || q.includes('cask') || q.includes('싱글캐스크')) {
+          return allDB.ib_signatory_clynelish_14_cs;
+        }
         return allDB.clynelish_14;
       }
       if (q.includes('참이슬오리지널') || (q.includes('참이슬') && (q.includes('빨간') || q.includes('클래식') || q.includes('20')))) return allDB.chamisul_original_red;
@@ -3512,44 +3554,6 @@
       if (q.includes('파울라너') || q.includes('paulaner')) return allDB.paulaner_weissbier;
       if (q.includes('베스트블레테렌') || q.includes('westvleteren') || q.includes('웨스트블레테렌') || q.includes('베블')) return allDB.westvleteren12;
       if (q.includes('버번카운티') || q.includes('bourboncounty') || (q.includes('구스') && q.includes('버번'))) return allDB.goose_bourbon_county;
-
-      // =========================================================================
-      // [최우선 0-3] 전 세계 독립병입 회사 (IB) 브랜드 + 원액 증류소 복합 정밀 매칭
-      // =========================================================================
-      // 1. 시그나토리 빈티지 + 증류소 복합 매칭
-      if (q.includes('시그나토리') || q.includes('signatory')) {
-        if (q.includes('크라이넬리쉬') || q.includes('clynelish') || q.includes('크넬')) return allDB.ib_signatory_clynelish_14_cs;
-        if (q.includes('쿨일라') || q.includes('caolila')) return allDB.ib_signatory_caolila_12;
-        return allDB.ib_signatory_vintage;
-      }
-
-      // 2. 고든 앤 맥페일 + 증류소 복합 매칭
-      if (q.includes('고든앤맥페일') || q.includes('gordon') || q.includes('gandm') || q.includes('gm')) {
-        if (q.includes('모르트락') || q.includes('mortlach')) return allDB.ib_gordon_mortlach_15;
-        return allDB.ib_gordon_macphail;
-      }
-
-      // 3. 카른모어 + 증류소 복합 매칭
-      if (q.includes('카른모어') || q.includes('carnmor') || q.includes('모리슨')) {
-        if (q.includes('벤네비스') || q.includes('bennevis')) return allDB.ib_carn_mor_ben_nevis_10;
-        return allDB.ib_carn_mor;
-      }
-
-      if (q.includes('헌터랭') || q.includes('hunterlaing') || q.includes('omc')) return allDB.ib_hunter_laing;
-      if (q.includes('베리브라더스') || q.includes('bbr') || q.includes('berrybros')) return allDB.ib_berry_bros;
-      if (q.includes('smws') || q.includes('스코치몰트위스키소사이어티')) return allDB.ib_smws;
-      if (q.includes('사마롤리') || q.includes('samaroli')) return allDB.ib_samaroli;
-      if (q.includes('렝캉타다') || q.includes('encantada')) return allDB.ib_encantada;
-      if (q.includes('벨리에') || q.includes('velier') || q.includes('카로니') || q.includes('caroni')) return allDB.ib_velier;
-      if (q.includes('블랙애더') || q.includes('blackadder') || q.includes('로우캐스크')) return allDB.ib_blackadder;
-      if (q.includes('톰슨') || q.includes('thompson') || q.includes('도녹')) return allDB.ib_thompson_bros;
-      if (q.includes('위미스') || q.includes('wemyss')) return allDB.ib_wemyss;
-      if (q.includes('던컨테일러') || q.includes('duncantaylor') || q.includes('옥타브')) return allDB.ib_duncan_taylor;
-      if (q.includes('케이든헤드') || q.includes('cadenhead')) return allDB.ib_cadenhead;
-      if (q.includes('더글라스랭') || q.includes('douglaslaing') || q.includes('빅피트')) return allDB.ib_douglas_laing;
-      if (q.includes('아델피') || q.includes('adelphi')) return allDB.ib_adelphi;
-      if (q.includes('엘릭서') || q.includes('elixir') || q.includes('smos')) return allDB.ib_elixir_smos;
-      if (q.includes('도멘드샤롱') || q.includes('charron') || q.includes('샤롱')) return allDB.domaine_de_charron || allDB.ib_charron;
 
       // =========================================================================
       // [1] 위스키 (야마자키, 하쿠슈, 히비키, 맥캘란 등)
@@ -3841,6 +3845,17 @@
 
     function renderLensResult(item, confidence) {
       document.getElementById('lensBadge').innerText = `🎯 AI 정밀 매치 (${confidence}% 신뢰도)`;
+
+      // 🏷️ 라벨 OCR 인식 텍스트 디버깅 & 안내 뱃지
+      const ocrNote = document.getElementById('lensDetectedOcrNote');
+      if (ocrNote) {
+        if (window._lastDetectedOcrText && window._lastDetectedOcrText.trim().length > 0) {
+          ocrNote.style.display = 'block';
+          ocrNote.innerHTML = `🏷️ <b>카메라 인식 텍스트:</b> "${window._lastDetectedOcrText.trim().slice(0, 65)}${window._lastDetectedOcrText.length > 65 ? '...' : ''}"`;
+        } else {
+          ocrNote.style.display = 'none';
+        }
+      }
       
       // 🏢 독립병입 (Independent Bottling, IB) 뱃지 바인딩
       const ibBadge = document.getElementById('lensIbBadge');
@@ -4194,12 +4209,46 @@
         }
       }
 
-      // 3. 🔍 모바일 사파리 & 크롬 네이티브 초고속 라벨 텍스트 비전 인식 엔진 (TextDetector API + 1.2초 세이프티 OCR)
+      // 3. 🔍 모바일 사파리 & 크롬 네이티브 초고속 라벨 텍스트 비전 인식 엔진 (고대비 전처리 + 실시간 OCR)
       let detectedText = '';
       try {
+        if (waitingBox) {
+          waitingBox.style.display = 'block';
+          waitingBox.innerText = '🔍 라벨 글자 및 브랜드 OCR 정밀 분석 중...';
+        }
+
         const testImg = new Image();
         testImg.src = compressedImg;
         await new Promise(r => { testImg.onload = r; testImg.onerror = r; });
+
+        // 💡 [OCR 전처리] 그레이스케일 + 고대비(Contrast) 필터 적용하여 글자 윤곽선 극대화
+        let ocrInputImg = compressedImg;
+        try {
+          const preCanvas = document.createElement('canvas');
+          const maxW = 800;
+          const scale = testImg.width > maxW ? (maxW / testImg.width) : 1;
+          preCanvas.width = testImg.width * scale;
+          preCanvas.height = testImg.height * scale;
+          const pctx = preCanvas.getContext('2d');
+          pctx.drawImage(testImg, 0, 0, preCanvas.width, preCanvas.height);
+          
+          const imgData = pctx.getImageData(0, 0, preCanvas.width, preCanvas.height);
+          const d = imgData.data;
+          // 그레이스케일 및 콘트라스트 1.4배 증폭
+          for (let i = 0; i < d.length; i += 4) {
+            const gray = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+            // 대비 증폭
+            const contrasted = ((gray - 128) * 1.4) + 128;
+            const finalVal = Math.min(255, Math.max(0, contrasted));
+            d[i] = finalVal;
+            d[i+1] = finalVal;
+            d[i+2] = finalVal;
+          }
+          pctx.putImageData(imgData, 0, 0);
+          ocrInputImg = preCanvas.toDataURL('image/jpeg', 0.85);
+        } catch (prepErr) {
+          console.warn("OCR Preprocess note:", prepErr);
+        }
 
         // [방법 A] 최신 iOS 사파리 및 안드로이드 크롬 내장 하드웨어 가속 TextDetector (0.02초, 0MB 메모리)
         if ('TextDetector' in window) {
@@ -4215,11 +4264,11 @@
           }
         }
 
-        // [방법 B] Tesseract 초경량 1.2초 세이프티 폴백 (프리징 절대 방지)
+        // [방법 B] Tesseract 고대비 전처리 4.5초 정밀 엔진
         if (!detectedText && typeof Tesseract !== 'undefined') {
           try {
-            const ocrPromise = Tesseract.recognize(compressedImg, 'eng');
-            const timeoutPromise = new Promise(res => setTimeout(() => res(null), 1200));
+            const ocrPromise = Tesseract.recognize(ocrInputImg, 'eng');
+            const timeoutPromise = new Promise(res => setTimeout(() => res(null), 4500));
             const ocrRes = await Promise.race([ocrPromise, timeoutPromise]);
             if (ocrRes && ocrRes.data && ocrRes.data.text) {
               detectedText = ocrRes.data.text.trim();
@@ -4237,6 +4286,8 @@
 
       if (laser) laser.style.display = 'none';
       if (waitingBox) waitingBox.style.display = 'none';
+
+      window._lastDetectedOcrText = detectedText;
 
       // 4. 라벨 텍스트 기반 100% 핀포인트 주류 정밀 매칭
       let matchedByLabel = null;
