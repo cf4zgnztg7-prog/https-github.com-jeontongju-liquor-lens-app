@@ -3599,7 +3599,8 @@
       if (q.includes('발베니') || q.includes('balvenie')) {
         if (q.includes('21') || q.includes('포트우드')) return allDB.balvenie_21_portwood;
         if (q.includes('14') || q.includes('캐리비안')) return allDB.balvenie_caribbean;
-        if (q.includes('핸드필')) return allDB.balvenie_handfill;
+        // 특정 핸드필 배치의 공식 제품 페이지가 없으면 임의 보틀로 확정하지 않는다.
+        if (q.includes('핸드필')) return allDB.balvenie_12_doublewood;
         return allDB.balvenie_12_doublewood;
       }
 
@@ -3636,7 +3637,7 @@
       // 7. 글렌피딕 연도별 매칭
       if (q.includes('글렌피딕') || q.includes('glenfiddich')) {
         if (q.includes('18')) return allDB.glenfiddich_18;
-        if (q.includes('핸드필')) return allDB.glenfiddich_handfill;
+        if (q.includes('핸드필')) return allDB.glenfiddich_12;
         return allDB.glenfiddich_12;
       }
 
@@ -3644,7 +3645,7 @@
         return allDB.suntory_kakubin;
       }
       if (q.includes('김창수') || q.includes('kimchangsoo') || q.includes('kcs')) {
-        return allDB.kimchangsoo_handfill;
+        return allDB.kimchangsoo_whisky_cs;
       }
       if (q.includes('카발란') || q.includes('kavalan')) {
         return allDB.kavalan_solist;
@@ -4216,8 +4217,17 @@
       });
     }
 
+    // 분석 세대 토큰으로 이전 OCR/이미지 작업이 새 촬영 결과를 덮어쓰지 않게 한다.
+    let activeAnalysisId = 0;
+    const waitWithTimeout = (promise, ms, fallback = null) => Promise.race([
+      promise,
+      new Promise(resolve => setTimeout(() => resolve(fallback), ms))
+    ]);
+
     // ⚡ 0.5초 초고속 AI 비전 VLM + 스마트 소믈리에 엔진
     async function analyzePhotoContent(imgSrc, fileName = '') {
+      const analysisId = ++activeAnalysisId;
+      const isCurrentAnalysis = () => analysisId === activeAnalysisId;
       const laser = document.getElementById('lensLaser');
       if (laser) laser.style.display = 'block';
 
@@ -4252,7 +4262,8 @@
       }
 
       // 고해상도 1200px 압축 (영문 라벨 폰트 뭉개짐 방지 및 OCR 인식률 극대화)
-      const compressedImg = await resizeImage(imgSrc, 1200, 0.82);
+      const compressedImg = await waitWithTimeout(resizeImage(imgSrc, 1200, 0.82), 5000, imgSrc);
+      if (!isCurrentAnalysis()) return;
 
       // 2. 초고속 클라이언트 스마트 비전 분석 (모바일 사파리 프리징 100% 방지)
       // GitHub Pages 등 정적 서버이거나 모바일 환경인 경우, 무거운 WASM 대기 없이 0.6초 즉시 비전 판독
@@ -4273,6 +4284,7 @@
             signal: controller.signal
           });
           clearTimeout(timeoutId);
+          if (!isCurrentAnalysis()) return;
 
           if (res.ok) {
             const aiData = await res.json();
@@ -4317,10 +4329,11 @@
 
         const testImg = new Image();
         testImg.src = compressedImg;
-        await new Promise(r => { testImg.onload = r; testImg.onerror = r; });
+        await waitWithTimeout(new Promise(r => { testImg.onload = r; testImg.onerror = r; }), 4000);
+        if (!testImg.width || !testImg.height || !isCurrentAnalysis()) throw new Error('image-load-timeout');
 
         // 💡 [OCR 전처리] 원본·고대비·이진화 3종을 준비해 라벨 반사광/배경색에 대응
-        const ocrInputs = [{ src: compressedImg, lang: 'eng+kor', label: '원본' }];
+          const ocrInputs = [{ src: compressedImg, lang: 'eng+kor', label: '원본' }];
         try {
           const preCanvas = document.createElement('canvas');
           const maxW = 1200;
@@ -4445,13 +4458,16 @@
         // [방법 B] 3개 전처리 결과를 비교해 가장 정보량 높은 OCR 결과를 채택
         if (typeof Tesseract !== 'undefined') {
           const ocrResults = detectedText ? [detectedText] : [];
-          for (const input of ocrInputs) {
+          // 모바일에서 모든 변형을 오래 순회하지 않도록 최대 6개 패스로 제한한다.
+          for (const input of ocrInputs.slice(0, 6)) {
+            if (!isCurrentAnalysis()) return;
             try {
               const ocrPromise = Tesseract.recognize(input.src, input.lang, {
                 tessedit_pageseg_mode: '11'
               });
               const timeoutPromise = new Promise(res => setTimeout(() => res(null), 4500));
               const ocrRes = await Promise.race([ocrPromise, timeoutPromise]);
+              if (!isCurrentAnalysis()) return;
               const text = ocrRes && ocrRes.data && ocrRes.data.text ? ocrRes.data.text.trim() : '';
               if (text.length >= 2) {
                 ocrResults.push(text);
@@ -4489,7 +4505,8 @@
         console.warn("Image load note:", imgErr);
       }
 
-      await new Promise(r => setTimeout(r, 400)); // 레이저 스캔 체감 애니메이션
+       await waitWithTimeout(new Promise(r => setTimeout(r, 400)), 600); // 레이저 스캔 체감 애니메이션
+       if (!isCurrentAnalysis()) return;
 
       if (laser) laser.style.display = 'none';
       if (waitingBox) waitingBox.style.display = 'none';
@@ -4509,7 +4526,8 @@
         try {
           const testImg2 = new Image();
           testImg2.src = compressedImg;
-          await new Promise(r => { testImg2.onload = r; testImg2.onerror = r; });
+           await waitWithTimeout(new Promise(r => { testImg2.onload = r; testImg2.onerror = r; }), 3000);
+           if (!testImg2.width || !testImg2.height || !isCurrentAnalysis()) throw new Error('image-load-timeout');
           const colorCanvas = document.createElement('canvas');
           colorCanvas.width = 20;
           colorCanvas.height = 20;
@@ -4565,6 +4583,8 @@
 
     async function handleImageFile(file) {
       if (!file) return;
+      // 새 사진을 선택하면 진행 중인 OCR 결과는 폐기한다.
+      activeAnalysisId++;
       showToast("📸 사진 로딩 중... 잠시만 기다려주세요.");
       
       // 1. 아이폰 카메라 촬영/앨범 사진 즉시 화면 표시
@@ -4581,7 +4601,8 @@
       let convertedDataUrl = null;
       if (window.createImageBitmap) {
         try {
-          const bitmap = await createImageBitmap(file);
+          const bitmap = await waitWithTimeout(createImageBitmap(file), 5000, null);
+          if (!bitmap) throw new Error('bitmap-timeout');
           let w = bitmap.width;
           let h = bitmap.height;
           const maxDim = 800;
@@ -4607,11 +4628,17 @@
 
       // 3. 만약 createImageBitmap이 지원되지 않거나 실패한 경우 FileReader로 전송
       if (convertedDataUrl) {
-        analyzePhotoContent(convertedDataUrl, file.name || 'camera_shot.jpg');
+         void analyzePhotoContent(convertedDataUrl, file.name || 'camera_shot.jpg').catch(err => {
+           console.warn('Photo analysis recovered:', err);
+           showToast('⚠️ 분석 시간이 초과되었습니다. 사진을 다시 선택해 주세요.');
+         });
       } else {
         const reader = new FileReader();
-        reader.onload = (e) => {
-          analyzePhotoContent(e.target.result, file.name || 'camera_shot.jpg');
+          reader.onload = (e) => {
+          void analyzePhotoContent(e.target.result, file.name || 'camera_shot.jpg').catch(err => {
+            console.warn('Photo analysis recovered:', err);
+            showToast('⚠️ 분석 시간이 초과되었습니다. 사진을 다시 선택해 주세요.');
+          });
         };
         reader.onerror = () => {
           showToast("⚠️ 사진을 읽을 수 없습니다. 다시 시도해주세요.");
