@@ -3780,6 +3780,13 @@
       return null;
     }
 
+    function normalizeOcrLiquorText(rawText) {
+      return String(rawText || '')
+        .replace(/clvnelish|ciynelish|clynellsh|clynelsh/gi, 'clynelish')
+        .replace(/signatorv|signat0ry|signatry/gi, 'signatory')
+        .replace(/disti11ery|distiilery/gi, 'distillery');
+    }
+
     // 🌐 전 세계 모든 술 온디맨드 AI 소믈리에 엔진 (Global Dynamic Inference)
     // DB에 없는 지구상 어떤 술이라도 도수, 주종, 카테고리를 추론하여 완벽한 소믈리에 카드 생성
     function inferAnyWorldLiquor(rawName, abvHint) {
@@ -4296,11 +4303,30 @@
           const cropCanvas = document.createElement('canvas');
           const cropW = Math.round(testImg.width * 0.72);
           const cropH = Math.round(testImg.height * 0.72);
-          cropCanvas.width = Math.min(1200, cropW * 2);
-          cropCanvas.height = Math.min(1200, cropH * 2);
+          cropCanvas.width = Math.min(1400, Math.max(900, cropW * 4));
+          cropCanvas.height = Math.min(1400, Math.max(900, cropH * 4));
           const cropCtx = cropCanvas.getContext('2d');
+          cropCtx.imageSmoothingEnabled = true;
+          cropCtx.imageSmoothingQuality = 'high';
           cropCtx.drawImage(testImg, (testImg.width - cropW) / 2, (testImg.height - cropH) / 2, cropW, cropH, 0, 0, cropCanvas.width, cropCanvas.height);
-          ocrInputs.push({ src: cropCanvas.toDataURL('image/jpeg', 0.9), lang: 'eng+kor', label: '중앙확대' });
+          ocrInputs.push({ src: cropCanvas.toDataURL('image/png'), lang: 'eng', label: '중앙확대영문' });
+
+          // 세로형 병의 흰색 전면 라벨 영역을 한 번 더 크게 잘라낸다.
+          // 저해상도 사진에서도 SIGNATORY / VINTAGE / CLYNELISH 획을 보존하기 위한 패스다.
+          const labelCanvas = document.createElement('canvas');
+          const labelX = Math.round(testImg.width * 0.16);
+          const labelY = Math.round(testImg.height * 0.28);
+          const labelW = Math.round(testImg.width * 0.68);
+          const labelH = Math.round(testImg.height * 0.45);
+          labelCanvas.width = 1200;
+          labelCanvas.height = 900;
+          const labelCtx = labelCanvas.getContext('2d');
+          labelCtx.imageSmoothingEnabled = true;
+          labelCtx.imageSmoothingQuality = 'high';
+          labelCtx.fillStyle = '#ffffff';
+          labelCtx.fillRect(0, 0, labelCanvas.width, labelCanvas.height);
+          labelCtx.drawImage(testImg, labelX, labelY, labelW, labelH, 0, 0, labelCanvas.width, labelCanvas.height);
+          ocrInputs.unshift({ src: labelCanvas.toDataURL('image/png'), lang: 'eng', label: '전면라벨확대' });
           
           const imgData = pctx.getImageData(0, 0, preCanvas.width, preCanvas.height);
           const d = imgData.data;
@@ -4360,7 +4386,7 @@
                 console.log(`Tesseract ${input.label} Recognized Text:`, text);
               }
               // 브랜드 식별자가 이미 확보되면 추가 패스를 중단해 모바일 메모리를 절약
-              if (/clynelish|signator|macallan|gordon|mortlach|caol|smws|cadenhead|wemyss|blackadder|whisky|whiskey|위스키|크라이넬|시그나토리|독립병입/i.test(text)) break;
+              if (/clynelish|clvnelish|signator|vintage|macallan|gordon|mortlach|caol|smws|cadenhead|wemyss|blackadder|whisky|whiskey|distillery|singlemalt|위스키|크라이넬|시그나토리|독립병입/i.test(text)) break;
             } catch (tessErr) {
               console.warn(`Tesseract ${input.label} note:`, tessErr);
               // 한국어 학습 데이터가 아직 캐시되지 않은 첫 실행에서도 영어 라벨은 계속 판독
@@ -4397,6 +4423,7 @@
       // 4. 라벨 텍스트 기반 100% 핀포인트 주류 정밀 매칭
       let matchedByLabel = null;
       if (detectedText && detectedText.length >= 2) {
+          detectedText = normalizeOcrLiquorText(detectedText);
           const ocrCandidate = matchIndependentBottling(detectedText) || matchLiquorKnowledge(detectedText);
           if (hasReliableOcrEvidence(detectedText, ocrCandidate)) matchedByLabel = ocrCandidate;
       }
