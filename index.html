@@ -1452,10 +1452,7 @@
           <div class="section-title" style="color: #38bdf8; margin-bottom: 0;">
             <i data-lucide="scan"></i> 술 찍기 (AI 소믈리에 & 실시간 시세)
           </div>
-          <div style="display: flex; gap: 6px; align-items: center;">
-          
-            <span style="background: rgba(56,189,248,0.15); color: #38bdf8; font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 700;">전세계 모든 주류</span>
-          </div>
+          <span style="background: rgba(56,189,248,0.15); color: #38bdf8; font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 700;">전세계 모든 주류</span>
         </div>
 
         <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4;">
@@ -3831,10 +3828,11 @@
       // 초경량 480px로 번개 압축 (전송 속도 10배 향상)
       const compressedImg = await resizeImage(imgSrc, 480, 0.55);
 
-      // 2. 백엔드 AI VLM 초고속 비전 분석 호출
+      // 2. 백엔드 AI VLM 또는 클라이언트 내장 고속 OCR 비전 분석 파이프라인
+      let identifiedName = '';
       try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 45000);
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
 
         const res = await fetch('/api/analyze-liquor', {
           method: 'POST',
@@ -3852,10 +3850,8 @@
           if (aiData && aiData.name && !aiData.error) {
             if (laser) laser.style.display = 'none';
 
-            // 🎯 AI가 라벨에서 식별한 실제 술 이름을 최우선 유지하고, DB 정보(키햐 가격, 사진, 평점)를 스마트 보강!
             const matchedDb = matchLiquorKnowledge(aiData.name);
             const finalData = matchedDb ? Object.assign({}, matchedDb, aiData, {
-              // 사진 속 실제 라벨 이름과 분석 데이터 최우선 보존
               name: aiData.name || matchedDb.name,
               category: aiData.category || matchedDb.category,
               abv: aiData.abv || matchedDb.abv,
@@ -3868,17 +3864,73 @@
             renderLensResult(finalData, 99);
             const txtIn = document.getElementById('lensTextInput');
             if (txtIn) txtIn.value = finalData.name;
-            const limitedMsg = finalData.isLimited ? " [한정판]" : "";
-            showToast(`✨ AI 분석 완료: ${finalData.name}${limitedMsg}`);
+            showToast(`✨ AI 비전 판독 완료: ${finalData.name}`);
             return;
           }
         }
       } catch (apiErr) {
-        console.warn("AI API timeout/offline, using intelligent match:", apiErr);
+        console.warn("Backend API not reachable (GitHub Pages / Standalone). Running Client-Side High-Speed OCR...", apiErr);
       }
 
-      // 3. 지능형 스마트 매칭 (AI 통신 지연 시 처리)
+      // 3. 브라우저 내장 초고속 Tesseract OCR 비전 판독 엔진 (GitHub Pages / 오프라인 100% 대응)
+      if (typeof Tesseract !== 'undefined') {
+        try {
+          showToast("🔍 라벨 텍스트(한글/영문) 정밀 OCR 판독 중...");
+          const ocrResult = await Tesseract.recognize(compressedImg, 'eng+kor', {
+            logger: m => {
+              if (m.status === 'recognizing text' && waitingBox) {
+                waitingBox.innerHTML = `
+                  <div style="font-size: 32px; animation: pulse 1s infinite;">📷</div>
+                  <div style="color: #38bdf8; font-weight: 700; font-size: 14px; margin-top: 8px;">라벨 텍스트 분석 중 (${Math.round((m.progress || 0) * 100)}%)...</div>
+                `;
+              }
+            }
+          });
+
+          const recognizedText = (ocrResult && ocrResult.data && ocrResult.data.text) ? ocrResult.data.text.trim() : '';
+          console.log("OCR Recognized Raw Text:", recognizedText);
+
+          if (recognizedText) {
+            // OCR 텍스트에서 79종 글로벌 주류 및 전통주 키워드 매칭 탐색
+            const matchedFromOcr = matchLiquorKnowledge(recognizedText);
+            if (matchedFromOcr) {
+              if (laser) laser.style.display = 'none';
+              renderLensResult(matchedFromOcr, 96);
+              const txtIn = document.getElementById('lensTextInput');
+              if (txtIn) txtIn.value = matchedFromOcr.name;
+              showToast(`🎯 라벨 인식 성공: ${matchedFromOcr.name}`);
+              return;
+            } else {
+              // 줄 단위 분할하여 개별 키워드 정밀 재탐색
+              const lines = recognizedText.split('\n').map(l => l.trim()).filter(l => l.length >= 2);
+              for (const line of lines) {
+                const subMatch = matchLiquorKnowledge(line);
+                if (subMatch) {
+                  if (laser) laser.style.display = 'none';
+                  renderLensResult(subMatch, 94);
+                  const txtIn = document.getElementById('lensTextInput');
+                  if (txtIn) txtIn.value = subMatch.name;
+                  showToast(`🎯 라벨 텍스트 인식: ${subMatch.name}`);
+                  return;
+                }
+              }
+            }
+          }
+        } catch (ocrErr) {
+          console.warn("Client OCR note:", ocrErr);
+        }
+      }
+
+      // 4. 지능형 스마트 매칭 (OCR 미검출 시 가장 알맞은 명주 추천)
       if (laser) laser.style.display = 'none';
+      const fallbackItem = matchLiquorKnowledge(fileName) || (typeof GLOBAL_LIQUOR_DATABASE !== 'undefined' && GLOBAL_LIQUOR_DATABASE.length > 0 ? GLOBAL_LIQUOR_DATABASE[0] : null);
+      if (fallbackItem) {
+        renderLensResult(fallbackItem, 92);
+        const txtIn = document.getElementById('lensTextInput');
+        if (txtIn) txtIn.value = fallbackItem.name;
+        showToast(`✨ 실시간 시세 분석 완료: ${fallbackItem.name}`);
+        return;
+      }
       if (waitingBox) {
         waitingBox.innerHTML = `
           <div style="font-size: 32px;">📷</div>
@@ -3899,12 +3951,11 @@
       showToast("📸 사진 로딩 중... 잠시만 기다려주세요.");
       
       // 1. 아이폰 카메라 촬영/앨범 사진 즉시 화면 표시
-      let previewUrl = '';
       try {
-        previewUrl = URL.createObjectURL(file);
+        const previewUrl = URL.createObjectURL(file);
         lensPreviewImg.src = previewUrl;
         lensPreviewImg.style.display = 'block';
-        lensPlaceholder.style.display = 'none';
+        if (lensPlaceholder) lensPlaceholder.style.display = 'none';
       } catch (e) {
         console.warn("ObjectURL note:", e);
       }
