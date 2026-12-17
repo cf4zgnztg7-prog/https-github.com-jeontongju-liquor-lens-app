@@ -133,6 +133,20 @@
       cursor: pointer;
       transition: all 0.2s;
     }
+    #refreshShortcutBtn {
+      position: relative;
+      width: auto;
+      min-width: 36px;
+      padding: 0 9px;
+      gap: 4px;
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
+    }
+    #refreshShortcutBtn .refresh-label {
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .action-btn:active {
       transform: scale(0.92);
       background: var(--accent-gold);
@@ -1114,7 +1128,7 @@
       </div>
       <div class="header-actions">
         <button class="action-btn" id="cameraShortcutBtn" title="AI 카메라"><i data-lucide="camera"></i></button>
-        <button class="action-btn" id="refreshShortcutBtn" title="최신 버전으로 새로고침" aria-label="최신 버전으로 새로고침"><i data-lucide="refresh-cw"></i></button>
+        <button class="action-btn" id="refreshShortcutBtn" title="최신 버전으로 새로고침" aria-label="최신 버전으로 새로고침"><i data-lucide="refresh-cw"></i><span class="refresh-label">새로고침</span></button>
         <button class="action-btn" id="timerShortcutBtn" title="타이머"><i data-lucide="timer"></i></button>
       </div>
     </div>
@@ -3421,6 +3435,13 @@
       const learnedDB = JSON.parse(localStorage.getItem('USER_LEARNED_LIQUORS') || '{}');
       const allDB = Object.assign({}, (window.GLOBAL_LIQUOR_DATABASE || {}), LENS_DATABASE, learnedDB);
 
+      // 일반 증류소 제품을 먼저 판정한다. 명시적인 독립병입 연수(예: 8년)가
+      // 있을 때만 아래 IB 전용 매칭으로 내려간다.
+      const hasClynelish = q.includes('크라이넬리쉬') || q.includes('크라이넬리시') || q.includes('클라이넬리쉬') || q.includes('clynelish') || q.includes('clyne') || q.includes('크넬');
+      if (hasClynelish && !q.includes('8년') && !q.includes('8year') && !q.includes('clynelish8')) {
+        return allDB.clynelish_14;
+      }
+
       // =========================================================================
       // [최우선 0-1] 특이 배럴 숙성 맥주 (야마자키 맥주, 하쿠슈 맥주 등)
       // =========================================================================
@@ -3439,7 +3460,8 @@
       // =========================================================================
       // 1. 시그나토리 빈티지 (Signatory Vintage) 복합 판독
       if (q.includes('시그나토리') || q.includes('signatory') || q.includes('signator')) {
-        if (q.includes('크라이넬리쉬') || q.includes('clynelish') || q.includes('클라이넬리쉬') || q.includes('크넬')) return allDB.ib_signatory_clynelish_14_cs;
+       if ((q.includes('크라이넬리쉬') || q.includes('clynelish') || q.includes('클라이넬리쉬') || q.includes('크넬')) && (q.includes('14년') || q.includes('14year') || q.includes('clynelish14'))) return allDB.ib_signatory_clynelish_14_cs;
+       if (q.includes('크라이넬리쉬') || q.includes('clynelish') || q.includes('클라이넬리쉬') || q.includes('크넬')) return allDB.ib_signatory_clynelish_14_cs;
         if (q.includes('쿨일라') || q.includes('caolila') || q.includes('caol')) return allDB.ib_signatory_caolila_12;
         return allDB.ib_signatory_vintage;
       }
@@ -3479,9 +3501,6 @@
         q.includes('크라이넬리쉬') || q.includes('크라이넬리시') || q.includes('클라이넬리쉬') || q.includes('clynelish') || q.includes('clyne') || q.includes('크넬') ||
         q.includes('clvnelish') || q.includes('ciynelish')
       ) {
-        if (q.includes('시그나토리') || q.includes('signatory') || q.includes('독립병입') || q.includes('cs') || q.includes('cask') || q.includes('싱글캐스크')) {
-          return allDB.ib_signatory_clynelish_14_cs;
-        }
         return allDB.clynelish_14;
       }
       if (q.includes('참이슬오리지널') || (q.includes('참이슬') && (q.includes('빨간') || q.includes('클래식') || q.includes('20')))) return allDB.chamisul_original_red;
@@ -3791,7 +3810,10 @@
         return db.ib_carn_mor;
       }
       if (has('prideofislay', '프라이드오브아일레이') && has('thompson', 'thompsonbros', 'dornoch', 'bunnahabhain', 'islay')) return db.ib_thompson_bros;
-      if (has('sutherland') && has('clynelish', '크라이넬리쉬')) return db.ib_sutherland_clynelish_8 || db.clynelish_14;
+       if (has('sutherland') && has('clynelish', '크라이넬리쉬')) {
+         if (has('14년', '14year', 'clynelish14', 'clynelish14년')) return db.ib_signatory_clynelish_14_cs || db.clynelish_14;
+         return db.ib_sutherland_clynelish_8 || db.clynelish_14;
+       }
       if (has('smws', '스코치몰트위스키소사이어티')) return db.ib_smws;
       if (has('케이든헤드', 'cadenhead')) return db.ib_cadenhead;
       if (has('헌터랭', 'hunterlaing', 'omc')) return db.ib_hunter_laing;
@@ -4533,7 +4555,7 @@
       let matchedByLabel = null;
       if (detectedText && detectedText.length >= 2) {
           detectedText = normalizeOcrLiquorText(detectedText);
-          const ocrCandidate = matchDomesticLabel(detectedText) || matchIndependentBottling(detectedText) || matchLiquorKnowledge(detectedText);
+          const ocrCandidate = matchDomesticLabel(detectedText) || matchLiquorKnowledge(detectedText) || matchIndependentBottling(detectedText);
           if (hasReliableOcrEvidence(detectedText, ocrCandidate)) matchedByLabel = ocrCandidate;
       }
 
@@ -5059,7 +5081,7 @@
         if (window.caches) {
           caches.keys().then(names => {
             for (let name of names) {
-              if (name !== 'on-go-ji-ju-cache-v25') caches.delete(name);
+              if (name !== 'on-go-ji-ju-cache-v42') caches.delete(name);
             }
           });
         }
