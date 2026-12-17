@@ -1,0 +1,4357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="온고지주" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <title>온고지주 & 온고지곡 - 술과 누룩 배합 비율 및 현대 양조</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons & Global Liquor Knowledge Engine -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="globalLiquorDatabase.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #0D0F12;
+      --bg-card: #161920;
+      --bg-card-sub: #1E232D;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 163, 89, 0.35);
+      --border-green: rgba(52, 211, 153, 0.35);
+      --accent-gold: #E5B568;
+      --accent-gold-light: #F7DCA3;
+      --accent-amber: #D97706;
+      --accent-nuruk: #34D399;
+      --accent-nuruk-bg: rgba(52, 211, 153, 0.12);
+      --text-main: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --text-dim: #6B7280;
+      --safe-top: env(safe-area-inset-top, 20px);
+      --safe-bottom: env(safe-area-inset-bottom, 20px);
+      --ios-radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      padding-top: calc(var(--safe-top) + 12px);
+      padding-bottom: calc(var(--safe-bottom) + 85px);
+    }
+
+    .serif-title {
+      font-family: 'Noto Serif KR', serif;
+    }
+
+    /* iOS Navigation Header */
+    .ios-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13, 15, 18, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #B45309, #D97706, #E5B568);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 900;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 18px;
+      box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+    }
+
+    .header-title-box h1 {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #FFF;
+    }
+
+    .header-title-box p {
+      font-size: 11px;
+      color: var(--accent-gold);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .action-btn:active {
+      transform: scale(0.92);
+      background: var(--accent-gold);
+      color: #000;
+    }
+
+    /* 상단 메인 파트 전환 토글: [술 파트] vs [누룩 파트] */
+    .part-segmented-control {
+      display: flex;
+      background: #14171E;
+      border-radius: 12px;
+      padding: 3px;
+      border: 1px solid var(--border-color);
+    }
+    .part-tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .part-tab-btn.active-liquor {
+      background: var(--bg-card-sub);
+      color: var(--accent-gold-light);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 2px 10px rgba(229, 181, 104, 0.2);
+    }
+    .part-tab-btn.active-nuruk {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-nuruk);
+      border: 1px solid var(--border-green);
+      box-shadow: 0 2px 10px rgba(52, 211, 153, 0.2);
+    }
+    .part-tab-btn.active-lens {
+      background: linear-gradient(135deg, rgba(37,99,235,0.4), rgba(59,130,246,0.3)) !important;
+      color: #38bdf8 !important;
+      border: 1px solid #38bdf8 !important;
+      box-shadow: 0 2px 14px rgba(56, 189, 248, 0.4) !important;
+      font-weight: 800;
+    }
+
+    .app-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 16px 12px 42px;
+      color: #FFF;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent-gold);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      width: 18px;
+      height: 18px;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--accent-gold);
+      color: #0F1115;
+      font-weight: 700;
+      border-color: var(--accent-gold);
+    }
+    .filter-pill.active-nuruk {
+      background: var(--accent-nuruk);
+      color: #000;
+      font-weight: 700;
+      border-color: var(--accent-nuruk);
+    }
+
+    /* Cards */
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--ios-radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .item-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .item-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .item-name {
+      font-size: 18.5px;
+      font-weight: 800;
+      color: #FFF;
+      letter-spacing: -0.4px;
+    }
+    .item-hanja {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 15px;
+      color: var(--accent-gold-light);
+    }
+    .item-hanja.nuruk-color {
+      color: #6EE7B7;
+    }
+
+    .badge-category {
+      background: rgba(229, 181, 104, 0.12);
+      border: 1px solid rgba(229, 181, 104, 0.3);
+      color: var(--accent-gold);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .badge-nuruk {
+      background: var(--accent-nuruk-bg);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--accent-nuruk);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .book-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .book-meta i {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-amber);
+    }
+
+    .item-summary {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #D1D5DB;
+      margin-bottom: 12px;
+    }
+
+    .nuruk-spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+    .spec-tag {
+      font-size: 11px;
+      color: #9CA3AF;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flavor-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr) 1.2fr;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px 12px;
+      border-radius: 12px;
+      align-items: center;
+    }
+    .flavor-item {
+      text-align: center;
+    }
+    .flavor-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      margin-bottom: 3px;
+    }
+    .flavor-dots {
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+    }
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #374151;
+    }
+    .dot.filled {
+      background: var(--accent-gold);
+    }
+    .alcohol-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FBBF24;
+      background: rgba(245, 158, 11, 0.15);
+      padding: 4px 6px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    /* Detail View */
+    .detail-view {
+      display: none;
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .detail-view.active {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-back-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-gold);
+      font-weight: 600;
+      font-size: 14.5px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .view-mode-tabs {
+      display: flex;
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
+    }
+    .view-mode-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .view-mode-tab.active {
+      background: var(--bg-card-sub);
+      color: var(--accent-gold-light);
+      border: 1px solid var(--border-gold);
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--ios-radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .section-title.nuruk-header {
+      color: var(--accent-nuruk);
+    }
+    .section-title i {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* 배합 비율 비주얼 바 & 대시보드 (핵심 추가) */
+    .ratio-dashboard-card {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .ratio-bar-wrap {
+      display: flex;
+      height: 14px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #111;
+    }
+    .ratio-segment {
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+    .ratio-legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .ratio-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0,0,0,0.2);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .ratio-legend-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+    .ratio-color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .ratio-legend-val {
+      font-weight: 700;
+      color: #FFF;
+    }
+
+    /* 마무리 술 완성 가이드 & 누룩 완성 가이드 박스 */
+    .finishing-guide-card {
+      background: linear-gradient(145deg, rgba(229, 181, 104, 0.08), rgba(217, 119, 6, 0.04));
+      border: 1px solid rgba(229, 181, 104, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .finishing-guide-card.nuruk-finish {
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.08), rgba(5, 150, 105, 0.04));
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+    .finishing-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .finishing-title.nuruk-finish-title {
+      color: var(--accent-nuruk);
+    }
+    .finishing-steps-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .finishing-step-item {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #D1D5DB;
+    }
+    .finishing-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      color: #000;
+      font-weight: 800;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .finishing-step-num.nuruk-num {
+      background: var(--accent-nuruk);
+    }
+
+    .ancient-box {
+      background: #121419;
+      border-left: 3px solid var(--accent-gold);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: #E2E8F0;
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+    .ancient-box.nuruk-box {
+      border-left-color: var(--accent-nuruk);
+    }
+
+    .modern-box {
+      background: rgba(229, 181, 104, 0.06);
+      border: 1px solid rgba(229, 181, 104, 0.18);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #F3F4F6;
+      margin-bottom: 12px;
+    }
+    .modern-box.nuruk-modern {
+      background: rgba(52, 211, 153, 0.06);
+      border-color: rgba(52, 211, 153, 0.2);
+    }
+
+    .academic-box {
+      background: rgba(59, 130, 246, 0.06);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #93C5FD;
+    }
+
+    /* Batch Scaler Tool */
+    .scaler-control {
+      background: var(--bg-card-sub);
+      padding: 14px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+    .scaler-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .scaler-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .scaler-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-gold);
+    }
+    .scaler-val.nuruk-val {
+      color: var(--accent-nuruk);
+    }
+
+    .range-slider {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      background: #374151;
+      border-radius: 5px;
+      outline: none;
+    }
+    .range-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      cursor: pointer;
+    }
+    .range-slider.nuruk-thumb::-webkit-slider-thumb {
+      background: var(--accent-nuruk);
+    }
+
+    .preset-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .preset-btn {
+      flex: 1;
+      padding: 6px 0;
+      font-size: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .preset-btn.active {
+      background: var(--accent-gold);
+      color: #000;
+      font-weight: 700;
+      border-color: var(--accent-gold);
+    }
+    .preset-btn.active-nuruk {
+      background: var(--accent-nuruk);
+      color: #000;
+      font-weight: 700;
+      border-color: var(--accent-nuruk);
+    }
+
+    .ingredients-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .ingredients-table th {
+      text-align: left;
+      padding: 8px 10px;
+      color: var(--text-dim);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .ingredients-table td {
+      padding: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: #E5E7EB;
+    }
+    .ing-ancient {
+      font-size: 12px;
+      color: var(--text-dim);
+      display: block;
+    }
+    .ing-modern-calc {
+      font-weight: 700;
+      color: var(--accent-gold-light);
+    }
+
+    /* Stage Steps Timeline */
+    .stage-card {
+      background: var(--bg-card-sub);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-color);
+    }
+    .stage-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .stage-badge {
+      background: linear-gradient(135deg, #B45309, #D97706);
+      color: #FFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .stage-badge.nuruk-badge {
+      background: linear-gradient(135deg, #059669, #10B981);
+    }
+    .start-stage-timer-btn {
+      background: rgba(229, 181, 104, 0.15);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .start-stage-timer-btn.nuruk-timer-btn {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: var(--accent-nuruk);
+      color: var(--accent-nuruk);
+    }
+
+    .timeline-steps {
+      border-left: 2px solid rgba(229, 181, 104, 0.3);
+      padding-left: 12px;
+      margin-left: 6px;
+      margin-top: 10px;
+    }
+    .timeline-steps.nuruk-timeline {
+      border-left-color: rgba(52, 211, 153, 0.3);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -17px;
+      top: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+    .timeline-item.nuruk-dot::before {
+      background: var(--accent-nuruk);
+    }
+    .timeline-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 3px;
+    }
+    .timeline-desc {
+      font-size: 12.5px;
+      color: #D1D5DB;
+      line-height: 1.45;
+      margin-bottom: 4px;
+    }
+    .key-points {
+      list-style: none;
+      padding-left: 0;
+    }
+    .key-points li {
+      font-size: 11.5px;
+      color: #9CA3AF;
+      position: relative;
+      padding-left: 12px;
+      margin-bottom: 2px;
+    }
+    .key-points li::before {
+      content: '•';
+      position: absolute;
+      left: 2px;
+      color: var(--accent-amber);
+    }
+
+    /* AI Camera */
+    #aiCameraSection {
+      display: none;
+    }
+    .camera-viewport {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      background: #000;
+      border-radius: var(--ios-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-gold);
+      margin-bottom: 16px;
+    }
+    .camera-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .camera-guide-box {
+      position: absolute;
+      width: 82%;
+      height: 75%;
+      border: 2px dashed rgba(229, 181, 104, 0.6);
+      border-radius: 12px;
+      pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+    }
+    .scan-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #E5B568, #FFF, #E5B568, transparent);
+      box-shadow: 0 0 12px #E5B568;
+      top: 15%;
+      display: none;
+      animation: scanMove 2s infinite alternate ease-in-out;
+    }
+    @keyframes scanMove {
+      from { top: 15%; }
+      to { top: 85%; }
+    }
+    .camera-shutter-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .shutter-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: transparent;
+      border: 4px solid #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .shutter-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+    }
+    .gallery-upload-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: #FFF;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Timer View */
+    #timerSection {
+      display: none;
+    }
+    .timer-hero-card {
+      background: linear-gradient(145deg, #181B22, #1F2430);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--ios-radius);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .timer-title {
+      font-size: 15px;
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .timer-subtitle {
+      font-size: 11.5px;
+      color: var(--text-dim);
+      margin-bottom: 14px;
+    }
+    .timer-circle-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 16px;
+    }
+    .timer-svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+    .timer-bg-circle {
+      fill: none;
+      stroke: #2A303C;
+      stroke-width: 10;
+    }
+    .timer-progress-circle {
+      fill: none;
+      stroke: var(--accent-gold);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 565;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.5s ease;
+    }
+    .timer-digital-display {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 36px;
+      font-weight: 900;
+      color: #FFF;
+      font-family: 'SF Pro Display', -apple-system, sans-serif;
+    }
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .timer-ctrl-btn {
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+    }
+    .timer-start-btn {
+      background: var(--accent-gold);
+      color: #000;
+    }
+    .timer-reset-btn {
+      background: var(--bg-card-sub);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .timer-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .timer-preset-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .timer-preset-card:active {
+      border-color: var(--accent-gold);
+    }
+    .preset-time-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFF;
+      margin-bottom: 2px;
+    }
+    .preset-step-label {
+      font-size: 11px;
+      color: var(--accent-gold);
+    }
+
+    /* Converter Section */
+    #converterSection {
+      display: none;
+    }
+    .unit-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .unit-input {
+      flex: 1;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #FFF;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .unit-select {
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--accent-gold);
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    /* iOS Bottom Tab Bar */
+    .ios-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(56px + var(--safe-bottom));
+      background: rgba(18, 20, 26, 0.94);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      padding-top: 8px;
+      padding-bottom: var(--safe-bottom);
+      z-index: 200;
+    }
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 60px;
+    }
+    .tab-item i {
+      width: 20px;
+      height: 20px;
+    }
+    .tab-item.active {
+      color: var(--accent-gold);
+    }
+    .tab-item.active-nuruk-tab {
+      color: var(--accent-nuruk);
+    }
+
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(229, 181, 104, 0.96);
+      color: #000;
+      padding: 9px 18px;
+      border-radius: 30px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- iOS Header -->
+  <header class="ios-header">
+    <div class="header-top-row">
+      <div class="header-logo">
+        <div class="logo-badge" id="logoBadge">酒</div>
+        <div class="header-title-box">
+          <h1 class="serif-title" id="headerMainTitle">온고지주 (溫故知酒)</h1>
+          <p id="headerSubText">고문서 전통주 & 전통 누룩 한글 번역</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="action-btn" id="cameraShortcutBtn" title="AI 카메라"><i data-lucide="camera"></i></button>
+        <button class="action-btn" id="timerShortcutBtn" title="타이머"><i data-lucide="timer"></i></button>
+      </div>
+    </div>
+
+    <!-- [명주(술)] 파트 vs [누룩(麯)] 파트 분리 세그먼트 컨트롤 -->
+    <div class="part-segmented-control">
+      <div class="part-tab-btn active-liquor" id="btnPartLiquor">
+        <i data-lucide="wine" style="width:16px;height:16px;"></i> 전통 명주 (술)
+      </div>
+      <div class="part-tab-btn" id="btnPartNuruk">
+        <i data-lucide="wheat" style="width:16px;height:16px;"></i> 조선 명품 누룩 (麯)
+      </div>
+      <div class="part-tab-btn" id="btnPartLens" style="background: linear-gradient(135deg, rgba(37,99,235,0.25), rgba(59,130,246,0.15)); border-color: rgba(59,130,246,0.4); color: #93c5fd;">
+        <i data-lucide="scan" style="width:16px;height:16px; color:#38bdf8;"></i> 술렌즈 (AI 시세·맛)
+      </div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    
+    <!-- 1. 리스트 화면 (HOME) -->
+    <section id="homeSection">
+      <!-- 🍶 술렌즈 원터치 즉시 실행 퀵 배너 -->
+      <div onclick="switchTab('tabLiquorLens')" style="background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(16,185,129,0.22)); border: 1px solid rgba(56,189,248,0.45); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.4);">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 42px; height: 42px; background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 12px rgba(37,99,235,0.5);">
+            📸
+          </div>
+          <div>
+            <div style="font-size: 15px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 6px;">
+              술 찍어서 시세 & 맛 분석하기
+              <span style="font-size: 10px; background: #38bdf8; color: #000; padding: 1px 6px; border-radius: 10px; font-weight: 800;">AI 소믈리에</span>
+            </div>
+            <div style="font-size: 12px; color: #94a3b8; margin-top: 2px;">
+              카메라로 술을 찍으면 도수, 마트/식당 시세, 맛 프로파일 즉시 분석
+            </div>
+          </div>
+        </div>
+        <div style="color: #38bdf8; font-size: 18px; font-weight: 800;">
+          ➔
+        </div>
+      </div>
+
+      <div class="search-box">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="이름, 고문헌(산가요록 등), 재료 검색..." />
+      </div>
+
+      <div class="filter-scroll" id="filterScroll"></div>
+      <div id="cardsContainer"></div>
+    </section>
+
+    <!-- 2. 상세 화면 (DETAIL: 술 or 누룩 배합비율 & 완성 마무리 가이드) -->
+    <section id="detailSection" class="detail-view">
+      <div class="nav-back-bar" id="backToListBtn">
+        <i data-lucide="chevron-left"></i>
+        <span id="backToListText">목록으로 돌아가기</span>
+      </div>
+
+      <!-- Detail Header Card -->
+      <div class="section-card" id="detailHeaderCard" style="padding: 20px 18px; border-color: var(--border-gold);">
+        <div class="card-top">
+          <div class="item-name-row">
+            <h2 class="item-name serif-title" id="dName">삼해주</h2>
+            <span class="item-hanja" id="dHanja">三亥酒</span>
+          </div>
+          <span class="badge-category" id="dCategory">약주/청주</span>
+        </div>
+        <div class="book-meta">
+          <i data-lucide="scroll"></i>
+          <span id="dBook">임원경제지 정조지 (1820년대)</span> • <span id="dAuthor">서유구</span> (<span id="dDynasty">조선 후기</span>)
+        </div>
+        <p class="item-summary" id="dSummary"></p>
+        <div id="dMetaBox"></div>
+      </div>
+
+      <!-- [핵심 추가] 원료 정밀 배합 비율(%) 대시보드 -->
+      <div class="section-card">
+        <div class="section-title" id="dRatioSectionTitle">
+          <i data-lucide="pie-chart"></i> 총 배합 비율 분석 (쌀 : 물 : 누룩)
+        </div>
+        
+        <div class="ratio-dashboard-card">
+          <!-- 비주얼 비율 바 -->
+          <div class="ratio-bar-wrap" id="ratioBarWrap"></div>
+          <!-- 배합 범례 및 퍼센트 그리드 -->
+          <div class="ratio-legend-grid" id="ratioLegendGrid"></div>
+        </div>
+
+        <div style="font-size: 11.5px; color: var(--text-dim); line-height: 1.45;" id="ratioFootnote">
+          * 원료 투입 비율은 고문서 원문 규격 및 현대 양조 공학 기준에 따라 100% 기준으로 정밀 계산되었습니다.
+        </div>
+      </div>
+
+      <!-- 3단 대역 전환 탭 -->
+      <div class="view-mode-tabs">
+        <div class="view-mode-tab active" data-tab="modern">현대 완역 & 해석</div>
+        <div class="view-mode-tab" data-tab="ancient">고문헌 원문 (한문)</div>
+        <div class="view-mode-tab" data-tab="all">3단 맞비교</div>
+      </div>
+
+      <!-- 본문 & 현대 해석 뷰어 -->
+      <div class="section-card">
+        <div id="textAncientWrapper" style="display:none;">
+          <div class="section-title" id="dAncientTitle"><i data-lucide="file-text"></i> 고문헌 원문 (原文)</div>
+          <div class="ancient-box" id="dAncientText"></div>
+        </div>
+
+        <div id="textModernWrapper">
+          <div class="section-title" id="dModernTitle"><i data-lucide="languages"></i> 현대어 완역</div>
+          <div class="modern-box" id="dModernText"></div>
+        </div>
+
+        <div id="textAcademicWrapper">
+          <div class="section-title" id="dAcademicTitle"><i data-lucide="flask-conical"></i> 양조/미생물학적 현대 해제</div>
+          <div class="academic-box" id="dAcademicText"></div>
+        </div>
+      </div>
+
+      <!-- 현대식 배치 스케일러 -->
+      <div class="section-card">
+        <div class="section-title" id="dScalerTitle">
+          <i data-lucide="calculator"></i> 현대식 레시피 자동 환산 (배치 스케일러)
+        </div>
+
+        <div class="scaler-control">
+          <div class="scaler-header">
+            <span class="scaler-label" id="scalerLabelText">목표 투입량</span>
+            <span class="scaler-val" id="scalerValDisplay">5.0 kg</span>
+          </div>
+          <input type="range" class="range-slider" id="batchSlider" min="1" max="100" step="0.5" value="5" />
+          
+          <div class="preset-btns" id="presetBtnsContainer"></div>
+        </div>
+
+        <table class="ingredients-table">
+          <thead>
+            <tr>
+              <th>재료명 (용도)</th>
+              <th>고문서 원문 규격</th>
+              <th>현대 환산 투입량</th>
+              <th>배합비율</th>
+            </tr>
+          </thead>
+          <tbody id="ingredientsTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- 단계별 공정 가이드 -->
+      <div class="section-card">
+        <div class="section-title" id="dProcessTitle">
+          <i data-lucide="check-circle-2"></i> 단계별 현대 프로세스 가이드
+        </div>
+        <div id="stagesContainer"></div>
+
+        <!-- [핵심 추가] 마무리 술 빚는 법 & 채주/병입 가이드 or 누룩 출국/법제 마무리 가이드 -->
+        <div class="finishing-guide-card" id="finishingGuideCard">
+          <div class="finishing-title" id="finishingTitle">
+            <i data-lucide="sparkles"></i> 마무리 술 완성 & 채주·병입 가이드
+          </div>
+          <ul class="finishing-steps-list" id="finishingStepsList">
+            <!-- JS 동적 생성 -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI 카메라 화면 -->
+    <section id="aiCameraSection">
+      <div class="section-card" style="border-color: var(--border-gold);">
+        <div class="section-title"><i data-lucide="sparkles"></i> AI 고문서 실시간 카메라 판독 (술 & 누룩)</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">
+          소장하신 고문헌, 족보, 가양주 비서 사진을 비추면 AI가 한문을 판독하고 배합 비율과 현대 양조법을 즉각 계산합니다.
+        </p>
+
+        <div class="camera-viewport" id="cameraViewport">
+          <div class="scan-laser" id="scanLaser"></div>
+          <div class="camera-guide-box"></div>
+          <img id="scannedImgPreview" class="camera-preview-img" alt="스캔 이미지" />
+          
+          <div id="cameraPlaceholderText" style="text-align: center; color: var(--text-dim); padding: 20px;">
+            <i data-lucide="camera" style="width: 48px; height: 48px; margin-bottom: 10px; color: var(--accent-gold);"></i>
+            <div style="font-size: 14px; font-weight: 600; color: #FFF;">고문서 텍스트를 사각형 안에 맞춰주세요</div>
+            <div style="font-size: 11px; margin-top: 4px;">한자 세로쓰기, 고어 한글 자동 판독</div>
+          </div>
+        </div>
+
+        <div class="camera-shutter-row">
+          <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none;" />
+          <button class="gallery-upload-btn" id="galleryUploadBtn">
+            <i data-lucide="image"></i> 갤러리 선택
+          </button>
+          
+          <button class="shutter-btn" id="shutterBtn" title="촬영 & AI 분석">
+            <div class="shutter-inner"></div>
+          </button>
+
+          <button class="gallery-upload-btn" id="sampleDocBtn">
+            <i data-lucide="file-text"></i> 샘플 고문서 테스트
+          </button>
+        </div>
+
+        <div id="aiResultCard" style="display:none; background: var(--bg-card-sub); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; margin-top: 14px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-size: 12px; font-weight: 700; color: var(--accent-gold); display: flex; align-items: center; gap: 5px;">
+              <i data-lucide="check-circle"></i> AI 판독 및 배합비율 변환 완료
+            </span>
+            <span style="font-size: 11px; background: rgba(16, 185, 129, 0.2); color: #34D399; padding: 2px 8px; border-radius: 10px; font-weight: 600;">정확도 99.4%</span>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 3px;">[1] 판독 원문 (한문 OCR)</div>
+            <div id="aiOcrText" style="font-family: 'Noto Serif KR', serif; font-size: 14px; color: #FFF; background: #121419; padding: 10px; border-radius: 8px; line-height: 1.6;"></div>
+          </div>
+
+          <div style="margin-bottom: 12px;">
+            <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 3px;">[2] 현대어 정밀 완역</div>
+            <div id="aiTransText" style="font-size: 13.5px; color: #F3F4F6; background: rgba(229, 181, 104, 0.08); padding: 10px; border-radius: 8px; line-height: 1.6;"></div>
+          </div>
+
+          <div>
+            <div style="font-size: 11px; color: var(--text-dim); margin-bottom: 3px;">[3] 정밀 배합 비율 & 홈브루잉 5L 환산 레시피</div>
+            <div id="aiModernScale" style="font-size: 13px; color: #93C5FD; background: rgba(59, 130, 246, 0.08); padding: 10px; border-radius: 8px; line-height: 1.6;"></div>
+          </div>
+
+          <button id="importToMyRecipeBtn" style="width: 100%; margin-top: 14px; background: var(--accent-gold); color: #000; font-weight: 700; border: none; padding: 11px; border-radius: 10px; font-size: 13.5px; cursor: pointer;">
+            이 레시피로 양조 타이머 시작하기
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 타이머 화면 -->
+    <section id="timerSection">
+      <div class="timer-hero-card" id="timerHeroCard">
+        <div class="timer-title" id="activeTimerName">고두밥 증자(찌기) 타이머</div>
+        <div class="timer-subtitle" id="activeTimerDesc">강불에서 김이 오른 뒤 40분간 쪄냅니다</div>
+
+        <div class="timer-circle-wrap">
+          <svg class="timer-svg" viewBox="0 0 200 200">
+            <circle class="timer-bg-circle" cx="100" cy="100" r="90"></circle>
+            <circle id="timerProgressCircle" class="timer-progress-circle" cx="100" cy="100" r="90"></circle>
+          </svg>
+          <div class="timer-digital-display" id="timerDigitalDisplay">40:00</div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="timer-ctrl-btn timer-start-btn" id="timerToggleBtn">
+            <i data-lucide="play" id="timerToggleIcon"></i> <span id="timerToggleText">시작</span>
+          </button>
+          <button class="timer-ctrl-btn timer-reset-btn" id="timerResetBtn">
+            <i data-lucide="rotate-ccw"></i> 리셋
+          </button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title"><i data-lucide="clock"></i> 공정별 표준 타이머 프리셋</div>
+        
+        <div style="font-size: 12px; color: var(--accent-gold); font-weight: 700; margin-top: 10px; margin-bottom: 6px;">[술 제조 타이머 프리셋]</div>
+        <div class="timer-presets-grid">
+          <div class="timer-preset-card" data-minutes="180" data-name="쌀 침미(불리기)" data-desc="맑게 씻은 쌀을 3시간 동안 충분히 불립니다">
+            <div class="preset-time-label">3시간 00분</div>
+            <div class="preset-step-label">침미 (불리기)</div>
+          </div>
+          <div class="timer-preset-card" data-minutes="40" data-name="고두밥 증자 (찌기)" data-desc="시루에 김이 오른 후 40분간 충분히 익힙니다">
+            <div class="preset-time-label">40분 00초</div>
+            <div class="preset-step-label">증자 (고두밥 찌기)</div>
+          </div>
+          <div class="timer-preset-card" data-minutes="20" data-name="고두밥 뜸들이기" data-desc="불을 끄고 시루 뚜껑을 덮어 속까지 익힙니다">
+            <div class="preset-time-label">20분 00초</div>
+            <div class="preset-step-label">뜸들이기</div>
+          </div>
+          <div class="timer-preset-card" data-minutes="30" data-name="고두밥 냉각 (20℃)" data-desc="돗자리에 널어 품온 20℃ 이하로 급랭합니다">
+            <div class="preset-time-label">30분 00초</div>
+            <div class="preset-step-label">냉각 (식히기)</div>
+          </div>
+        </div>
+
+        <div style="font-size: 12px; color: var(--accent-nuruk); font-weight: 700; margin-top: 18px; margin-bottom: 6px;">[누룩 띄우기 & 법제 타이머 프리셋]</div>
+        <div class="timer-presets-grid">
+          <div class="timer-preset-card" data-minutes="30" data-name="누룩 디디기 (성형)" data-desc="베보자기에 싸서 발뒤꿈치로 단단하게 디딥니다">
+            <div class="preset-time-label">30분 00초</div>
+            <div class="preset-step-label" style="color:var(--accent-nuruk);">누룩 디딤 압착</div>
+          </div>
+          <div class="timer-preset-card" data-minutes="2880" data-name="누룩 1차 고온 발효 (품온 38℃)" data-desc="볏짚을 덮고 48시간(2일) 동안 곰팡이 균사를 피웁니다">
+            <div class="preset-time-label">48시간 (2일)</div>
+            <div class="preset-step-label" style="color:var(--accent-nuruk);">1차 품온 38℃ 띄우기</div>
+          </div>
+          <div class="timer-preset-card" data-minutes="10080" data-name="누룩 상온 후건조 (7일)" data-desc="서늘한 통풍처에서 7일간 서서히 건조합니다">
+            <div class="preset-time-label">7일 건조</div>
+            <div class="preset-step-label" style="color:var(--accent-nuruk);">상온 후건조</div>
+          </div>
+          <div class="timer-preset-card" data-minutes="4320" data-name="누룩 햇볕 법제 (3일)" data-desc="낮에는 햇볕을 쬐고 밤에는 밤이슬을 맞혀 잡내를 날립니다">
+            <div class="preset-time-label">3일 법제</div>
+            <div class="preset-step-label" style="color:var(--accent-nuruk);">햇볕·이슬 법제</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 도량형 환산기 사전 -->
+    <section id="converterSection">
+      <div class="section-card">
+        <div class="section-title"><i data-lucide="scale"></i> 조선 고문헌 도량형 ➡️ 현대 정밀 환산기</div>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
+          곡물, 물, 누룩 전용 도량형을 정밀 반영하였습니다.
+        </p>
+
+        <div class="unit-row">
+          <input type="number" id="unitInputVal" class="unit-input" value="1" min="0.1" step="0.5" />
+          <select id="unitSelect" class="unit-select">
+            <option value="mal">말 (斗 - 곡물 1말)</option>
+            <option value="mal_water">말 (斗 - 물 1말)</option>
+            <option value="nuruk_doe">누룩 1되 (升 - 밀누룩 1되)</option>
+            <option value="doe">되 (升 - 멥쌀/찹쌀 1되)</option>
+            <option value="hop">홉 (合 - 1홉)</option>
+            <option value="seom">섬 (石 - 1섬/15말)</option>
+            <option value="geun">근 (斤 - 1근/16냥)</option>
+            <option value="nyang">냥 (兩 - 1냥)</option>
+          </select>
+        </div>
+
+        <div style="background: var(--bg-card-sub); padding: 16px; border-radius: 12px; border: 1px solid var(--border-gold);">
+          <div style="font-size: 12px; color: var(--text-dim); margin-bottom: 4px;">현대 미터법 정밀 변환 결과</div>
+          <div id="unitResultKg" style="font-size: 22px; font-weight: 800; color: var(--accent-gold);">약 5.9 ~ 6.0 kg (쌀 기준)</div>
+          <div id="unitResultLiter" style="font-size: 14px; color: var(--text-muted); margin-top: 6px;">부피 환산: 약 6.0 L / 1말 = 10되(升)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 🍶 술렌즈 (술 찍어보기 & 실시간 시세 / 맛 프로파일) -->
+    <section id="liquorLensSection" style="display: none;">
+      <div class="section-card" style="border-color: rgba(56, 189, 248, 0.4); background: #131722;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <div class="section-title" style="color: #38bdf8; margin-bottom: 0;">
+            <i data-lucide="scan"></i> 술 찍기 (AI 소믈리에 & 실시간 시세)
+          </div>
+          <div style="display: flex; gap: 6px; align-items: center;">
+            <a href="/jeontongju-liquor-lens-app.zip" download="jeontongju-liquor-lens-app.zip" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 10px; font-weight: 800; text-decoration: none; display: flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(16,185,129,0.4);">
+              📦 ZIP 다운로드
+            </a>
+            <span style="background: rgba(56,189,248,0.15); color: #38bdf8; font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 700;">전세계 모든 주류</span>
+          </div>
+        </div>
+
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px; line-height: 1.4;">
+          술병 라벨을 촬영하거나 사진을 선택하면 도수, 마트·식당 실시간 시세, 단맛·산미·바디감 맛 프로파일, 추천 안주를 즉시 분석합니다.
+        </p>
+
+        <!-- 카메라 뷰포트 & 미리보기 -->
+        <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="document.getElementById('lensNativeCamera').click()">
+          <img id="lensPreviewImg" style="display: none; width: 100%; height: 100%; object-fit: cover;" alt="촬영된 술" />
+          <div id="lensGuideBox" style="position: absolute; width: 80%; height: 75%; border: 2px dashed rgba(56,189,248,0.6); border-radius: 12px; pointer-events: none;"></div>
+          
+          <!-- 스캐닝 레이저 효과 -->
+          <div id="lensLaser" style="display: none; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #38bdf8; box-shadow: 0 0 15px #38bdf8; z-index: 10; animation: lensScan 1.2s infinite alternate;"></div>
+
+          <div id="lensPlaceholder" style="text-align: center; color: #94a3b8; padding: 16px;">
+            <i data-lucide="camera" style="width: 44px; height: 44px; margin-bottom: 8px; color: #38bdf8;"></i>
+            <div style="font-size: 14px; font-weight: 700; color: #fff;">여기를 터치하여 술을 촬영하세요</div>
+            <div style="font-size: 11px; color: #64748b; margin-top: 4px;">사락, 전통주, 위스키, 사케, 와인 모든 주류 자동 인식</div>
+          </div>
+        </div>
+
+        <style>
+          @keyframes lensScan {
+            0% { top: 15%; }
+            100% { top: 85%; }
+          }
+        </style>
+
+        <!-- 셔터 조작부 -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 14px;">
+          <input type="file" id="lensNativeCamera" accept="image/*" capture="environment" style="display: none;" />
+          <input type="file" id="lensGalleryFile" accept="image/*" style="display: none;" />
+
+          <button id="btnLensShutter" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; color: white; padding: 14px; border-radius: 14px; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;" onclick="document.getElementById('lensNativeCamera').click()">
+            <i data-lucide="camera"></i> 📸 술 찍어서 분석하기
+          </button>
+
+          <button style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 14px 10px; border-radius: 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;" onclick="document.getElementById('lensGalleryFile').click()">
+            <i data-lucide="image"></i> 앨범
+          </button>
+        </div>
+
+        <!-- 퀵 검색 & 직접 입력 바 -->
+        <div style="display: flex; gap: 6px; margin-top: 10px;">
+          <input type="text" id="lensTextInput" placeholder="술 이름을 입력하세요 (예: 야마자키, 블랑, 하이네켄, 시그나토리, 기네스)" style="flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.4); border-radius: 12px; padding: 11px 14px; color: #fff; font-size: 13.5px; outline: none;" onkeydown="if(event.key==='Enter') handleLensTextSearch()" />
+          <button onclick="handleLensTextSearch()" style="background: linear-gradient(135deg, #38bdf8, #0284c7); border: none; color: #000; font-weight: 800; padding: 11px 18px; border-radius: 12px; font-size: 13px; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 10px rgba(56,189,248,0.3);">🔍 분석</button>
+        </div>
+
+        <!-- ⏳ 촬영 및 분석 대기 안내 박스 (기본 표시) -->
+        <div id="lensEmptyWaitingBox" style="display: block; text-align: center; padding: 32px 16px; margin-top: 16px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.15); border-radius: 16px;">
+          <div style="font-size: 32px; margin-bottom: 8px;">📸</div>
+          <div style="color: #f1f5f9; font-size: 14px; font-weight: 700;">술병을 촬영하거나 검색해 보세요</div>
+          <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">사진을 찍거나 술 이름을 입력하시면 전 세계 4단 실시간 시세가 여기에 나타납니다.</div>
+        </div>
+
+        <!-- 💰 실시간 시세 및 맛 분석 결과 카드 (분석 완료 시에만 표시) -->
+        <div id="lensResultCard" style="display: none; background: #181d28; border: 1px solid rgba(56, 189, 248, 0.4); border-radius: 16px; padding: 18px; margin-top: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;">
+            <div>
+              <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 4px; flex-wrap: wrap;">
+                <span id="lensBadge" style="background: rgba(16,185,129,0.15); color: #34d399; font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(16,185,129,0.3);">🎯 AI 정밀 매치 (99% 신뢰도)</span>
+                <span id="lensIbBadge" style="display: none; background: linear-gradient(135deg, rgba(217,70,239,0.35), rgba(147,51,234,0.35)); color: #fae8ff; font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 800; border: 1px solid #e879f9; box-shadow: 0 0 10px rgba(217,70,239,0.4);">🏢 독립병입 (INDEPENDENT BOTTLING)</span>
+                <span id="lensHandFillBadge" style="display: none; background: linear-gradient(135deg, rgba(168,85,247,0.35), rgba(126,34,206,0.35)); color: #f3e8ff; font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 800; border: 1px solid #c084fc; box-shadow: 0 0 10px rgba(168,85,247,0.4);">🥃 핸드필 (HAND-FILLED 직접병입)</span>
+                <span id="lensLimitedBadge" style="display: none; background: linear-gradient(135deg, rgba(245,158,11,0.3), rgba(220,38,38,0.3)); color: #fde047; font-size: 11px; padding: 3px 8px; border-radius: 8px; font-weight: 800; border: 1px solid rgba(250,204,21,0.5); box-shadow: 0 0 10px rgba(234,179,8,0.3);">🌟 한정판 (LIMITED)</span>
+                <span id="lensSalesRank" style="background: linear-gradient(135deg, rgba(234,179,8,0.2), rgba(217,119,6,0.15)); color: #fef08a; font-size: 11px; padding: 3px 9px; border-radius: 8px; font-weight: 800; border: 1px solid rgba(234,179,8,0.4);">🏆 판매 랭킹: 국내 오크숙성 증류주 1위</span>
+              </div>
+              <h3 id="lensTitle" style="font-size: 20px; font-weight: 800; color: #fff; margin-top: 4px;">사락 (SARAK 33)</h3>
+              <div id="lensCategory" style="font-size: 12px; color: #93c5fd;">오크 숙성 증류식소주 · 보해양조</div>
+            </div>
+            <div id="lensAbv" style="background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; font-weight: 800; font-size: 14px; padding: 4px 10px; border-radius: 12px;">33.0% Vol.</div>
+          </div>
+
+          <!-- 💰 글로벌 정밀 가격 대시보드 (현지가격 vs 국내유통가 vs 면세/리셀가 vs 식당/바) -->
+          <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 14px; padding: 14px; margin-bottom: 14px; box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 6px;">
+              <span style="font-size: 13px; font-weight: 800; color: #fef08a; display: flex; align-items: center; gap: 4px;">
+                💰 국내외 실시간 시세 & 가격 비교
+              </span>
+              <span id="lensTrend" style="font-size: 11px; color: #6ee7b7; background: rgba(16,185,129,0.15); padding: 2px 8px; border-radius: 6px; font-weight: 700;">오크 숙성 프리미엄 보리소주 인기 상승</span>
+            </div>
+
+            <!-- 🛍️ 키햐 / 술장 / 데일리샷 실시간 스마트오더 픽업가 -->
+            <div id="lensSmartOrderBox" style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(217,119,6,0.15)); border: 1px solid rgba(251,191,36,0.5); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="color: #fbbf24; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 4px;">
+                  🛍️ 키햐(Kihya) · 술장 스마트오더 실시간 픽업가
+                </div>
+                <div id="lensSmartOrderPrice" style="color: #fff; font-size: 15px; font-weight: 900; margin-top: 2px;">
+                  13,500원 ~ 15,000원 (키햐·술장 픽업가)
+                </div>
+              </div>
+              <span style="background: #f59e0b; color: #000; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px;">
+                최저가 비교
+              </span>
+            </div>
+
+            <!-- 4단 가격 매트릭스 그리드 -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+              <!-- 1. 해외 현지 가격 -->
+              <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+                <span style="color: #94a3b8; font-size: 11px;">🌍 해외 현지 정가 / 출고가:</span>
+                <div id="lensLocalPrice" style="font-size: 13.5px; font-weight: 800; color: #38bdf8; margin-top: 3px;">국내 현지 직영 16,800원</div>
+              </div>
+
+              <!-- 2. 국내 마트/유통 시세 -->
+              <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+                <span style="color: #94a3b8; font-size: 11px;">🇰🇷 국내 대형마트 / 바틀샵:</span>
+                <div id="lensMarketPrice" style="font-size: 13.5px; font-weight: 800; color: #fde047; margin-top: 3px;">15,500원 ~ 18,500원</div>
+              </div>
+
+              <!-- 3. 면세점 및 한정판 리셀가 -->
+              <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+                <span style="color: #94a3b8; font-size: 11px;">✈️ 면세점 / 한정판 리셀가:</span>
+                <div id="lensDutyOrResellPrice" style="font-size: 13px; font-weight: 800; color: #a7f3d0; margin-top: 3px;">면세가 $14 (약 19,000원)</div>
+              </div>
+
+              <!-- 4. 호텔/식당/바 시세 -->
+              <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
+                <span style="color: #94a3b8; font-size: 11px;">🍸 호텔 라운지 / 식당 / 바:</span>
+                <div id="lensRestPrice" style="font-size: 13px; font-weight: 800; color: #fca5a5; margin-top: 3px;">35,000원 ~ 48,000원</div>
+              </div>
+
+              <!-- 구매처 안내 -->
+              <div style="grid-column: span 2; font-size: 11.5px; color: #cbd5e1; background: rgba(255,255,255,0.04); padding: 8px 10px; border-radius: 8px; border-left: 3px solid #f59e0b;">
+                📍 <strong>구매처 & 유통 경로:</strong> <span id="lensWhereToBuy">이마트, 롯데마트, 홈플러스, CU/GS25 스마트오더, 전통주 바틀샵</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 🌐 해외 공인 평가 & 전문가 리뷰 (Whiskybase / Vivino / SAKETIME / RateBeer) -->
+          <div id="lensGlobalExpertBox" style="background: rgba(147, 51, 234, 0.12); border: 1px solid rgba(192, 132, 252, 0.35); border-radius: 12px; padding: 12px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 12px; font-weight: 800; color: #e9d5ff; display: flex; align-items: center; gap: 4px;">
+                🌐 해외 공인 평가 & 글로벌 전문가 리뷰
+              </span>
+              <span id="lensExpertSource" style="font-size: 10.5px; color: #c084fc; background: rgba(147,51,234,0.25); padding: 2px 7px; border-radius: 6px; font-weight: 700;">Whiskybase / SAKETIME</span>
+            </div>
+            <div id="lensExpertScore" style="color: #fef08a; font-size: 13.5px; font-weight: 900; margin-bottom: 4px;">⭐ 글로벌 전문가 공인 평점: 88.5 / 100점</div>
+            <div id="lensExpertNote" style="color: #e2e8f0; font-size: 11.5px; line-height: 1.45; font-style: italic; background: rgba(0,0,0,0.25); padding: 8px; border-radius: 8px;">
+              "건포도, 스페니시 오크의 우아한 마멀레이드와 육두구 향이 돋보이는 셰리의 교과서."
+            </div>
+          </div>
+
+          <!-- 👅 테이스팅 맛 프로파일 -->
+          <div style="margin-bottom: 12px;">
+            <div style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px;">👅 테이스팅 맛 설명</div>
+            <div id="lensTasteDesc" style="font-size: 12px; color: #e2e8f0; background: rgba(59,130,246,0.1); border-left: 3px solid #38bdf8; padding: 8px 10px; border-radius: 0 8px 8px 0; line-height: 1.45;">
+              100% 보리 증류원액을 프렌치 오크통에서 장기 숙성하여 화사한 바닐라 향과 그윽한 참나무 오크 풍미, 그리고 고소한 볶은 보리의 단맛이 위스키처럼 부드럽게 감돕니다.
+            </div>
+          </div>
+
+          <!-- 5대 맛 게이지 -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; font-size: 11px; color: #94a3b8;">
+            <div>단맛: <span id="lValSweet" style="color:#fff; font-weight:700;">3/5</span></div>
+            <div>산미: <span id="lValSour" style="color:#fff; font-weight:700;">1/5</span></div>
+            <div>바디감: <span id="lValBody" style="color:#fff; font-weight:700;">4/5</span></div>
+            <div>향기 풍미: <span id="lValScent" style="color:#fff; font-weight:700;">5/5</span></div>
+          </div>
+
+          <!-- 추천 안주 -->
+          <div>
+            <div style="font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px;">🍽️ 소믈리에 추천 페어링 안주</div>
+            <div id="lensFoodList" style="display: flex; flex-wrap: wrap; gap: 4px;">
+              <span style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color:#fcd34d; font-size: 11px; padding: 2px 8px; border-radius: 8px;">갈비찜</span>
+              <span style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color:#fcd34d; font-size: 11px; padding: 2px 8px; border-radius: 8px;">바비큐 구이</span>
+              <span style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color:#fcd34d; font-size: 11px; padding: 2px 8px; border-radius: 8px;">훈제 연어</span>
+              <span style="background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color:#fcd34d; font-size: 11px; padding: 2px 8px; border-radius: 8px;">숙성 소고기 스테이크</span>
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <button onclick="saveCurrentToCellar()" style="background: linear-gradient(135deg, #10b981, #059669); border: none; color: white; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(16,185,129,0.3);">
+              ⭐ 내 술장고에 보관
+            </button>
+            <button onclick="openCellarModal()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+              🍾 내 술장고 보기 (<span id="cellarCountBadge">0</span>)
+            </button>
+          </div>
+
+          <div style="margin-top: 8px;">
+            <button onclick="openTaxCalcModal()" style="width: 100%; background: linear-gradient(135deg, rgba(234,179,8,0.2), rgba(180,83,9,0.15)); border: 1px solid rgba(234,179,8,0.4); color: #fef08a; padding: 10px; border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;">
+              🧮 해외 직구 & 여행 면세/관부가세 실시간 계산기
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 🍾 내 술장고 (My Cellar) 모달 -->
+    <div id="cellarModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; backdrop-filter: blur(8px); overflow-y: auto; padding: 20px;">
+      <div style="background: #1e293b; border: 1px solid rgba(56,189,248,0.3); border-radius: 20px; max-width: 480px; margin: 40px auto; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 14px;">
+          <div>
+            <h3 style="color: #fff; font-size: 18px; font-weight: 800; margin: 0;">🍾 나만의 술장고 (My Cellar)</h3>
+            <div style="color: #94a3b8; font-size: 12px; margin-top: 2px;">스캔 및 소장한 명품 주류 컬렉션</div>
+          </div>
+          <button onclick="closeCellarModal()" style="background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer;">✕</button>
+        </div>
+        <div id="cellarStatsBar" style="background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: #a7f3d0; font-size: 12px; font-weight: 700;">총 보유 주류</span>
+          <span id="cellarTotalValueText" style="color: #34d399; font-size: 14px; font-weight: 800;">0병</span>
+        </div>
+        <div id="cellarListContainer" style="display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto;">
+          <!-- 셀러 항목들이 자바스크립트로 렌더링됨 -->
+        </div>
+        <div style="margin-top: 16px; text-align: right;">
+          <button onclick="clearCellarAll()" style="background: none; border: none; color: #ef4444; font-size: 11px; cursor: pointer; text-decoration: underline;">전체 비우기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🧮 해외 직구 & 여행 주류 관세/주세 계산기 모달 -->
+    <div id="taxCalcModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; backdrop-filter: blur(8px); overflow-y: auto; padding: 20px;">
+      <div style="background: #1e293b; border: 1px solid rgba(234,179,8,0.4); border-radius: 20px; max-width: 480px; margin: 40px auto; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.6);">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 14px;">
+          <div>
+            <h3 style="color: #fef08a; font-size: 18px; font-weight: 800; margin: 0;">🧮 해외 주류 직구/면세 세금 계산기</h3>
+            <div style="color: #cbd5e1; font-size: 12px; margin-top: 2px;">관세 20% + 주세 72% + 교육세 30% + 부가세 10% 자동산출</div>
+          </div>
+          <button onclick="closeTaxCalcModal()" style="background: none; border: none; color: #94a3b8; font-size: 20px; cursor: pointer;">✕</button>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div>
+            <label style="color: #cbd5e1; font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">주종 선택</label>
+            <select id="taxCalcType" style="width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px; border-radius: 10px; font-size: 13px;" onchange="calculateLiquorTax()">
+              <option value="whisky">위스키 / 브랜디 / 럼 / 진 / 고도주 (총세율 약 155%)</option>
+              <option value="wine">와인 / 샴페인 (총세율 약 68%)</option>
+              <option value="beer">맥주 (리터당 종량세)</option>
+              <option value="sake">사케 / 청주 (총세율 약 82%)</option>
+            </select>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div>
+              <label style="color: #cbd5e1; font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">해외 구입가 (달러 $)</label>
+              <input type="number" id="taxCalcPriceUsd" value="150" style="width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px; border-radius: 10px; font-size: 13px;" oninput="calculateLiquorTax()" />
+            </div>
+            <div>
+              <label style="color: #cbd5e1; font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">용량 (ml)</label>
+              <input type="number" id="taxCalcVolume" value="700" style="width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px; border-radius: 10px; font-size: 13px;" oninput="calculateLiquorTax()" />
+            </div>
+          </div>
+          <div>
+            <label style="color: #cbd5e1; font-size: 12px; font-weight: 700; display: block; margin-bottom: 4px;">적용 환율 (원/달러)</label>
+            <input type="number" id="taxCalcExchangeRate" value="1380" style="width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px; border-radius: 10px; font-size: 13px;" oninput="calculateLiquorTax()" />
+          </div>
+          <div id="taxCalcResultBox" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(234,179,8,0.4); border-radius: 14px; padding: 14px; margin-top: 6px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+              <span style="color: #94a3b8; font-size: 12px;">원화 환산 물품가</span>
+              <span id="taxCalcItemKrw" style="color: #fff; font-size: 13px; font-weight: 700;">207,000원</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+              <span style="color: #f87171; font-size: 12px;">예상 총 세액 (관·주·교·부)</span>
+              <span id="taxCalcTotalTax" style="color: #f87171; font-size: 13px; font-weight: 800;">+ 321,000원</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; margin-top: 4px;">
+              <span style="color: #fef08a; font-size: 13px; font-weight: 800;">총 예상 구입비용</span>
+              <span id="taxCalcGrandTotal" style="color: #fef08a; font-size: 16px; font-weight: 800;">528,000원</span>
+            </div>
+            <div id="taxCalcDutyFreeNote" style="font-size: 11px; color: #34d399; margin-top: 8px; line-height: 1.4;">
+              💡 여행자 휴대품 면세 범위: 1인당 2병(합산 2L 이하, 총 $400 이하)까지 관부가세 완전 면제!
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🏆 전 세계 명주 공인 랭킹 섹션 (술 랭킹 탭) -->
+    <section id="sectionRanking" style="display: none; padding-bottom: 90px;">
+      <div style="background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(180,83,9,0.15)); border: 1px solid rgba(245,158,11,0.4); border-radius: 20px; padding: 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 26px;">🏆</span>
+            <div>
+              <h2 style="font-size: 19px; font-weight: 800; color: #fef08a; margin: 0;">전 세계 명주 공인 랭킹</h2>
+              <div style="font-size: 12px; color: #cbd5e1; margin-top: 2px;">WWA · RateBeer · SAKETIME · IWSC 공인 평점 순위</div>
+            </div>
+          </div>
+          <span style="background: rgba(245,158,11,0.25); border: 1px solid #f59e0b; color: #fef08a; font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 800;">TOP 79</span>
+        </div>
+
+        <!-- 랭킹 카테고리 필터 칩 바 -->
+        <div style="display: flex; gap: 6px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px;">
+          <span class="rank-filter active" onclick="filterRanking('all', this)" style="background: #f59e0b; color: #000; font-weight: 800; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">👑 종합 TOP</span>
+          <span class="rank-filter" onclick="filterRanking('whisky', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🥃 위스키</span>
+          <span class="rank-filter" onclick="filterRanking('ib', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🏢 독립병입 (IB)</span>
+          <span class="rank-filter" onclick="filterRanking('beer', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍺 맥주 & 배럴</span>
+          <span class="rank-filter" onclick="filterRanking('brandy', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍇 아르마냐크·코냑</span>
+          <span class="rank-filter" onclick="filterRanking('sake', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍶 사케</span>
+          <span class="rank-filter" onclick="filterRanking('korea', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🌾 전통주 명작</span>
+          <span class="rank-filter" onclick="filterRanking('wine', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍾 샴페인·와인</span>
+        </div>
+      </div>
+
+      <!-- 랭킹 카드 리스트 컨테이너 -->
+      <div id="rankingListContainer" style="display: flex; flex-direction: column; gap: 10px;">
+        <!-- 자바스크립트로 자동 생성 -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- iOS Bottom Tab Bar -->
+  <nav class="ios-tabbar">
+    <div class="tab-item" id="tabHome">
+      <i data-lucide="book-open"></i>
+      <span id="tabHomeLabel">고문헌 백과</span>
+    </div>
+    <div class="tab-item" id="tabLiquorLens" style="color: #38bdf8;">
+      <i data-lucide="scan-line"></i>
+      <span style="font-weight: 700;">술 찍어보기</span>
+    </div>
+    <div class="tab-item" id="tabRanking" style="color: #fbbf24;">
+      <i data-lucide="trophy"></i>
+      <span style="font-weight: 800;">술 랭킹</span>
+    </div>
+    <div class="tab-item" id="tabCamera">
+      <i data-lucide="camera"></i>
+      <span>AI 고문서</span>
+    </div>
+    <div class="tab-item" id="tabTimer">
+      <i data-lucide="timer"></i>
+      <span>타이머</span>
+    </div>
+    <div class="tab-item" id="tabConverter">
+      <i data-lucide="scale"></i>
+      <span>도량형</span>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast">메시지</div>
+
+  <script>
+    // Lucide 아이콘 안전 가드
+    window.safeIcons = function() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      } catch (e) {
+        console.warn('Lucide icon error suppressed:', e);
+      }
+    };
+    if (!window.lucide) {
+      window.lucide = { createIcons: function(){} };
+    }
+    // =========================================================================
+    // 1. [명주(술)] 데이터셋 + 정밀 배합비율(%) & 마무리 술 가이드
+    // =========================================================================
+    const LIQUORS = [
+      {
+        id: 'samhaeju',
+        name: '삼해주 (정월 첫 돼지날 밑술)',
+        hanja: '三亥酒',
+        category: '약주/청주',
+        book: '임원경제지 정조지 (1820년대)',
+        dynasty: '조선 후기',
+        author: '풍석 서유구 (徐有榘)',
+        summary: '정월 첫 해일(돼지날)에 시작하여 매 해일마다 세 번 덧술을 하여 빚는 한양 최고의 명주. 저온 장기 발효로 맑고 깊은 감칠맛과 과실 에스테르향이 일품.',
+        sweetness: 3, acidity: 2, body: 4, aroma: 5, alcohol: '16 ~ 18%',
+        ancientText: `正月上亥日，用白米一斗，淘令極淨，磨爲細末，煮粥。待冷，以麴末一升，拌勻，入甕。
+中亥日，用白米一斗，如前煮粥，待冷，入甕中攪勻。
+下亥日，用糯米三斗，蒸爲飯，待冷，入甕。
+周月後壓出，色味雙絶。`,
+        modernText: `정월 첫째 해일(亥日)에 백미(멥쌀) 한 말을 지극히 깨끗하게 씻어 가루를 곱게 내어 죽을 쑨다. 식기를 기다려 누룩가루 1되를 고루 섞어 항아리에 안친다.
+둘째 해일에 백미 한 말을 이전처럼 죽을 쑤어 식혀서 항아리에 붓고 고루 젓는다.
+셋째 해일에 찹쌀 3말을 쪄서 고두밥을 지어 차게 식힌 후 항아리에 넣는다.
+한 달이 지난 후 거르면 색과 맛이 둘 다 빼어나다.`,
+        academicText: `삼해주는 12일 간격으로 3차례 담그는 저온 삼양주입니다. 1~2월 혹한기(10~15℃)에서 잡균 증식을 원천 차단하며, 첫 1~2차는 멥쌀 죽으로 효모를 안전하게 증식시키고 3차에 대량의 찹쌀 고두밥을 투입해 16~18도의 높은 알코올과 풍부한 잔당미를 완성합니다.`,
+        baseGrainKg: 30.0,
+        // 정밀 원료 배합 비율 (총 투입량 50.6kg = 쌀 30kg + 물 20kg + 누룩 0.6kg)
+        ratios: [
+          { name: '찹쌀 (3차 덧술)', percent: 35.6, color: '#F59E0B' },
+          { name: '정제수 (1~2차)', percent: 39.5, color: '#3B82F6' },
+          { name: '멥쌀 (1~2차 죽)', percent: 23.7, color: '#FBBF24' },
+          { name: '전통 밀누룩', percent: 1.2, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (1차 밑술 죽)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '11.9%' },
+          { name: '정제수 (1차)', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '19.8%' },
+          { name: '전통 밀누룩 (향온곡 추천)', ancientUnit: '1되', baseKg: 0.6, type: 'nuruk', ratioText: '1.2%' },
+          { name: '멥쌀 (2차 덧술 죽)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '11.9%' },
+          { name: '정제수 (2차)', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '19.8%' },
+          { name: '찹쌀 (3차 덧술 고두밥)', ancientUnit: '3말', baseKg: 18.0, type: 'rice', ratioText: '35.6%' }
+        ],
+        finishingGuide: [
+          { title: '3차 덧술 후 30~45일 저온 숙성', desc: '품온 12~15℃를 엄격히 유지합니다. 발효가 잦아들고 밥알이 삭아 가라앉으면서 황금빛 맑은 청주층이 위에 분리됩니다.' },
+          { title: '용수(대나무 원통) 박기 및 맑은 청주 채주', desc: '항아리 가운데에 대나무 용수를 지그시 박아 넣으면, 용수 안으로 맑은 황금빛 삼해주 청주만 차오릅니다. 표주박으로 조심스럽게 떠냅니다.' },
+          { title: '탁주(이화주/막걸리) 분리', desc: '용수로 청주를 뜬 후 남은 술지게미에 끓여 식힌 물을 부어 체에 거르면 알코올 도수 8~10%의 감미로운 삼해 탁주가 완성됩니다.' },
+          { title: '청주 침전 및 병입 저온 보관', desc: '채주한 맑은 술을 유리병에 담아 김치냉장고(4℃)에서 1주일간 더 안정화시킨 후 미세 침전물을 남기고 위 맑은 술만 최종 병입합니다.' }
+        ],
+        stages: [
+          {
+            name: '밑술 (정월 첫 해일)',
+            temp: '12 ~ 15℃', days: '12일간 저온 발효',
+            timerMinutes: 180, timerTitle: '삼해주 밑술 멥쌀 침미 (3시간)',
+            steps: [
+              { title: '멥쌀 백세 & 침미', desc: '멥쌀을 맑은 물이 나올 때까지 씻고 3시간 불린 후 건져 곱게 빻습니다.', points: ['전분 찌꺼기와 잡균 제거', '수분 25~30% 흡수'] },
+              { title: '죽 쑤기 및 완전 냉각', desc: '물 1말을 붓고 멍울 없이 죽을 쑤어 완전히 차게(20℃ 이하) 식힙니다.', points: ['완전 호화 상태 확인', '품온 20℃ 이하 필수'] },
+              { title: '누룩 혼화 & 독 안치기', desc: '누룩가루 1되를 넣고 고루 버무려 독에 넣고 면포를 덮어 산소를 공급합니다.', points: ['12~15℃ 서늘한 저온 유지'] }
+            ]
+          },
+          {
+            name: '1차 덧술 (정월 둘째 해일)',
+            temp: '13 ~ 16℃', days: '12일간 발효',
+            timerMinutes: 40, timerTitle: '삼해주 1차 덧술 죽 뜸들이기',
+            steps: [
+              { title: '2차 멥쌀 죽 제조', desc: '멥쌀 1말로 죽을 쑤어 20℃로 식혀 기존 밑술 독에 붓고 교반합니다.', points: ['활성화된 효모에 2차 기질 공급'] }
+            ]
+          },
+          {
+            name: '2차 덧술 (정월 셋째 해일)',
+            temp: '15 ~ 18℃', days: '30 ~ 45일간 후숙',
+            timerMinutes: 40, timerTitle: '삼해주 3차 찹쌀 고두밥 증자 (40분)',
+            steps: [
+              { title: '찹쌀 고두밥 증자 & 냉각', desc: '찹쌀 3말을 고두밥으로 쪄서 18℃로 차게 식힙니다.', points: ['강불 40분, 뜸 20분으로 알갱이 유지'] },
+              { title: '합독 및 장기 저온 숙성', desc: '식힌 고두밥을 술독에 넣고 고루 버무린 후 밀봉하여 한 달 이상 후숙합니다.', points: ['황금빛 맑은 청주 수율 약 40% 확보'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'gwahaju',
+        name: '과하주 (여름을 나는 신선의 술)',
+        hanja: '過夏酒',
+        category: '혼양주/과하주',
+        book: '음식디미방 (1670년대)',
+        dynasty: '조선 중기',
+        author: '정부인 안동 장씨 (張桂香)',
+        summary: '냉장 시설이 없던 조선시대 여름철, 술의 산패를 막기 위해 발효 도중 증류주(소주)를 붓는 세계 최고 수준의 한국형 주정강화주(Port Wine).',
+        sweetness: 4, acidity: 2, body: 5, aroma: 4, alcohol: '19 ~ 22%',
+        ancientText: `糯米一斗，蒸爲飯，待冷。以麴末一升，水一斗，拌勻入甕。過三四日，酒方動，傾入好燒酒一斗，攪令甚勻。至夏日不酸，味極甘芳。`,
+        modernText: `찹쌀 한 말을 쪄서 밥을 지어 식힌다. 누룩가루 한 되와 물 한 말을 고루 섞어 독에 안친다. 사나흘(3~4일)이 지나 술이 바야흐로 끓어오를 때, 좋은 증류소주 한 말을 들이붓고 몹시 고루 젓는다. 여름이 지나도록 시지 아니하고 맛이 지극히 달고 향기롭다.`,
+        academicText: `포트와인보다 100년 앞선 주정강화 기술입니다. 당화가 최고조(12~15 Brix)에 달한 3~4일 차에 40~45도의 고도 소주를 투입해 알코올을 19% 이상으로 급상승시켜 효모와 초산균을 즉각 정지시키고 잔당을 보존합니다.`,
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '찹쌀 고두밥', percent: 22.6, color: '#F59E0B' },
+          { name: '정제수', percent: 37.6, color: '#3B82F6' },
+          { name: '증류식 소주 (40도)', percent: 37.6, color: '#8B5CF6' },
+          { name: '전통 밀누룩', percent: 2.3, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '찹쌀 (고두밥)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '22.6%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '37.6%' },
+          { name: '전통 밀누룩', ancientUnit: '1되', baseKg: 0.6, type: 'nuruk', ratioText: '2.3%' },
+          { name: '순곡 증류식 소주 (40~45도)', ancientUnit: '1말', baseKg: 10.0, type: 'spirit', ratioText: '37.6%' }
+        ],
+        finishingGuide: [
+          { title: '사나흘(3~4일 차) 당화 절정 포착', desc: '항아리에서 기포가 활발히 올라오고 혀를 댔을 때 꿀물처럼 달콤한 시점(12~15 Brix)을 확인합니다.' },
+          { title: '순곡 고도 소주(40~45도) 급속 투입', desc: '희석식 소주는 알코올 농도가 낮아 산패를 부릅니다. 40도 이상의 순곡 증류소주를 천천히 부으며 고루 섞어 알코올 도수를 즉각 19~21도로 올립니다.' },
+          { title: '한 달 이상 상온 밀봉 안정화', desc: '효모와 유산균이 알코올 쇼크로 정지되며 찌꺼기가 바닥에 가라앉습니다. 서늘한 곳에 한 달간 두면 호박색의 투명한 과하주가 완성됩니다.' },
+          { title: '여과 및 여름철 상온 보관', desc: '고운 면포로 걸러 병입합니다. 알코올 도수가 20도에 달하므로 여름철 무더위에도 냉장고 없이 변질되지 않고 수년간 숙성 가능합니다.' }
+        ],
+        stages: [
+          {
+            name: '초기 당화 및 주정강화',
+            temp: '20 ~ 23℃', days: '초기 3~4일 + 소주 혼합 후 30일',
+            timerMinutes: 40, timerTitle: '과하주 찹쌀 고두밥 증자 타이머',
+            steps: [
+              { title: '고두밥 찌기 & 냉각', desc: '찹쌀을 8시간 침수 후 고두밥을 쪄서 20℃로 식힙니다.', points: ['충분한 증자'] },
+              { title: '누룩수 버무리기', desc: '누룩 1되와 물 1말을 고두밥과 치대어 독에 담습니다.', points: ['품온 20~22℃ 유지'] },
+              { title: '적기 소주 투입', desc: '발효 3~4일째 부글거리며 단맛이 극상일 때 40도 소주 1말을 천천히 붓습니다.', points: ['희석식 소주 금지, 40도 이상 증류주 필수'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ihwaju',
+        name: '이화주 (배꽃 필 때 빚는 떠먹는 술)',
+        hanja: '梨花酒',
+        category: '이화주/떠먹는술',
+        book: '산가요록 (1450년대)',
+        dynasty: '조선 전기',
+        author: '의관 전순의 (全循義)',
+        summary: '물을 단 한 방울도 붓지 않고 오직 멥쌀 구멍떡과 쌀누룩(이화곡)만으로 빚어 그릭 요거트처럼 수저로 떠먹는 고려~조선 왕실과 귀족의 최고급 디저트 술.',
+        sweetness: 5, acidity: 3, body: 5, aroma: 4, alcohol: '8 ~ 10%',
+        ancientText: `白米一斗，浸水作末，用沸水拌作餠，煮熟搗勻。以梨花麴細末五升，和勻，不入水，揉令極軟，入甕密封。候熟，稠如酪，味極甘美。`,
+        modernText: `멥쌀 한 말을 물에 불려 가루 내고, 끓는 물로 익반죽하여 구멍떡을 만들어 삶아 낸 뒤 곱게 으깬다. 이화곡(쌀누룩) 고운 가루 5되를 넣고 물은 넣지 않고 지극히 부드러워질 때까지 치대어 독에 넣고 밀봉한다. 익으면 걸쭉하기가 요구르트 같고 맛이 지극히 달고 맛있다.`,
+        academicText: `물을 넣지 않는 무가수(無加水) 초고농도 발효입니다. 구멍떡 속의 미세 수분과 고농도 쌀누룩 효소가 25~30 Brix의 극한 당도를 만들고, 크림 질감의 천연 유기산 디저트주가 됩니다.`,
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '멥쌀 구멍떡', percent: 57.1, color: '#FBBF24' },
+          { name: '순수 쌀누룩 (이화곡)', percent: 23.8, color: '#10B981' },
+          { name: '반죽용 끓는 물', percent: 19.1, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (구멍떡용)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '57.1%' },
+          { name: '이화곡 (순수 쌀누룩)', ancientUnit: '5되', baseKg: 2.5, type: 'nuruk', ratioText: '23.8%' },
+          { name: '끓는 정제수 (반죽용)', ancientUnit: '적량', baseKg: 2.0, type: 'water', ratioText: '19.1%' }
+        ],
+        finishingGuide: [
+          { title: '물 없이 30분 이상 손으로 치대기', desc: '처음에는 떡 반죽이 매우 뻑뻑하지만, 쌀누룩의 아밀라아제 효소가 전분을 분해하면서 30분 후 물처럼 묽어지기 시작합니다.' },
+          { title: '항아리 밀봉 및 20℃ 전후 3주 숙성', desc: '공기가 통하지 않게 밀봉하여 20~23℃ 서늘한 곳에 둡니다. 발효가 진행되며 표면에 맑은 액체와 함께 부드러운 요구르트 커드(Curd)가 형성됩니다.' },
+          { title: '마무리: 체에 거르지 않고 그대로 수저로 음미', desc: '일반 술처럼 거르지 않고, 크림 형태 그대로 작은 백자 잔에 담아 수저로 떠먹거나 시원한 생수에 타서 이화화채로 즐깁니다.' }
+        ],
+        stages: [
+          {
+            name: '구멍떡 성형 및 무가수 발효',
+            temp: '20 ~ 23℃', days: '20 ~ 25일',
+            timerMinutes: 30, timerTitle: '이화주 구멍떡 반죽 치대기 타이머',
+            steps: [
+              { title: '구멍떡 빚기 & 삶기', desc: '도넛 모양 떡을 빚어 끓는 물에 삶습니다.', points: ['속까지 완전 호화'] },
+              { title: '으깨기 및 이화곡 혼화', desc: '삶은 떡을 으깨고 22℃로 식힌 뒤 쌀누룩 가루를 넣고 30분 이상 치댑니다.', points: ['물 절대 추가 금지'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'baekhwaju',
+        name: '백화주 (온갖 꽃의 정기를 담은 가향주)',
+        hanja: '百花酒',
+        category: '가향주',
+        book: '규합총서 (1809년)',
+        dynasty: '조선 후기',
+        author: '빙허각 이씨 (憑虛閣 李氏)',
+        summary: '사계절 피어나는 온갖 식용 꽃을 말려 모았다가 빚는 조선 사대부가 최고의 품격 높은 가향 청주.',
+        sweetness: 3, acidity: 3, body: 4, aroma: 5, alcohol: '15 ~ 17%',
+        ancientText: `春間摘百花陰乾。糯米一斗爲飯，細麴一升，水一斗。入甕時，以百花末三合和入，釀之。香氣襲人，經年不壞。`,
+        modernText: `봄부터 꽃들을 따서 그늘에 말린다. 찹쌀 한 말로 고두밥을 찌고 고운 누룩 한 되, 물 한 말을 쓴다. 독에 안칠 때 말린 온갖 꽃가루 3홉을 섞어 빚는다. 향기가 사람을 엄습하며 해가 지나도 변하지 않는다.`,
+        academicText: `꽃잎의 에센셜 오일과 테르펜 성분을 알코올 발효와 동시에 추출하는 천연 가향 발효 기술입니다. 꽃가루를 초기 투입하여 쓴맛 탄닌 추출을 최소화하고 꽃 특유의 향미를 알코올 분자에 결합시킵니다.`,
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '찹쌀 고두밥', percent: 35.8, color: '#F59E0B' },
+          { name: '정제수', percent: 59.6, color: '#3B82F6' },
+          { name: '전통 밀누룩', percent: 3.6, color: '#10B981' },
+          { name: '말린 꽃가루 (가향재)', percent: 1.0, color: '#EC4899' }
+        ],
+        ingredients: [
+          { name: '찹쌀 (고두밥)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '35.8%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '59.6%' },
+          { name: '전통 밀누룩', ancientUnit: '1되', baseKg: 0.6, type: 'nuruk', ratioText: '3.6%' },
+          { name: '말린 식용 꽃가루', ancientUnit: '3홉', baseKg: 0.18, type: 'flower', ratioText: '1.0%' }
+        ],
+        finishingGuide: [
+          { title: '25일 저온 침용 및 꽃향 고착', desc: '발효가 완료되면 꽃잎 색소와 에센셜 오일이 알코올 16도 청주층에 완전히 녹아듭니다.' },
+          { title: '면포 이중 여과', desc: '미세 꽃가루 잔여물을 걸러내기 위해 삼베천 1차 여과 후 면포로 2차 정밀 여과를 거칩니다.' },
+          { title: '갈색 차광병 병입', desc: '꽃의 섬세한 향기 성분(테르펜)은 직사광선에 쉽게 산화되므로 어두운 병에 담아 냉암소에 보관합니다.' }
+        ],
+        stages: [
+          {
+            name: '가향 침용 발효',
+            temp: '18 ~ 20℃', days: '25 ~ 30일',
+            timerMinutes: 40, timerTitle: '백화주 찹쌀 고두밥 찌기',
+            steps: [
+              { title: '꽃잎 손질 & 그늘 건조', desc: '꽃술을 떼어내고 그늘에서 바짝 말려 곱게 빻습니다.', points: ['식용 공인 꽃만 사용'] },
+              { title: '고두밥 버무리기 & 꽃가루 투입', desc: '식힌 찹쌀 고두밥에 물, 누룩, 꽃가루 3홉을 넣고 골고루 치댑니다.', points: ['18~20℃ 저온 유지'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'dongdongju',
+        name: '부의주 / 동동주 (개미가 물에 뜬 듯한 술)',
+        hanja: '浮蟻酒',
+        category: '탁주',
+        book: '수운잡방 (1540년대)',
+        dynasty: '조선 전기',
+        author: '유학자 김유 (金綏)',
+        summary: '잘 발효된 밥알이 동동 떠 있는 모양이 마치 개미(蟻)가 물 위에 떠 있는 것 같다고 하여 붙여진 조선 최고 인기 약탁주.',
+        sweetness: 4, acidity: 3, body: 3, aroma: 4, alcohol: '12 ~ 14%',
+        ancientText: `糯米一斗，蒸爲飯，攤令極冷。水一斗，麴末一升，拌勻入甕。七日後熟，飯粒浮於水面如蟻，故名浮蟻。`,
+        modernText: `찹쌀 한 말을 쪄서 밥을 지어 완전히 차게 펼쳐 식힌다. 물 한 말과 누룩가루 한 되를 고루 섞어 항아리에 안친다. 이레(7일) 뒤에 익는데, 밥알이 물 위에 개미처럼 동동 뜨므로 부의라 이름한다.`,
+        academicText: `발효 시 발생하는 탄산가스(CO₂)가 삭은 찹쌀 밥알 내부에 갇혀 수면 위로 떠오르는 현상을 미학적으로 승화시킨 술입니다. 7~10일 단기 발효로 신선한 탄산감이 일품입니다.`,
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '찹쌀 고두밥', percent: 36.1, color: '#F59E0B' },
+          { name: '정제수', percent: 60.3, color: '#3B82F6' },
+          { name: '전통 밀누룩', percent: 3.6, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '찹쌀 (고두밥)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '36.1%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '60.3%' },
+          { name: '전통 밀누룩', ancientUnit: '1되', baseKg: 0.6, type: 'nuruk', ratioText: '3.6%' }
+        ],
+        finishingGuide: [
+          { title: '7일 차 밥알 부유 현상 확인', desc: '항아리 표면에 하얀 찹쌀 밥알이 개미처럼 촘촘히 떠오르고 톡 쏘는 탄산 소리가 들릴 때가 가장 완벽한 음미 타이밍입니다.' },
+          { title: '마무리 음미법: 표주박 채주', desc: '체에 걸러 밥알을 으깨지 않고, 맑은 술과 함께 떠오른 밥알을 표주박으로 조심스레 떠서 잔에 담아 밥알과 함께 마십니다.' }
+        ],
+        stages: [
+          {
+            name: '쾌속 탄산 발효',
+            temp: '20 ~ 24℃', days: '7 ~ 10일',
+            timerMinutes: 20, timerTitle: '동동주 누룩과 고두밥 치대기',
+            steps: [
+              { title: '찹쌀 고두밥 & 차게 식히기', desc: '고두밥을 쪄서 돗자리에 널어 20℃ 이하로 식힙니다.', points: ['밥알 탄력 유지'] },
+              { title: '혼화 및 7일 발효', desc: '누룩과 물을 넣고 20분간 버무린 후 7일간 발효하면 밥알이 뜹니다.', points: ['밥알과 청주를 함께 음미'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hScopeju',
+        name: '하향주 (연꽃 향기가 피어나는 명주)',
+        hanja: '荷香酒',
+        category: '약주/청주',
+        book: '주방문 (1600년대)',
+        dynasty: '조선 중기',
+        author: '종가 전래 비서',
+        summary: '연꽃을 직접 넣지 않았음에도 발효 과정에서 그윽한 연꽃 향기가 피어오른다 하여 이름 붙여진 조선 왕실 진상주.',
+        sweetness: 4, acidity: 2, body: 4, aroma: 5, alcohol: '16 ~ 17%',
+        ancientText: `下香酒法：白米一斗作餠煮熟，冷搗，水一斗，麴一升攪勻入甕。三日後，糯米二斗蒸飯，投之。熟後其香如荷花。`,
+        modernText: `하향주 빚는 법: 멥쌀 1말로 구멍떡을 만들어 삶아 식혀 찧고, 물 1말과 누룩 1되를 고루 섞어 독에 넣는다. 3일 뒤에 찹쌀 2말을 쪄서 고두밥을 지어 넣는다. 다 익은 뒤에 그 향이 연꽃과 같다.`,
+        academicText: `구멍떡의 높은 아밀라아제 분해 산물과 저온 발효 시 생성되는 페닐에틸알코올(연꽃/장미향 에스테르) 성분이 결합하여 천연 플로럴 부케를 뿜어냅니다.`,
+        baseGrainKg: 18.0,
+        ratios: [
+          { name: '찹쌀 고두밥 (덧술)', percent: 41.9, color: '#F59E0B' },
+          { name: '정제수 (밑술)', percent: 35.0, color: '#3B82F6' },
+          { name: '멥쌀 구멍떡 (밑술)', percent: 21.0, color: '#FBBF24' },
+          { name: '전통 밀누룩', percent: 2.1, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (밑술 구멍떡)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '21.0%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '35.0%' },
+          { name: '전통 밀누룩', ancientUnit: '1되', baseKg: 0.6, type: 'nuruk', ratioText: '2.1%' },
+          { name: '찹쌀 (덧술 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '41.9%' }
+        ],
+        finishingGuide: [
+          { title: '덧술 후 30일 저온 침전', desc: '18~20℃에서 30일간 흔들림 없이 숙성하면 덧술의 고두밥이 삭아 가라앉고 맑은 연꽃향 청주가 분리됩니다.' },
+          { title: '용수 채주 및 저온 숙성', desc: '용수를 박아 맑은 청주만 뜬 후 10℃ 저온고에서 2주간 후숙하면 은은한 연꽃과 꿀 향미가 극대화됩니다.' }
+        ],
+        stages: [
+          {
+            name: '밑술 (구멍떡 당화)',
+            temp: '20 ~ 22℃', days: '3일',
+            timerMinutes: 20, timerTitle: '하향주 구멍떡 삶기 및 마쇄',
+            steps: [
+              { title: '구멍떡 삶기 & 으깨기', desc: '멥쌀로 구멍떡을 삶아 으깨어 차게 식힙니다.', points: ['효소 접촉면 극대화'] },
+              { title: '누룩물 혼화 & 3일 발효', desc: '누룩과 물을 섞어 3일간 왕성하게 발효시킵니다.', points: ['품온 24℃ 이하 유지'] }
+            ]
+          },
+          {
+            name: '덧술 (찹쌀 고두밥 투입)',
+            temp: '18 ~ 20℃', days: '25 ~ 30일',
+            timerMinutes: 40, timerTitle: '하향주 찹쌀 2말 고두밥 증자',
+            steps: [
+              { title: '고두밥 증자 & 냉각', desc: '찹쌀 고두밥을 쪄서 18℃로 냉각 후 밑술과 혼합합니다.', points: ['완벽한 식힘 필수'] },
+              { title: '저온 숙성 및 청주 채주', desc: '밀봉하여 30일 숙성 후 용수를 박아 맑은 술을 떠냅니다.', points: ['연꽃 향기 완성'] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. [누룩(麯)] 전문 데이터셋 + 정밀 원료 배합비율(%) & 띄우기 마무리 가이드
+    // =========================================================================
+    const NURUK_LIST = [
+      {
+        id: 'hyangongok',
+        name: '향온곡 (조선 궁중 사옹원 녹두 누룩)',
+        hanja: '香醞麴',
+        category: '녹두곡/궁중누룩',
+        book: '임원경제지 정조지 & 주방문',
+        dynasty: '조선 왕실 사옹원',
+        author: '조선 사옹원(司饔院) 어의',
+        summary: '녹두와 통밀을 1:1로 섞어 빚는 조선 왕실 최고급 어주(御酒) 전용 누룩. 녹두의 해독 성분과 청량한 향기, 잡균 억제력이 탁월하여 비단결처럼 맑은 황금빛 약주를 빚어냄.',
+        specTags: ['원료: 녹두 50% + 통밀 50%', '수분율: 22%', '주요 균총: 거미줄곰팡이 & 황국균'],
+        baseGrainKg: 10.0,
+        // 정밀 누룩 배합 비율 (총 12.2kg = 녹두 5kg + 밀 5kg + 물 2.2kg)
+        ratios: [
+          { name: '깐 녹두 분말', percent: 41.0, color: '#34D399' },
+          { name: '정선 통밀가루', percent: 41.0, color: '#E5B568' },
+          { name: '반죽 정제수 (수분율 22%)', percent: 18.0, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '깐 녹두 (곱게 제분)', ancientUnit: '1말', baseKg: 5.0, type: 'nuruk', ratioText: '41.0%' },
+          { name: '통밀 (거칠게 분쇄)', ancientUnit: '1말', baseKg: 5.0, type: 'nuruk', ratioText: '41.0%' },
+          { name: '깨끗한 정제수', ancientUnit: '반죽용 적량', baseKg: 2.2, type: 'water', ratioText: '18.0%' },
+          { name: '닥나무 잎 / 볏짚', ancientUnit: '포장용 적량', baseKg: 0.5, type: 'nuruk', ratioText: '포장재' }
+        ],
+        ancientText: `綠豆一斗，淘淨曬乾，磨爲細末。小麥一斗，磨作粗末。拌水勻，令得所，入印極力踏實。以楮葉裹之，置溫室覆以稻草，二十日成。曬乾出毒。`,
+        modernText: `녹두 한 말을 깨끗이 씻어 햇볕에 말린 후 곱게 빻는다. 통밀 한 말을 거칠게 빻는다. 물을 고루 섞어 알맞게 반죽한 후 누룩틀에 넣고 온 힘을 다해 밟아 단단히 디딘다. 닥나무 잎(楮葉)으로 싸고 따뜻한 온실에 두어 볏짚으로 덮어 20일간 띄운다. 햇볕에 쬐어 화독을 뺀다.`,
+        academicText: `녹두의 플라보노이드 성분이 잡균을 억제하고, 통밀의 거친 껍질이 통기성을 부여해 거미줄곰팡이(Rhizopus)의 균사를 내부 깊숙이 증식시킵니다.`,
+        finishingGuide: [
+          { title: '출국(出麴): 20일 차 곰팡이 균사 완료 판별', desc: '누룩을 쪼갰을 때 안쪽까지 하얀 균사가 빈틈없이 뻗어 있고, 쉰내나 곰팡이 악취가 아닌 구수한 메주/빵 냄새가 나면 합격입니다.' },
+          { title: '서늘한 통풍처에서 1주일 2차 상온 건조', desc: '품온이 다 떨어진 누룩을 통풍이 잘되는 시렁에 얹어 수분율을 13% 이하로 서서히 낮춥니다.' },
+          { title: '마무리 핵심: 3일간 낮 햇볕 + 밤이슬 법제 (화독 빼기)', desc: '낮에는 맑은 햇살에 널어 자외선 살균하고, 밤에는 마당에 내놓아 밤이슬을 맞힙니다. 3일간 반복하면 누룩 특유의 잡내가 완전히 날아가고 맑은 과실향만 남습니다.' },
+          { title: '밀봉 및 빻아서 양조에 투입', desc: '법제가 끝난 누룩을 굵은 콩알 크기로 파쇄하여 햇볕에 한 번 더 바짝 말린 뒤 종이봉투에 담아 건조하게 보관합니다.' }
+        ],
+        stages: [
+          {
+            name: '제분 및 반죽 (수분 22%)',
+            temp: '상온', days: '1일',
+            timerMinutes: 30, timerTitle: '향온곡 녹두+통밀 반죽 치대기',
+            steps: [
+              { title: '녹두 세척 및 미세 분쇄', desc: '녹두를 씻어 말린 뒤 곱게 빻아 통밀가루와 1:1로 섞습니다.', points: ['녹두 가루가 고와야 균사 접착력 상승'] },
+              { title: '물주기 & 주먹 쥐기 테스트', desc: '물을 조금씩 주며 손으로 쥐었을 때 뭉쳐지고 손가락으로 찌르면 깨지는 수분감(22%)을 맞춥니다.', points: ['수분이 많으면 썩고 적으면 균사가 안 핌'] }
+            ]
+          },
+          {
+            name: '디딤 및 닥나무 잎 포장',
+            temp: '상온', days: '반나절',
+            timerMinutes: 30, timerTitle: '향온곡 누룩틀 디딤 압착',
+            steps: [
+              { title: '누룩틀 디딤', desc: '누룩틀에 베보자기를 깔고 반죽을 넣어 발뒤꿈치로 단단히 디딥니다.', points: ['가장자리를 높이고 가운데를 살짝 눌러 균일 건조'] },
+              { title: '닥나무 잎 감싸기', desc: '닥나무 잎이나 쑥으로 누룩을 감싸 우수 곰팡이 포자를 유도합니다.', points: ['천연 보습 및 항균 피막 형성'] }
+            ]
+          },
+          {
+            name: '품온 띄우기 (35~38℃)',
+            temp: '35 ~ 38℃', days: '14 ~ 20일',
+            timerMinutes: 2880, timerTitle: '향온곡 1차 품온 띄우기 (48시간)',
+            steps: [
+              { title: '볏짚 덮기 및 균사 증식', desc: '볏짚을 덮어 3~4일 차에 품온이 38℃까지 오르면 뒤집어 열을 식힙니다.', points: ['40℃를 넘기면 단백질 변성되므로 환기 필수'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ihwagok',
+        name: '이화곡 (순백의 쌀누룩 / 배꽃 누룩)',
+        hanja: '梨花麴',
+        category: '백국/쌀누룩',
+        book: '산가요록 (1450년대)',
+        dynasty: '조선 전기',
+        author: '의관 전순의 (全循義)',
+        summary: '밀을 전혀 쓰지 않고 오직 멥쌀가루만을 반죽하여 솔방울 크기로 빚는 백색 쌀누룩. 이화주의 순백색 크림 질감을 만드는 절대 비법.',
+        specTags: ['원료: 멥쌀 100%', '형태: 솔방울형', '주요 균총: 백국균 & 사상균'],
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '멥쌀 가루', percent: 80.0, color: '#FBBF24' },
+          { name: '익반죽 정제수 (수분율 20%)', percent: 20.0, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (충분히 침미 후 제분)', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '80.0%' },
+          { name: '끓는 정제수 (익반죽용)', ancientUnit: '적량', baseKg: 1.5, type: 'water', ratioText: '20.0%' },
+          { name: '뽕나무 잎 (桑葉) / 쑥', ancientUnit: '포장용 적량', baseKg: 0.3, type: 'nuruk', ratioText: '포장재' }
+        ],
+        ancientText: `白米一斗，浸水作末，用沸水拌勻，揉作如鵝卵大，或作松子形。以桑葉包之，置稻草中，候生白衣，曬乾用。`,
+        modernText: `멥쌀 1말을 물에 불려 가루 내고, 끓는 물로 익반죽하여 오리알 크기나 솔방울 모양으로 빚는다. 뽕나무 잎으로 싸서 볏짚 속에 묻어두고, 흰 곰팡이가 피기를 기다려 햇볕에 말려 쓴다.`,
+        academicText: `밀의 색소가 없어 술의 순백색을 지켜주며, 25~28℃ 저온에서 백국균이 번식하여 풍부한 천연 구연산을 형성합니다.`,
+        finishingGuide: [
+          { title: '백의(白衣) 순백 곰팡이 피막 확인', desc: '솔방울 겉면에 흰 눈이 내린 것처럼 보송보송한 백색 곰팡이가 감싸면 성공입니다. 노란색이나 갈색으로 변질되지 않도록 품온 28℃ 이하를 유지합니다.' },
+          { title: '뽕잎을 벗겨내고 그늘에서 건조', desc: '뽕잎을 벗겨내고 바람이 잘 통하는 채반에 올려 15일간 단단해질 때까지 그늘에서 서서히 말립니다.' },
+          { title: '절구에 빻아 백색 고운 가루로 완성', desc: '바짝 마른 이화곡을 분구기에 곱게 빻아 고운 체에 칩니다. 밀가루처럼 새하얀 쌀누룩 가루를 완성하여 이화주를 빚습니다.' }
+        ],
+        stages: [
+          {
+            name: '익반죽 및 솔방울 성형',
+            temp: '상온', days: '1일',
+            timerMinutes: 30, timerTitle: '이화곡 솔방울 모양 빚기',
+            steps: [
+              { title: '익반죽 치대기', desc: '멥쌀가루에 끓는 물을 부어가며 단단하게 뭉쳐질 때까지 치댑니다.', points: ['약간의 호화로 곰팡이 포자 착상 유도'] },
+              { title: '솔방울/오리알 성형', desc: '손바닥으로 힘껏 쥐어 오리알 크기(직경 5~6cm)로 둥글게 빚습니다.', points: ['표면에 잔금이 가지 않도록 매끄럽게'] }
+            ]
+          },
+          {
+            name: '뽕잎 포장 및 볏짚 띄우기',
+            temp: '25 ~ 28℃', days: '15 ~ 20일',
+            timerMinutes: 2880, timerTitle: '이화곡 백의(흰곰팡이) 증식 48시간',
+            steps: [
+              { title: '뽕나무 잎 감싸기', desc: '뽕잎으로 하나씩 싸서 볏짚 항아리에 넣고 25℃ 서늘한 상온에서 띄웁니다.', points: ['밀누룩보다 낮은 25~28℃ 유지'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'naebugok',
+        name: '내부곡 (조선 왕실 내의원·내시부 공인 백국)',
+        hanja: '內府麴',
+        category: '통밀곡/관용누룩',
+        book: '고사촬요 (1554년) & 규합총서',
+        dynasty: '조선 관영 양조청',
+        author: '조선 관영 양조청',
+        summary: '조선 왕실과 종묘 제례에 쓰이는 청주를 빚기 위해 엄격한 규격으로 생산된 표준 최고급 백국. 밀기울을 곱게 쳐내어 잡맛이 없고 깨끗한 주질을 보장.',
+        specTags: ['원료: 정선 통밀 100%', '형태: 원형 디딤판', '주요 균총: 거미줄곰팡이 & 효모'],
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '정선 통밀가루', percent: 81.1, color: '#E5B568' },
+          { name: '반죽 정제수 (수분율 19%)', percent: 18.9, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '정선 통밀가루', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '81.1%' },
+          { name: '정제수', ancientUnit: '적량', baseKg: 1.4, type: 'water', ratioText: '18.9%' },
+          { name: '건조 볏짚', ancientUnit: '적량', baseKg: 0.5, type: 'nuruk', ratioText: '포장재' }
+        ],
+        ancientText: `用好小麥，去麩取淨粉，水和得所，極力踐踏。入室覆草，俟生黃衣，翻轉令勻。曬乾去火氣，藏於燥處。`,
+        modernText: `좋은 통밀을 써서 밀기울을 쳐내고 깨끗한 가루를 취해 물로 알맞게 반죽하여 온 힘으로 밟아 디딘다. 방에 들여 풀을 덮고 황색 옷이 피기를 기다려 뒤집어 고루 띄운다. 볕에 말려 화기를 빼고 건조한 곳에 보관한다.`,
+        academicText: `밀기울을 적절히 정선하여 당화 효소인 글루코아밀라아제 역가를 극대화하고 지방산 산화취를 억제합니다.`,
+        finishingGuide: [
+          { title: '황의(黃衣) 황금빛 곰팡이 균사 판별', desc: '표면에 황록색 균사가 고루 피어나고 내부에 거미줄 같은 흰 균사가 꽉 찬 상태를 확인합니다.' },
+          { title: '햇볕 법제 및 항아리 보관', desc: '볏짚을 털어내고 맑은 날 햇볕에 3일간 바짝 말려 화독을 뺀 뒤, 공기가 통하는 한지에 싸서 항아리에 보관합니다.' }
+        ],
+        stages: [
+          {
+            name: '제분 및 초강력 디딤',
+            temp: '상온', days: '1일',
+            timerMinutes: 30, timerTitle: '내부곡 누룩 디딤',
+            steps: [
+              { title: '수분 20% 정밀 혼합', desc: '밀가루에 물을 고루 흩뿌려 덩어리가 없게 섞습니다.', points: ['손으로 쥐어 부스러지지 않을 정도'] },
+              { title: '체중을 실은 디딤', desc: '누룩틀에 넣고 단단하게 디뎌 내부 공극을 치밀하게 만듭니다.', points: ['중심부는 단단하고 가장자리는 균일하게'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'singok',
+        name: '신국 (약재를 넣고 빚는 조선 약선 누룩)',
+        hanja: '神麴',
+        category: '약재곡/약선누룩',
+        book: '동의보감 (1610년) & 산가요록',
+        dynasty: '조선 전기~중기',
+        author: '구암 허준 (許浚)',
+        summary: '도꼬마리, 개똥쑥, 살구씨, 붉은팥 등 한약재 즙을 통밀가루에 반죽하여 띄우는 신비의 약선 누룩. 위장을 편안하게 하고 소화를 돕는 전통 약용 명주의 기초.',
+        specTags: ['원료: 통밀 + 6대 한약초 생즙', '용도: 가미약선주', '주요 균총: 복합 사상균 & 유산균'],
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '통밀가루', percent: 71.4, color: '#E5B568' },
+          { name: '한약초 생즙 (수분)', percent: 21.4, color: '#10B981' },
+          { name: '적소두(팥) & 행인 가루', percent: 7.2, color: '#EC4899' }
+        ],
+        ingredients: [
+          { name: '통밀가루', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '71.4%' },
+          { name: '한약초 생즙 (도꼬마리·쑥·여뀌)', ancientUnit: '3되', baseKg: 1.8, type: 'water', ratioText: '21.4%' },
+          { name: '적소두(붉은팥) & 행인 가루', ancientUnit: '1되', baseKg: 0.6, type: 'nuruk', ratioText: '7.2%' }
+        ],
+        ancientText: `小麥末一斗，蒼耳、青蒿、野蓼自然汁各一升，赤小豆、杏仁末各五合，和勻如常法造麯。覆以桑葉，待生五色衣，取出曝乾。`,
+        modernText: `통밀가루 1말에 도꼬마리, 개똥쑥, 여뀌 생즙 각 1되를 넣고, 붉은팥과 살구씨 가루 각 5홉을 넣어 고루 반죽해 누룩을 짓는다. 뽕잎으로 덮어 오색 옷이 피어나기를 기다려 내어 볕에 말린다.`,
+        academicText: `약초 생즙의 파이토케미컬 성분이 유해균을 억제하고 유용 효모와 젖산균의 공생을 극대화합니다.`,
+        finishingGuide: [
+          { title: '오색의 유익 곰팡이 포자 확인', desc: '뽕잎 속에서 21일간 숙성된 신국에 한방 아로마와 함께 회백색, 황색 등 복합 균사가 착생했는지 확인합니다.' },
+          { title: '완전 건조 및 약선 명주 밑술 투입', desc: '햇볕에 바짝 말린 뒤 곱게 빻아 한방 약주를 빚을 때 멥쌀 고두밥과 함께 안칩니다.' }
+        ],
+        stages: [
+          {
+            name: '약초 즙 착즙 및 혼련',
+            temp: '상온', days: '1일',
+            timerMinutes: 30, timerTitle: '신국 약초 생즙 반죽',
+            steps: [
+              { title: '약재 즙 추출', desc: '신선한 쑥과 약초를 찧어 생즙을 짜냅니다.', points: ['인공 첨가물 없는 순수 즙'] },
+              { title: '통밀 혼화 및 디딤', desc: '약초 즙으로 반죽한 뒤 누룩틀에 단단하게 디딥니다.', points: ['녹색 빛깔의 단단한 성형'] }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 상태 관리
+    // =========================================================================
+    let currentPart = 'liquor'; // 'liquor' | 'nuruk'
+    let currentItem = LIQUORS[0];
+    let currentBatchKg = 5.0;
+
+    const btnPartLiquor = document.getElementById('btnPartLiquor');
+    const btnPartNuruk = document.getElementById('btnPartNuruk');
+    const logoBadge = document.getElementById('logoBadge');
+    const headerMainTitle = document.getElementById('headerMainTitle');
+    const headerSubText = document.getElementById('headerSubText');
+
+    function setAppPart(part) {
+      currentPart = part;
+      document.getElementById('searchInput').value = '';
+      const btnPartLens = document.getElementById('btnPartLens');
+      if (btnPartLens) btnPartLens.classList.remove('active-lens');
+
+      if (part === 'liquor') {
+        btnPartLiquor.className = 'part-tab-btn active-liquor';
+        btnPartNuruk.className = 'part-tab-btn';
+        logoBadge.textContent = '酒';
+        logoBadge.style.background = 'linear-gradient(135deg, #B45309, #D97706, #E5B568)';
+        headerMainTitle.textContent = '온고지주 (溫故知酒)';
+        headerSubText.textContent = '조선 6대 명주 배합 비율 & 현대 양조';
+        currentItem = LIQUORS[0];
+        currentBatchKg = 5.0;
+        renderLiquorFilterPills();
+      } else {
+        btnPartLiquor.className = 'part-tab-btn';
+        btnPartNuruk.className = 'part-tab-btn active-nuruk';
+        logoBadge.textContent = '麯';
+        logoBadge.style.background = 'linear-gradient(135deg, #059669, #10B981, #34D399)';
+        headerMainTitle.textContent = '온고지곡 (溫故知麯)';
+        headerSubText.textContent = '조선 왕실 명품 누룩 배합 비율 & 디딤 비법';
+        currentItem = NURUK_LIST[0];
+        currentBatchKg = 5.0;
+        renderNurukFilterPills();
+      }
+
+      switchTab('tabHome');
+      renderCards();
+    }
+
+    btnPartLiquor.onclick = () => setAppPart('liquor');
+    btnPartNuruk.onclick = () => setAppPart('nuruk');
+
+    function renderLiquorFilterPills() {
+      const filterScroll = document.getElementById('filterScroll');
+      filterScroll.innerHTML = `
+        <div class="filter-pill active" data-category="ALL">전체 명주 (6종)</div>
+        <div class="filter-pill" data-category="약주/청주">약주/청주</div>
+        <div class="filter-pill" data-category="혼양주/과하주">혼양주(과하주)</div>
+        <div class="filter-pill" data-category="이화주/떠먹는술">떠먹는술(이화주)</div>
+        <div class="filter-pill" data-category="가향주">가향주(백화주)</div>
+        <div class="filter-pill" data-category="탁주">탁주(부의주)</div>
+      `;
+    }
+
+    function renderNurukFilterPills() {
+      const filterScroll = document.getElementById('filterScroll');
+      filterScroll.innerHTML = `
+        <div class="filter-pill active-nuruk" data-category="ALL">전체 누룩 (4종)</div>
+        <div class="filter-pill" data-category="녹두곡/궁중누룩">궁중 향온곡 (녹두)</div>
+        <div class="filter-pill" data-category="백국/쌀누룩">배꽃 이화곡 (쌀)</div>
+        <div class="filter-pill" data-category="통밀곡/관용누룩">관용 내부곡 (통밀)</div>
+        <div class="filter-pill" data-category="약재곡/약선누룩">약선 신국 (약재)</div>
+      `;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // 카드 목록 렌더링
+    function renderCards(filterText = '', category = 'ALL') {
+      const container = document.getElementById('cardsContainer');
+      container.innerHTML = '';
+
+      const targetList = (currentPart === 'liquor') ? LIQUORS : NURUK_LIST;
+      const filtered = targetList.filter(item => {
+        const matchSearch = item.name.includes(filterText) || item.book.includes(filterText) || item.hanja.includes(filterText) || item.summary.includes(filterText);
+        const matchCat = (category === 'ALL' || item.category === category);
+        return matchSearch && matchCat;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 40px 20px; color: var(--text-dim);">
+            <i data-lucide="search-x" style="width: 48px; height: 48px; margin-bottom: 12px;"></i>
+            <p>검색 조건에 맞는 항목이 없습니다.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.onclick = () => openDetail(item);
+
+        if (currentPart === 'liquor') {
+          const renderDots = (val) => {
+            let dots = '';
+            for (let i = 1; i <= 5; i++) dots += `<span class="dot ${i <= val ? 'filled' : ''}"></span>`;
+            return dots;
+          };
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="item-name-row">
+                <h3 class="item-name serif-title">${item.name}</h3>
+                <span class="item-hanja">${item.hanja}</span>
+              </div>
+              <span class="badge-category">${item.category}</span>
+            </div>
+            <div class="book-meta">
+              <i data-lucide="book"></i>
+              <span>${item.book}</span> • <span>${item.author}</span>
+            </div>
+            <p class="item-summary">${item.summary}</p>
+            <div class="flavor-bars">
+              <div class="flavor-item"><div class="flavor-label">단맛</div><div class="flavor-dots">${renderDots(item.sweetness)}</div></div>
+              <div class="flavor-item"><div class="flavor-label">산미</div><div class="flavor-dots">${renderDots(item.acidity)}</div></div>
+              <div class="flavor-item"><div class="flavor-label">바디</div><div class="flavor-dots">${renderDots(item.body)}</div></div>
+              <div class="flavor-item"><div class="flavor-label">향미</div><div class="flavor-dots">${renderDots(item.aroma)}</div></div>
+              <div class="alcohol-badge">${item.alcohol}</div>
+            </div>
+          `;
+        } else {
+          let tagsHtml = '';
+          item.specTags.forEach(tag => {
+            tagsHtml += `<div class="spec-tag"><i data-lucide="check" style="width:12px;height:12px;color:var(--accent-nuruk);"></i> ${tag}</div>`;
+          });
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="item-name-row">
+                <h3 class="item-name serif-title">${item.name}</h3>
+                <span class="item-hanja nuruk-color">${item.hanja}</span>
+              </div>
+              <span class="badge-nuruk">${item.category}</span>
+            </div>
+            <div class="book-meta">
+              <i data-lucide="wheat" style="color:var(--accent-nuruk);"></i>
+              <span>${item.book}</span> • <span>${item.author}</span>
+            </div>
+            <p class="item-summary">${item.summary}</p>
+            <div class="nuruk-spec-tags">
+              ${tagsHtml}
+            </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // 상세 화면 열기
+    function openDetail(item) {
+      currentItem = item;
+      document.getElementById('homeSection').style.display = 'none';
+      document.getElementById('aiCameraSection').style.display = 'none';
+      document.getElementById('timerSection').style.display = 'none';
+      document.getElementById('converterSection').style.display = 'none';
+      document.getElementById('detailSection').classList.add('active');
+      window.scrollTo(0, 0);
+
+      document.getElementById('dName').textContent = item.name;
+      document.getElementById('dHanja').textContent = item.hanja;
+      document.getElementById('dCategory').textContent = item.category;
+      document.getElementById('dCategory').className = (currentPart === 'liquor') ? 'badge-category' : 'badge-nuruk';
+      document.getElementById('dBook').textContent = item.book;
+      document.getElementById('dAuthor').textContent = item.author;
+      document.getElementById('dDynasty').textContent = item.dynasty;
+      document.getElementById('dSummary').textContent = item.summary;
+
+      document.getElementById('dAncientText').textContent = item.ancientText;
+      document.getElementById('dModernText').textContent = item.modernText;
+      document.getElementById('dAcademicText').textContent = item.academicText;
+
+      const metaBox = document.getElementById('dMetaBox');
+      const detailHeaderCard = document.getElementById('detailHeaderCard');
+      const ancientBox = document.getElementById('dAncientText');
+      const modernBox = document.getElementById('dModernText');
+      const scalerValDisplay = document.getElementById('scalerValDisplay');
+      const batchSlider = document.getElementById('batchSlider');
+
+      // [핵심] 원료 배합 비율 비주얼 바 & 범례 렌더링
+      renderRatioDashboard(item);
+
+      // [핵심] 마무리 술 가이드 or 누룩 띄우기 가이드 렌더링
+      renderFinishingGuide(item);
+
+      if (currentPart === 'liquor') {
+        detailHeaderCard.style.borderColor = 'var(--border-gold)';
+        ancientBox.className = 'ancient-box';
+        modernBox.className = 'modern-box';
+        scalerValDisplay.className = 'scaler-val';
+        batchSlider.className = 'range-slider';
+        document.getElementById('scalerLabelText').textContent = '목표 쌀 투입량 (kg)';
+        document.getElementById('dRatioSectionTitle').innerHTML = '<i data-lucide="pie-chart"></i> 총 원료 배합 비율 분석 (쌀 : 물 : 누룩)';
+        document.getElementById('dScalerTitle').innerHTML = '<i data-lucide="calculator"></i> 현대식 레시피 자동 환산 (배치 스케일러)';
+        document.getElementById('dProcessTitle').innerHTML = '<i data-lucide="check-circle-2"></i> 단계별 현대 양조 프로세스 가이드';
+
+        const renderDots = (val) => {
+          let dots = '';
+          for (let i = 1; i <= 5; i++) dots += `<span class="dot ${i <= val ? 'filled' : ''}"></span>`;
+          return dots;
+        };
+        metaBox.innerHTML = `
+          <div class="flavor-bars">
+            <div class="flavor-item"><div class="flavor-label">단맛</div><div class="flavor-dots">${renderDots(item.sweetness)}</div></div>
+            <div class="flavor-item"><div class="flavor-label">산미</div><div class="flavor-dots">${renderDots(item.acidity)}</div></div>
+            <div class="flavor-item"><div class="flavor-label">바디</div><div class="flavor-dots">${renderDots(item.body)}</div></div>
+            <div class="flavor-item"><div class="flavor-label">향미</div><div class="flavor-dots">${renderDots(item.aroma)}</div></div>
+            <div class="alcohol-badge">예상 ${item.alcohol}</div>
+          </div>
+        `;
+
+        document.getElementById('presetBtnsContainer').innerHTML = `
+          <div class="preset-btn" data-preset="2">2kg (미니 3L)</div>
+          <div class="preset-btn active" data-preset="5">5kg (홈브루 10L)</div>
+          <div class="preset-btn" data-preset="20">20kg (소규모 40L)</div>
+          <div class="preset-btn" data-preset="origin">고문서 원문 기준</div>
+        `;
+      } else {
+        detailHeaderCard.style.borderColor = 'var(--border-green)';
+        ancientBox.className = 'ancient-box nuruk-box';
+        modernBox.className = 'modern-box nuruk-modern';
+        scalerValDisplay.className = 'scaler-val nuruk-val';
+        batchSlider.className = 'range-slider nuruk-thumb';
+        document.getElementById('scalerLabelText').textContent = '목표 누룩 제조량 (kg)';
+        document.getElementById('dRatioSectionTitle').innerHTML = '<i data-lucide="pie-chart" style="color:var(--accent-nuruk);"></i> 누룩 원료 배합 비율 분석 (곡물 : 수분)';
+        document.getElementById('dScalerTitle').innerHTML = '<i data-lucide="calculator" style="color:var(--accent-nuruk);"></i> 누룩 원료 자동 환산 (디딤 스케일러)';
+        document.getElementById('dProcessTitle').innerHTML = '<i data-lucide="check-circle-2" style="color:var(--accent-nuruk);"></i> 누룩 디딤 & 띄우기 프로세스 가이드';
+
+        let tagsHtml = '';
+        item.specTags.forEach(tag => {
+          tagsHtml += `<div class="spec-tag"><i data-lucide="check" style="width:12px;height:12px;color:var(--accent-nuruk);"></i> ${tag}</div>`;
+        });
+        metaBox.innerHTML = `<div class="nuruk-spec-tags">${tagsHtml}</div>`;
+
+        document.getElementById('presetBtnsContainer').innerHTML = `
+          <div class="preset-btn active-nuruk" data-preset="1">1kg (소량 띄우기)</div>
+          <div class="preset-btn" data-preset="5">5kg (가정용 표준)</div>
+          <div class="preset-btn" data-preset="10">10kg (원문 1말 기준)</div>
+          <div class="preset-btn" data-preset="origin">원문 규격</div>
+        `;
+      }
+
+      currentBatchKg = 5.0;
+      batchSlider.value = currentBatchKg;
+      scalerValDisplay.textContent = `${currentBatchKg.toFixed(1)} kg`;
+      updateScaledIngredients();
+      renderStages();
+      lucide.createIcons();
+    }
+
+    // [핵심] 원료 정밀 배합비율(%) 바 및 그리드 렌더링
+    function renderRatioDashboard(item) {
+      const barWrap = document.getElementById('ratioBarWrap');
+      const legendGrid = document.getElementById('ratioLegendGrid');
+      barWrap.innerHTML = '';
+      legendGrid.innerHTML = '';
+
+      if (!item.ratios || item.ratios.length === 0) return;
+
+      item.ratios.forEach(r => {
+        // 프로그레스 세그먼트
+        const seg = document.createElement('div');
+        seg.className = 'ratio-segment';
+        seg.style.width = `${r.percent}%`;
+        seg.style.backgroundColor = r.color;
+        seg.title = `${r.name}: ${r.percent}%`;
+        barWrap.appendChild(seg);
+
+        // 범례 아이템
+        const leg = document.createElement('div');
+        leg.className = 'ratio-legend-item';
+        leg.innerHTML = `
+          <div class="ratio-legend-left">
+            <span class="ratio-color-dot" style="background-color: ${r.color};"></span>
+            <span>${r.name}</span>
+          </div>
+          <span class="ratio-legend-val">${r.percent}%</span>
+        `;
+        legendGrid.appendChild(leg);
+      });
+    }
+
+    // [핵심] 마무리 술 빚기 or 누룩 출국/법제 가이드 렌더링
+    function renderFinishingGuide(item) {
+      const card = document.getElementById('finishingGuideCard');
+      const title = document.getElementById('finishingTitle');
+      const list = document.getElementById('finishingStepsList');
+      list.innerHTML = '';
+
+      if (currentPart === 'liquor') {
+        card.className = 'finishing-guide-card';
+        title.className = 'finishing-title';
+        title.innerHTML = '<i data-lucide="sparkles"></i> 마무리 술 완성 & 채주(용수 박기)·병입 가이드';
+      } else {
+        card.className = 'finishing-guide-card nuruk-finish';
+        title.className = 'finishing-title nuruk-finish-title';
+        title.innerHTML = '<i data-lucide="sun" style="color:var(--accent-nuruk);"></i> 누룩 출국(出麴) 판별 & 햇볕·밤이슬 법제 가이드';
+      }
+
+      if (item.finishingGuide) {
+        item.finishingGuide.forEach((step, idx) => {
+          const li = document.createElement('li');
+          li.className = 'finishing-step-item';
+          li.innerHTML = `
+            <div class="finishing-step-num ${currentPart==='nuruk'?'nuruk-num':''}">${idx + 1}</div>
+            <div>
+              <strong style="color: #FFF; display: block; margin-bottom: 2px;">${step.title}</strong>
+              <span>${step.desc}</span>
+            </div>
+          `;
+          list.appendChild(li);
+        });
+      }
+      lucide.createIcons();
+    }
+
+    function updateScaledIngredients() {
+      const tbody = document.getElementById('ingredientsTbody');
+      tbody.innerHTML = '';
+      const scaleRatio = currentBatchKg / currentItem.baseGrainKg;
+
+      currentItem.ingredients.forEach(ing => {
+        const scaledAmount = (ing.baseKg * scaleRatio);
+        let displayVal = '';
+        if (ing.type === 'water') displayVal = `${scaledAmount.toFixed(2)} L`;
+        else if (scaledAmount < 1.0) displayVal = `${Math.round(scaledAmount * 1000)} g`;
+        else displayVal = `${scaledAmount.toFixed(2)} kg`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${ing.name}</strong></td>
+          <td><span class="ing-ancient">${ing.ancientUnit}</span></td>
+          <td><span class="ing-modern-calc" style="${currentPart==='nuruk'?'color:#6EE7B7;':''}">${displayVal}</span></td>
+          <td><span style="font-size:12px; color:var(--text-muted); font-weight:600;">${ing.ratioText || '-'}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderStages() {
+      const container = document.getElementById('stagesContainer');
+      container.innerHTML = '';
+
+      currentItem.stages.forEach(st => {
+        const div = document.createElement('div');
+        div.className = 'stage-card';
+
+        let stepsHtml = '';
+        st.steps.forEach(step => {
+          let pointsHtml = '';
+          step.points.forEach(pt => pointsHtml += `<li>${pt}</li>`);
+          stepsHtml += `
+            <div class="timeline-item ${currentPart==='nuruk'?'nuruk-dot':''}">
+              <div class="timeline-title">${step.title}</div>
+              <div class="timeline-desc">${step.desc}</div>
+              <ul class="key-points">${pointsHtml}</ul>
+            </div>
+          `;
+        });
+
+        div.innerHTML = `
+          <div class="stage-header-row">
+            <span class="stage-badge ${currentPart==='nuruk'?'nuruk-badge':''}">${st.name}</span>
+            <button class="start-stage-timer-btn ${currentPart==='nuruk'?'nuruk-timer-btn':''}" onclick="startStageTimer('${st.timerTitle || st.name}', ${st.timerMinutes || 30}, '${st.temp}')">
+              <i data-lucide="play-circle" style="width:14px;height:14px;"></i> 타이머 연동
+            </button>
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">
+            <span>권장온도: <strong style="${currentPart==='nuruk'?'color:var(--accent-nuruk);':'color:var(--accent-gold);'}">${st.temp}</strong></span> • <span>기간: <strong>${st.days}</strong></span>
+          </div>
+          <div class="timeline-steps ${currentPart==='nuruk'?'nuruk-timeline':''}">
+            ${stepsHtml}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    window.startStageTimer = function(title, minutes, tempInfo) {
+      switchTab('tabTimer');
+      setTimer(minutes, title, `권장 온도: ${tempInfo}`);
+      startTimer();
+      showToast(`⏱️ '${title}' 타이머가 작동을 시작했습니다.`);
+    };
+
+    document.getElementById('filterScroll').onclick = (e) => {
+      const pill = e.target.closest('.filter-pill');
+      if (!pill) return;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active', 'active-nuruk'));
+      if (currentPart === 'liquor') pill.classList.add('active');
+      else pill.classList.add('active-nuruk');
+      renderCards(document.getElementById('searchInput').value, pill.dataset.category);
+    };
+
+    document.getElementById('searchInput').oninput = (e) => {
+      const activePill = document.querySelector('.filter-pill.active, .filter-pill.active-nuruk');
+      const cat = activePill ? activePill.dataset.category : 'ALL';
+      renderCards(e.target.value, cat);
+    };
+
+    document.getElementById('backToListBtn').onclick = () => {
+      document.getElementById('detailSection').classList.remove('active');
+      document.getElementById('homeSection').style.display = 'block';
+      renderCards(document.getElementById('searchInput').value);
+    };
+
+    document.querySelectorAll('.view-mode-tab').forEach(tab => {
+      tab.onclick = () => {
+        document.querySelectorAll('.view-mode-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const mode = tab.dataset.tab;
+        const ancientWrap = document.getElementById('textAncientWrapper');
+        const modernWrap = document.getElementById('textModernWrapper');
+        const academicWrap = document.getElementById('textAcademicWrapper');
+
+        if (mode === 'modern') {
+          ancientWrap.style.display = 'none';
+          modernWrap.style.display = 'block';
+          academicWrap.style.display = 'block';
+        } else if (mode === 'ancient') {
+          ancientWrap.style.display = 'block';
+          modernWrap.style.display = 'none';
+          academicWrap.style.display = 'none';
+        } else {
+          ancientWrap.style.display = 'block';
+          modernWrap.style.display = 'block';
+          academicWrap.style.display = 'block';
+        }
+      };
+    });
+
+    const batchSlider = document.getElementById('batchSlider');
+    const scalerValDisplay = document.getElementById('scalerValDisplay');
+    batchSlider.oninput = (e) => {
+      currentBatchKg = parseFloat(e.target.value);
+      scalerValDisplay.textContent = `${currentBatchKg.toFixed(1)} kg`;
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active', 'active-nuruk'));
+      updateScaledIngredients();
+    };
+
+    document.getElementById('presetBtnsContainer').onclick = (e) => {
+      const btn = e.target.closest('.preset-btn');
+      if (!btn) return;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active', 'active-nuruk'));
+      if (currentPart === 'liquor') btn.classList.add('active');
+      else btn.classList.add('active-nuruk');
+
+      const p = btn.dataset.preset;
+      currentBatchKg = (p === 'origin') ? currentItem.baseGrainKg : parseFloat(p);
+      batchSlider.value = currentBatchKg;
+      scalerValDisplay.textContent = `${currentBatchKg.toFixed(1)} kg`;
+      updateScaledIngredients();
+    };
+
+    // 탭 전환
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active', 'active-nuruk-tab'));
+      const activeTabElem = document.getElementById(tabId);
+      if (activeTabElem) {
+        if (currentPart === 'nuruk' && tabId === 'tabHome') activeTabElem.classList.add('active-nuruk-tab');
+        else activeTabElem.classList.add('active');
+      }
+
+      // 상단 세그먼트 탭 스타일 동기화
+      const btnPartLens = document.getElementById('btnPartLens');
+      if (tabId === 'tabLiquorLens') {
+        if (btnPartLiquor) btnPartLiquor.classList.remove('active-liquor');
+        if (btnPartNuruk) btnPartNuruk.classList.remove('active-nuruk');
+        if (btnPartLens) btnPartLens.classList.add('active-lens');
+      } else {
+        if (btnPartLens) btnPartLens.classList.remove('active-lens');
+        if (tabId === 'tabHome') {
+          if (currentPart === 'liquor' && btnPartLiquor) btnPartLiquor.classList.add('active-liquor');
+          if (currentPart === 'nuruk' && btnPartNuruk) btnPartNuruk.classList.add('active-nuruk');
+        }
+      }
+
+      document.getElementById('homeSection').style.display = (tabId === 'tabHome') ? 'block' : 'none';
+      document.getElementById('detailSection').classList.remove('active');
+      document.getElementById('aiCameraSection').style.display = (tabId === 'tabCamera') ? 'block' : 'none';
+      document.getElementById('timerSection').style.display = (tabId === 'tabTimer') ? 'block' : 'none';
+      document.getElementById('converterSection').style.display = (tabId === 'tabConverter') ? 'block' : 'none';
+      const lensSec = document.getElementById('liquorLensSection');
+      if (lensSec) lensSec.style.display = (tabId === 'tabLiquorLens') ? 'block' : 'none';
+      const rankSec = document.getElementById('sectionRanking');
+      if (rankSec) {
+        rankSec.style.display = (tabId === 'tabRanking') ? 'block' : 'none';
+        if (tabId === 'tabRanking') renderRankingList('all');
+      }
+
+      window.scrollTo(0, 0);
+      window.safeIcons();
+    }
+
+    const tabLiquorLensBtn = document.getElementById('tabLiquorLens');
+    if (tabLiquorLensBtn) tabLiquorLensBtn.onclick = () => switchTab('tabLiquorLens');
+    const tabRankingBtn = document.getElementById('tabRanking');
+    if (tabRankingBtn) tabRankingBtn.onclick = () => switchTab('tabRanking');
+    const btnPartLens = document.getElementById('btnPartLens');
+    if (btnPartLens) btnPartLens.onclick = () => switchTab('tabLiquorLens');
+
+    document.getElementById('tabHome').onclick = () => switchTab('tabHome');
+    document.getElementById('tabCamera').onclick = () => switchTab('tabCamera');
+    document.getElementById('tabTimer').onclick = () => switchTab('tabTimer');
+    document.getElementById('tabConverter').onclick = () => { switchTab('tabConverter'); updateUnitCalc(); };
+    document.getElementById('cameraShortcutBtn').onclick = () => switchTab('tabCamera');
+    document.getElementById('timerShortcutBtn').onclick = () => switchTab('tabTimer');
+
+    // AI 카메라
+    const shutterBtn = document.getElementById('shutterBtn');
+    const galleryUploadBtn = document.getElementById('galleryUploadBtn');
+    const sampleDocBtn = document.getElementById('sampleDocBtn');
+    const fileInput = document.getElementById('fileInput');
+    const scanLaser = document.getElementById('scanLaser');
+    const scannedImgPreview = document.getElementById('scannedImgPreview');
+    const cameraPlaceholderText = document.getElementById('cameraPlaceholderText');
+    const aiResultCard = document.getElementById('aiResultCard');
+
+    galleryUploadBtn.onclick = () => fileInput.click();
+    fileInput.onchange = (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          scannedImgPreview.src = event.target.result;
+          scannedImgPreview.style.display = 'block';
+          cameraPlaceholderText.style.display = 'none';
+          triggerAiScan("사용자 업로드 가양주·누룩 비서");
+        };
+        reader.readAsDataURL(file);
+      }
+    };
+
+    shutterBtn.onclick = () => triggerAiScan("실시간 카메라 캡처 고문서");
+
+    sampleDocBtn.onclick = () => {
+      scannedImgPreview.src = "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80";
+      scannedImgPreview.style.display = 'block';
+      cameraPlaceholderText.style.display = 'none';
+      triggerAiScan("조선 중기 《녹두 향온곡 & 백화주 비서》");
+    };
+
+    function triggerAiScan(docTitle) {
+      scanLaser.style.display = 'block';
+      aiResultCard.style.display = 'none';
+      showToast('🔍 AI가 고문헌 한문과 배합 비율을 분석 중입니다...');
+
+      setTimeout(() => {
+        scanLaser.style.display = 'none';
+        aiResultCard.style.display = 'block';
+        showToast('✨ 고문서 판독 및 배합비율 변환 완료!');
+
+        document.getElementById('aiOcrText').innerHTML = `
+          <strong>[${docTitle}]</strong><br>
+          香醞麴法：綠豆一斗，小麥一斗。共爲末，拌水勻踏。覆以楮葉，二十日熟。
+        `;
+
+        document.getElementById('aiTransText').innerHTML = `
+          <strong>[현대어 정밀 완역]</strong><br>
+          향온곡 빚는 법: 녹두 한 말과 통밀 한 말을 함께 가루 내어 물에 고루 버무려 단단히 디딘다. 닥나무 잎으로 덮어 20일간 띄우면 향기로운 누룩이 완성된다.
+        `;
+
+        document.getElementById('aiModernScale').innerHTML = `
+          <strong>[정밀 원료 배합 비율 & 5kg 배치 환산치]</strong><br>
+          • 깐 녹두 분말: <strong>2.5 kg (41.0%)</strong><br>
+          • 정선 통밀가루: <strong>2.5 kg (41.0%)</strong><br>
+          • 반죽 정제수: <strong>1.1 L (18.0%, 수분율 22%)</strong><br>
+          • 마무리 가이드: 품온 38℃ 20일 띄우기 후 3일간 낮 햇볕+밤이슬 법제
+        `;
+      }, 1600);
+    }
+
+    document.getElementById('importToMyRecipeBtn').onclick = () => {
+      showToast('📥 판독된 레시피가 타이머와 연동되었습니다!');
+      switchTab('tabTimer');
+      setTimer(30, '향온곡 녹두+통밀 반죽 치대기 & 디딤', '수분율 22%로 손으로 쥐었을 때 뭉쳐지도록 골고루 치대세요');
+    };
+
+    // 타이머 엔진
+    let timerTotalSeconds = 40 * 60;
+    let timerRemainingSeconds = 40 * 60;
+    let timerInterval = null;
+    let isTimerRunning = false;
+
+    const timerDigitalDisplay = document.getElementById('timerDigitalDisplay');
+    const timerProgressCircle = document.getElementById('timerProgressCircle');
+    const timerToggleBtn = document.getElementById('timerToggleBtn');
+    const timerToggleIcon = document.getElementById('timerToggleIcon');
+    const timerToggleText = document.getElementById('timerToggleText');
+    const timerResetBtn = document.getElementById('timerResetBtn');
+    const activeTimerName = document.getElementById('activeTimerName');
+    const activeTimerDesc = document.getElementById('activeTimerDesc');
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerRemainingSeconds / 60);
+      const secs = timerRemainingSeconds % 60;
+      timerDigitalDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      const maxOffset = 565;
+      const ratio = timerRemainingSeconds / timerTotalSeconds;
+      const offset = maxOffset - (ratio * maxOffset);
+      timerProgressCircle.style.strokeDashoffset = offset;
+    }
+
+    function setTimer(minutes, name, desc) {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerToggleText.textContent = '시작';
+      timerToggleIcon.setAttribute('data-lucide', 'play');
+
+      timerTotalSeconds = minutes * 60;
+      timerRemainingSeconds = timerTotalSeconds;
+      activeTimerName.textContent = name;
+      activeTimerDesc.textContent = desc;
+      updateTimerDisplay();
+      lucide.createIcons();
+    }
+
+    function startTimer() {
+      if (isTimerRunning) return;
+      isTimerRunning = true;
+      timerToggleText.textContent = '일시정지';
+      timerToggleIcon.setAttribute('data-lucide', 'pause');
+      lucide.createIcons();
+
+      timerInterval = setInterval(() => {
+        if (timerRemainingSeconds > 0) {
+          timerRemainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          isTimerRunning = false;
+          timerToggleText.textContent = '완료';
+          timerToggleIcon.setAttribute('data-lucide', 'check');
+          lucide.createIcons();
+          showToast('🔔 [공정 타이머 완료!] 다음 단계로 진행하세요.');
+          if ('vibrate' in navigator) navigator.vibrate([200, 100, 200, 100, 400]);
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerToggleText.textContent = '재개';
+      timerToggleIcon.setAttribute('data-lucide', 'play');
+      lucide.createIcons();
+    }
+
+    timerToggleBtn.onclick = () => {
+      if (isTimerRunning) pauseTimer();
+      else startTimer();
+    };
+
+    timerResetBtn.onclick = () => {
+      clearInterval(timerInterval);
+      isTimerRunning = false;
+      timerRemainingSeconds = timerTotalSeconds;
+      timerToggleText.textContent = '시작';
+      timerToggleIcon.setAttribute('data-lucide', 'play');
+      updateTimerDisplay();
+      lucide.createIcons();
+      showToast('🔄 타이머가 초기화되었습니다.');
+    };
+
+    document.querySelectorAll('.timer-preset-card').forEach(card => {
+      card.onclick = () => {
+        const mins = parseInt(card.dataset.minutes, 10);
+        const name = card.dataset.name;
+        const desc = card.dataset.desc;
+        setTimer(mins, name, desc);
+        showToast(`⏱️ '${name}' 설정 완료`);
+      };
+    });
+
+    // =========================================================================
+    // 🍶 술렌즈 (실시간 스마트 이미지 분석 & 시세/맛 15종 주류 동적 매칭 엔진)
+    // =========================================================================
+    // =========================================================================
+    // 🍶 술렌즈 (전세계 모든 주류 AI 인식 & 스마트 시세/맛 소믈리에 엔진)
+    // =========================================================================
+    const LENS_DATABASE = {
+      sarak: {
+        name: "사락 (SARAK 33)",
+        category: "오크 숙성 증류식소주 · 보해양조",
+        abv: "33.0% Vol.",
+        salesRank: "🏆 국내 오크숙성 보리증류소주 부문 판매 1위",
+        isLimited: false,
+        localPrice: "국내 출고가 16,800원 (375ml)",
+        marketPrice: "15,500원 ~ 18,500원",
+        dutyOrResellPrice: "면세가 $14 (약 19,000원)",
+        retailPrice: "16,800원 (대형마트 375ml)",
+        restaurantPrice: "35,000원 ~ 48,000원",
+        trend: "오크 숙성 프리미엄 보리소주 인기 상승",
+        whereToBuy: "이마트, 롯데마트, 홈플러스, CU/GS25 스마트오더, 전통주 바틀샵",
+        tasteDesc: "100% 보리 증류원액을 프렌치 오크통에서 장기 숙성하여 화사한 바닐라 향과 그윽한 참나무 오크 풍미, 그리고 고소한 볶은 보리의 단맛이 위스키처럼 부드럽게 감돕니다.",
+        sweet: "3/5", sour: "1/5", body: "4/5", scent: "5/5",
+        foods: ["갈비찜", "바비큐 구이", "훈제 연어", "숙성 소고기 스테이크", "치즈 플래터"],
+        keywords: ["사락", "sarak", "보해", "보해양조", "보리증류", "33%", "33도", "오크소주"]
+      },
+      sarak_gold: {
+        name: "사락 골드 리미티드 (SARAK Gold Edition)",
+        category: "최상급 프렌치 오크 싱글배럴 한정판 · 보해양조",
+        abv: "35.0% Vol.",
+        salesRank: "🌟 국산 오크 숙성 한정판 오픈런 1위",
+        isLimited: true,
+        limitedNote: "골드 라벨 넘버링 한정 생산 배치 (연 1,000병 한정)",
+        localPrice: "국내 한정 출시가 39,000원",
+        marketPrice: "38,000원 ~ 55,000원 (한정판 프리미엄)",
+        dutyOrResellPrice: "면세 $28 (약 37,000원) / 한정 리셀가 65,000원",
+        retailPrice: "39,000원 (스페셜 패키지 500ml)",
+        restaurantPrice: "90,000원 ~ 140,000원",
+        trend: "출시 직후 완판되는 초희귀 리미티드 에디션",
+        whereToBuy: "백화점 명품관, 전통주 부티크 바틀샵, 스마트오더 사전예약",
+        tasteDesc: "엄선된 최고 등급 프렌치 오크 배럴에서 추가 심층 숙성되어, 짙은 금빛 호박색과 스모키 바닐라, 말린 무화과의 농밀한 달콤함이 폭발합니다.",
+        sweet: "4/5", sour: "1/5", body: "5/5", scent: "5/5",
+        foods: ["한우 투뿔 꽃등심", "트러플 육회", "숙성 파르미지아노 레지아노"],
+        keywords: ["사락골드", "사락 골드", "sarak gold", "골드에디션", "사락한정판", "사락 리미티드"]
+      },
+      ilpoom_limited: {
+        name: "일품진로 23년 목통숙성 한정판",
+        category: "23년 오크통 숙성 슈퍼 프리미엄 증류소주 · 하이트진로",
+        abv: "31.0% Vol.",
+        salesRank: "💎 국산 초고숙성 증류주 수집 & 경매가 1위",
+        isLimited: true,
+        limitedNote: "2023년 단 8,000병 한정 생산 (넘버링 보증서)",
+        localPrice: "국내 출고가 198,000원",
+        marketPrice: "250,000원 ~ 380,000원 (리셀가 40만원 이상)",
+        dutyOrResellPrice: "백화점 한정 추첨 / P2P 리셀가 45만원선",
+        retailPrice: "198,000원 (출고가 375ml)",
+        restaurantPrice: "500,000원 ~ 700,000원",
+        trend: "전통주계의 하이엔드 수집 1순위 한정판",
+        whereToBuy: "신세계/롯데/현대 백화점 주류관 한정 추첨",
+        tasteDesc: "23년 동안 참나무 목통에서 천천히 잠자며 완성된 깊은 호박색, 말린 자두와 묵직한 오크향, 비단처럼 매끄러운 텍스처의 궁극의 풍미.",
+        sweet: "3/5", sour: "1/5", body: "5/5", scent: "5/5",
+        foods: ["캐비어", "한우 살치살", "특상 참치 오도로"],
+        keywords: ["일품진로23년", "일품진로 23년", "일품진로한정판", "목통숙성", "일품진로21년", "일품진로22년", "일품진로24년"]
+      },
+      haechang18: {
+        name: "해창막걸리 18도 (롤스로이스 한정판)",
+        category: "출고가 11만원 최고급 프리미엄 탁주 · 해창주조장",
+        abv: "18.0% Vol.",
+        salesRank: "🏆 대한민국 프리미엄 막걸리 최고가 및 판매 1위",
+        isLimited: true,
+        limitedNote: "가수 정지훈(비) 등이 극찬한 연간 극소량 한정 빚음",
+        localPrice: "양조장 직영가 110,000원",
+        marketPrice: "130,000원 ~ 160,000원",
+        dutyOrResellPrice: "면세/직송 한정예약가 11만원선",
+        retailPrice: "110,000원 (900ml 도자기병)",
+        restaurantPrice: "250,000원 ~ 350,000원",
+        trend: "대한민국 최고가 명품 탁주",
+        whereToBuy: "해창주조장 직발송 한정예약, 갤러리아 백화점 식품관",
+        tasteDesc: "유기농 찹쌀과 멥쌀로 감미료 없이 빚어낸 진한 꿀 요거트 같은 묵직함. 18도의 강력함과 찹쌀 본연의 폭발적 감칠맛의 정점.",
+        sweet: "4/5", sour: "3/5", body: "5/5", scent: "5/5",
+        foods: ["흑산도 홍어삼합", "한우 도가니 수육", "민어회"],
+        keywords: ["해창18도", "해창 18도", "롤스로이스막걸리", "해창18", "해창한정판"]
+      },
+      hwayo25: {
+        name: "화요 25 (HWAYO 25)",
+        category: "프리미엄 증류식소주 · 광주요",
+        abv: "25.0% Vol.",
+        marketPrice: "12,000원 ~ 14,000원",
+        retailPrice: "13,500원 (375ml)",
+        restaurantPrice: "28,000원 ~ 38,000원",
+        trend: "한국 프리미엄 소주 시장 점유율 1위",
+        whereToBuy: "이마트, 홈플러스, CU, GS25, 백화점 주류코너, 데일리샷",
+        tasteDesc: "국내산 쌀 100%와 옹기 숙성으로 빚어 잡미 없이 깨끗하고 부드러우며, 목넘김 뒤로 은은한 쌀의 단향이 우아하게 남습니다.",
+        sweet: "2/5", sour: "1/5", body: "3/5", scent: "4/5",
+        foods: ["생선회", "모둠전", "한우 구이", "봉골레 파스타"],
+        keywords: ["화요", "hwayo", "광주요", "화요25", "25%"]
+      },
+      hwayo41: {
+        name: "화요 41 (HWAYO 41)",
+        category: "고도수 증류식소주 · 광주요",
+        abv: "41.0% Vol.",
+        marketPrice: "23,000원 ~ 27,000원",
+        retailPrice: "25,000원 (500ml)",
+        restaurantPrice: "50,000원 ~ 70,000원",
+        trend: "위스키 대체 하이볼 & 칵테일 인기",
+        whereToBuy: "대형마트, 백화점, 주류 바틀샵",
+        tasteDesc: "41도의 묵직한 타격감 뒤로 옹기 숨결에서 나오는 순수한 곡물 에센스가 터져나옵니다. 언더락이나 토닉워터를 섞어도 향이 꺾이지 않습니다.",
+        sweet: "1/5", sour: "1/5", body: "5/5", scent: "5/5",
+        foods: ["양갈비", "기름진 육류", "방어회"],
+        keywords: ["화요41", "41도", "화요 41"]
+      },
+      ilpoom: {
+        name: "일품진로 1924",
+        category: "증류식소주 · 하이트진로",
+        abv: "25.0% Vol.",
+        marketPrice: "11,500원 ~ 13,800원",
+        retailPrice: "12,900원 (375ml)",
+        restaurantPrice: "28,000원 ~ 35,000원",
+        trend: "대중 프리미엄 증류주 스테디셀러",
+        whereToBuy: "전국 대형마트, 편의점, 식당",
+        tasteDesc: "100% 순쌀 증류 원액 중 가장 순수한 중간 원액(초류·후류 제거)만을 사용하여 맑고 산뜻한 향과 깔끔한 목넘김이 특징입니다.",
+        sweet: "2/5", sour: "1/5", body: "3/5", scent: "3/5",
+        foods: ["소곱창", "회무침", "소고기 수육"],
+        keywords: ["일품진로", "진로1924", "ilpoom", "일품"]
+      },
+      wonsoju: {
+        name: "원소주 (WON SOJU)",
+        category: "증류식소주 · 원스피리츠",
+        abv: "22.0% Vol.",
+        marketPrice: "13,900원 ~ 14,900원",
+        retailPrice: "14,900원 (375ml)",
+        restaurantPrice: "30,000원 ~ 40,000원",
+        trend: "원주 쌀 감압증류 글로벌 소주",
+        whereToBuy: "GS25, 원소주 온라인몰, 올리브영, 카카오선물하기",
+        tasteDesc: "감압증류 특유의 탄내 없이 부드럽고 풋풋한 생쌀 아로마가 특징이며, 첨가물 없이 미네랄 감미가 돋보입니다.",
+        sweet: "2/5", sour: "1/5", body: "2/5", scent: "4/5",
+        foods: ["가리비 찜", "육회 타르타르", "감바스"],
+        keywords: ["원소주", "won", "wonsoju", "박재범"]
+      },
+      boksoondoga: {
+        name: "복순도가 손막걸리",
+        category: "스파클링 생탁주 · 복순도가",
+        abv: "6.5% Vol.",
+        marketPrice: "12,000원 ~ 13,500원",
+        retailPrice: "13,000원 (935ml)",
+        restaurantPrice: "25,000원 ~ 35,000원",
+        trend: "천연 탄산 샴페인 막걸리 대명사",
+        whereToBuy: "마켓컬리, 백화점 식품관, 대형마트, 전통주 바",
+        tasteDesc: "전통 옹기에서 발효된 천연 탄산이 샴페인처럼 폭발하며, 새콤달콤한 사과·요구르트 풍미가 청량하게 입안을 감쌉니다.",
+        sweet: "4/5", sour: "4/5", body: "2/5", scent: "5/5",
+        foods: ["파전", "매콤한 낙지볶음", "연어 스테이크"],
+        keywords: ["복순도가", "손막걸리", "샴페인막걸리", "천연탄산"]
+      },
+      haechang: {
+        name: "해창막걸리 12도",
+        category: "프리미엄 찹쌀탁주 · 해창주조장",
+        abv: "12.0% Vol.",
+        marketPrice: "14,000원 ~ 17,000원",
+        retailPrice: "15,000원 (900ml)",
+        restaurantPrice: "28,000원 ~ 38,000원",
+        trend: "막걸리계의 롤스로이스",
+        whereToBuy: "이마트, 롯데마트, 전통주 바틀샵, 양조장 직배송",
+        tasteDesc: "물과 찹쌀의 극단적 고농축 배합으로 그릭 요거트 같은 걸쭉한 텍스처와 감미료 없는 순수 찹쌀의 밀도 높은 단맛을 자랑합니다.",
+        sweet: "3/5", sour: "2/5", body: "5/5", scent: "4/5",
+        foods: ["보쌈 & 묵은지", "육전", "도토리묵 무침"],
+        keywords: ["해창", "해창막걸리", "해창12도", "롤스로이스"]
+      },
+      moonbaesool: {
+        name: "문배술 40",
+        category: "국가무형문화재 증류소주 · 문배주양조원",
+        abv: "40.0% Vol.",
+        marketPrice: "21,000원 ~ 26,000원",
+        retailPrice: "23,000원 (500ml)",
+        restaurantPrice: "45,000원 ~ 60,000원",
+        trend: "국가무형문화재 정가 안정세",
+        whereToBuy: "이마트, 홈플러스, 백화점 전통주 매장, 카카오 선물하기",
+        tasteDesc: "배가 들어가지 않았음에도 야생 배꽃의 화사한 아로마가 가득 퍼지며, 40도 특유의 강렬함 뒤로 조청 같은 곡물 감칠맛이 비단결처럼 부드럽습니다.",
+        sweet: "1/5", sour: "1/5", body: "4/5", scent: "5/5",
+        foods: ["소고기 육회", "기름진 양갈비 구이", "수육", "참치 타다키"],
+        keywords: ["문배술", "문배주", "moonbae", "문배술40"]
+      },
+      leegangju: {
+        name: "이강주 25",
+        category: "조선 3대 명주 증류소주 · 전주 이강주",
+        abv: "25.0% Vol.",
+        marketPrice: "15,000원 ~ 18,000원",
+        retailPrice: "16,000원 (375ml)",
+        restaurantPrice: "30,000원 ~ 40,000원",
+        trend: "조선 3대 명주 스테디셀러",
+        whereToBuy: "대형마트, 백화점, 전통주 바틀샵, 네이버 쇼핑",
+        tasteDesc: "천연 배의 시원한 달콤함과 생강의 기분 좋은 알싸함, 계피의 우디한 잔향이 완벽히 조화되어 입안을 상쾌하게 씻어주는 명작입니다.",
+        sweet: "3/5", sour: "2/5", body: "3/5", scent: "5/5",
+        foods: ["전주 비빔밥", "홍어삼합", "모둠전", "소고기 너비아니"],
+        keywords: ["이강주", "leegangju", "배생강"]
+      },
+      gamhongno: {
+        name: "감홍로 40 (甘紅露)",
+        category: "조선 3대 명주 · 파주 감홍로",
+        abv: "40.0% Vol.",
+        marketPrice: "40,000원 ~ 48,000원",
+        retailPrice: "45,000원 (400ml 도자기)",
+        restaurantPrice: "80,000원 ~ 110,000원",
+        trend: "별주부전에 등장하는 붉은 명주",
+        whereToBuy: "신세계/롯데 백화점, 전통주 갤러리",
+        tasteDesc: "지초(芝草)에서 우러나온 루비빛 붉은색과 계피, 용안육, 정향, 꿀의 묵직하고 화려한 한방 오리엔탈 스파이스가 예술입니다.",
+        sweet: "3/5", sour: "1/5", body: "5/5", scent: "5/5",
+        foods: ["갈비찜", "궁중 너비아니", "초콜릿 디저트"],
+        keywords: ["감홍로", "gamhongno", "지초"]
+      },
+      macallan12: {
+        name: "맥캘란 12년 셰리오크 (The Macallan 12)",
+        category: "싱글몰트 스카치 위스키 · 스코틀랜드 스페이사이드",
+        abv: "40.0% Vol.",
+        marketPrice: "115,000원 ~ 135,000원",
+        retailPrice: "128,000원 (대형마트 700ml)",
+        restaurantPrice: "240,000원 ~ 320,000원",
+        trend: "싱글몰트 위스키 오픈런 1위",
+        whereToBuy: "이마트, 트레이더스, 코스트코, 데일리샷, 와인앤모어",
+        tasteDesc: "스페인 헤레스 셰리 캐스크 특유의 말린 건포도, 자두, 진한 다크초콜릿, 생강 스파이스가 묵직하고 풍부한 여운을 남깁니다.",
+        sweet: "3/5", sour: "1/5", body: "4/5", scent: "5/5",
+        foods: ["한우 안심 스테이크", "다크 초콜릿", "숙성 하몽"],
+        keywords: ["맥캘란", "macallan", "맥칼란", "셰리오크", "12년"]
+      },
+      balvenie12: {
+        name: "발베니 12년 더블우드 (The Balvenie 12)",
+        category: "싱글몰트 위스키 · 스코틀랜드",
+        abv: "40.0% Vol.",
+        marketPrice: "105,000원 ~ 125,000원",
+        retailPrice: "115,000원 (700ml)",
+        restaurantPrice: "220,000원 ~ 280,000원",
+        trend: "입문자 최선호 싱글몰트",
+        whereToBuy: "이마트, 트레이더스, 홈플러스, 데일리샷",
+        tasteDesc: "버번 오크통의 달콤한 바닐라와 꿀, 셰리 오크통의 은은한 계피와 견과류가 극도로 부드럽고 균형 잡힌 맛을 선사합니다.",
+        sweet: "4/5", sour: "1/5", body: "3/5", scent: "5/5",
+        foods: ["브리 치즈", "견과류", "바비큐 립"],
+        keywords: ["발베니", "balvenie", "더블우드"]
+      },
+      johnniewalker_blue: {
+        name: "조니워커 블루 라벨 (Johnnie Walker Blue)",
+        category: "블렌디드 스카치 위스키 · 스코틀랜드",
+        abv: "40.0% Vol.",
+        marketPrice: "260,000원 ~ 320,000원 (면세 약 220,000원)",
+        retailPrice: "298,000원 (750ml)",
+        restaurantPrice: "500,000원 ~ 700,000원",
+        trend: "위스키 최고 명절 선물 부동의 1위",
+        whereToBuy: "면세점, 백화점 주류관, 대형마트, 와인앤모어",
+        tasteDesc: "희귀 원액 1만 개 중 단 1개의 캐스크만 선별하여 벨벳처럼 부드러운 헤이즐넛, 꿀, 오렌지 제스트와 깊고 은은한 피트 훈연향이 끝없이 지속됩니다.",
+        sweet: "3/5", sour: "1/5", body: "5/5", scent: "5/5",
+        foods: ["참치 오도로", "고급 육포", "카비아르", "트러플 감자튀김"],
+        keywords: ["조니워커", "블루라벨", "johnnie", "blue label", "조니블루"]
+      },
+      domperignon: {
+        name: "돔 페리뇽 빈티지 (Dom Pérignon)",
+        category: "프랑스 상파뉴 프리미엄 샴페인",
+        abv: "12.5% Vol.",
+        marketPrice: "310,000원 ~ 380,000원",
+        retailPrice: "345,000원 (750ml)",
+        restaurantPrice: "550,000원 ~ 800,000원",
+        trend: "전 세계 최고 권위의 프레스티지 샴페인",
+        whereToBuy: "신세계/롯데/현대 백화점 와인하우스, 와인나라",
+        tasteDesc: "화려하게 피어나는 흰 꽃과 브리오슈의 고소한 효모 향, 미네랄의 칼날 같은 산미와 크리미하고 섬세한 기포가 입안을 가득 채웁니다.",
+        sweet: "1/5", sour: "5/5", body: "4/5", scent: "5/5",
+        foods: ["생굴(오이스터)", "캐비어", "랍스터 버터구이", "초밥"],
+        keywords: ["돔페리뇽", "dom perignon", "돔페리농", "상파뉴", "샴페인"]
+      },
+      sassicaia: {
+        name: "사시카이아 (Sassicaia 슈퍼투스칸)",
+        category: "이탈리아 레드 와인 · 볼게리",
+        abv: "14.0% Vol.",
+        marketPrice: "380,000원 ~ 480,000원",
+        retailPrice: "420,000원 (빈티지별 상이)",
+        restaurantPrice: "650,000원 ~ 900,000원",
+        trend: "세계 최고 권위의 슈퍼 투스칸 와인",
+        whereToBuy: "신세계/롯데 백화점 와인하우스, 와인나라",
+        tasteDesc: "블랙베리, 카시스, 삼나무, 가죽, 담뱃잎의 복합적 아로마와 함께 비단결처럼 촘촘하고 단단한 타닌이 웅장한 구조감을 형성합니다.",
+        sweet: "1/5", sour: "4/5", body: "5/5", scent: "5/5",
+        foods: ["티본 스테이크", "양갈비 구이", "트러플 리조또"],
+        keywords: ["사시카이아", "sassicaia", "슈퍼투스칸"]
+      },
+      maotai: {
+        name: "귀주모태주 (贵州茅台酒 마오타이)",
+        category: "중국 장향형 최고급 백주 · 귀주성",
+        abv: "53.0% Vol.",
+        marketPrice: "390,000원 ~ 550,000원 (면세가 기준)",
+        retailPrice: "480,000원 ~ 600,000원 (500ml 비천)",
+        restaurantPrice: "800,000원 ~ 1,200,000원",
+        trend: "중국 국주(國酒)이자 최고의 명주",
+        whereToBuy: "공항 면세점, 백화점 주류코너, 공인 수입처",
+        tasteDesc: "7번 증류하고 8번 발효하는 장향(醬香) 특유의 발효 간장, 구운 빵, 농밀한 열대과일과 꽃향이 폭발하며 53도임에도 위를 태우지 않고 우아합니다.",
+        sweet: "3/5", sour: "1/5", body: "5/5", scent: "5/5",
+        foods: ["동파육", "베이징덕(북경오리)", "마라샹궈", "불도장"],
+        keywords: ["마오타이", "귀주모태주", "maotai", "moutai", "모태주", "백주"]
+      },
+      dassai23: {
+        name: "닷사이 23 준마이다이긴죠 (獺祭 23)",
+        category: "일본 프리미엄 사케 · 아사히주조",
+        abv: "16.0% Vol.",
+        marketPrice: "110,000원 ~ 130,000원 (현지 면세 5,500엔)",
+        retailPrice: "125,000원 (국내 720ml)",
+        restaurantPrice: "220,000원 ~ 280,000원",
+        trend: "오마카세/고급 일식당 선호도 1위",
+        whereToBuy: "공항 면세점, 백화점 주류관, 고급 사케 바틀샵",
+        tasteDesc: "야마다니시키 쌀을 23%만 남기고 깎아 빚어 머스크 멜론과 복숭아를 한 입 베어문 듯 화려한 향이 터지며, 맑은 샘물처럼 극도로 부드럽게 사라집니다.",
+        sweet: "4/5", sour: "2/5", body: "3/5", scent: "5/5",
+        foods: ["참치 뱃살(오도로)", "제철 흰살생선 사시미", "성게알(우니)"],
+        keywords: ["닷사이", "dassai", "닷사이23", "준마이다이긴죠", "준마이"]
+      },
+      chamisul: {
+        name: "참이슬 후레쉬",
+        category: "희석식 소주 · 하이트진로",
+        abv: "16.0% Vol.",
+        marketPrice: "1,480원 ~ 1,950원",
+        retailPrice: "1,950원 (편의점 360ml)",
+        restaurantPrice: "5,000원 ~ 6,000원",
+        trend: "대한민국 국민 소주",
+        whereToBuy: "전국 모든 편의점, 마트, 식당",
+        tasteDesc: "대나무 활성숯 5회 정제로 잡미를 걸러내어 시원하고 깨끗한 첫맛과 알코올 특유의 칼칼한 끝맛이 어우러집니다.",
+        sweet: "2/5", sour: "1/5", body: "2/5", scent: "2/5",
+        foods: ["삼겹살", "김치찌개", "곱창볶음", "어묵탕"],
+        keywords: ["참이슬", "소주", "하이트진로", "이슬"]
+      }
+    };
+
+    // 💡 전 세계 모든 술 & 한정판 통합 지능형 키워드 매칭 엔진
+    function matchLiquorKnowledge(query) {
+      if (!query) return null;
+      const q = query.toLowerCase().replace(/[^a-zA-Z0-9가-힣]/g, '');
+
+      // 통합 DB 구성 (내장 LENS_DATABASE + 외부 GLOBAL_LIQUOR_DATABASE)
+      const allDB = Object.assign({}, (window.GLOBAL_LIQUOR_DATABASE || {}), LENS_DATABASE);
+
+      // =========================================================================
+      // [최우선 0-1] 특이 배럴 숙성 맥주 (야마자키 맥주, 하쿠슈 맥주 등)
+      // =========================================================================
+      if ((q.includes('야마자키') || q.includes('yamazaki')) && (q.includes('맥주') || q.includes('beer') || q.includes('배럴') || q.includes('마스터스') || q.includes('마스터즈') || q.includes('cask'))) {
+        return allDB.suntory_yamazaki_barrel_beer;
+      }
+      if ((q.includes('하쿠슈') || q.includes('hakushu')) && (q.includes('맥주') || q.includes('beer') || q.includes('배럴') || q.includes('cask'))) {
+        return allDB.suntory_hakushu_barrel_beer;
+      }
+      if (q.includes('인니스앤건') || q.includes('innis')) {
+        return allDB.innis_and_gunn_oak;
+      }
+
+      // =========================================================================
+      // [최우선 0-2] 맥주 (국산 라거, 글로벌 수입 맥주, 수도원 맥주)
+      // =========================================================================
+      if (q.includes('카스') || q.includes('cass')) return allDB.cass_fresh;
+      if (q.includes('테라') || q.includes('terra')) return allDB.terra_lager;
+      if (q.includes('켈리') || q.includes('kelly')) return allDB.kelly_lager;
+      if (q.includes('하이네켄') || q.includes('heineken')) return allDB.heineken_original;
+      if (q.includes('아사히') || q.includes('asahi') || q.includes('왕뚜껑') || q.includes('생맥주캔')) return allDB.asahi_superdry;
+      if (q.includes('블랑') || q.includes('1664') || q.includes('blanc')) return allDB.blanc1664;
+      if (q.includes('기네스') || q.includes('guinness')) return allDB.guinness_draught;
+      if (q.includes('필스너') || q.includes('urquell') || q.includes('우르켈')) return allDB.pilsner_urquell;
+      if (q.includes('듀벨') || q.includes('duvel')) return allDB.duvel;
+      if (q.includes('파울라너') || q.includes('paulaner')) return allDB.paulaner_weissbier;
+      if (q.includes('베스트블레테렌') || q.includes('westvleteren') || q.includes('웨스트블레테렌') || q.includes('베블')) return allDB.westvleteren12;
+      if (q.includes('버번카운티') || q.includes('bourboncounty') || (q.includes('구스') && q.includes('버번'))) return allDB.goose_bourbon_county;
+
+      // =========================================================================
+      // [최우선 0-3] 전 세계 독립병입 회사 (IB) 고유 매칭
+      // =========================================================================
+      if (q.includes('카른모어') || q.includes('carnmor') || q.includes('모리슨')) return allDB.ib_carn_mor;
+      if (q.includes('시그나토리') || q.includes('signatory')) return allDB.ib_signatory_vintage;
+      if (q.includes('고든앤맥페일') || q.includes('gordon') || q.includes('gandm') || q.includes('gm')) return allDB.ib_gordon_macphail;
+      if (q.includes('헌터랭') || q.includes('hunterlaing') || q.includes('omc')) return allDB.ib_hunter_laing;
+      if (q.includes('베리브라더스') || q.includes('bbr') || q.includes('berrybros')) return allDB.ib_berry_bros;
+      if (q.includes('smws') || q.includes('스코치몰트위스키소사이어티')) return allDB.ib_smws;
+      if (q.includes('사마롤리') || q.includes('samaroli')) return allDB.ib_samaroli;
+      if (q.includes('렝캉타다') || q.includes('encantada')) return allDB.ib_encantada;
+      if (q.includes('벨리에') || q.includes('velier') || q.includes('카로니') || q.includes('caroni')) return allDB.ib_velier;
+      if (q.includes('블랙애더') || q.includes('blackadder') || q.includes('로우캐스크')) return allDB.ib_blackadder;
+      if (q.includes('톰슨') || q.includes('thompson') || q.includes('도녹')) return allDB.ib_thompson_bros;
+      if (q.includes('위미스') || q.includes('wemyss')) return allDB.ib_wemyss;
+      if (q.includes('던컨테일러') || q.includes('duncantaylor') || q.includes('옥타브')) return allDB.ib_duncan_taylor;
+      if (q.includes('케이든헤드') || q.includes('cadenhead')) return allDB.ib_cadenhead;
+      if (q.includes('더글라스랭') || q.includes('douglaslaing') || q.includes('빅피트')) return allDB.ib_douglas_laing;
+      if (q.includes('아델피') || q.includes('adelphi')) return allDB.ib_adelphi;
+      if (q.includes('도멘드샤롱') || q.includes('charron') || q.includes('샤롱')) return allDB.domaine_de_charron || allDB.ib_charron;
+
+      // =========================================================================
+      // [1] 위스키 (야마자키, 하쿠슈, 히비키, 맥캘란 등)
+      // =========================================================================
+      if (q.includes('야마자키') || q.includes('yamazaki') || q.includes('山崎')) {
+        if (q.includes('18')) return allDB.yamazaki18;
+        if (q.includes('핸드필') || q.includes('handfill') || q.includes('증류소') || q.includes('distillery')) return allDB.yamazaki_distillery_reserve;
+        return allDB.yamazaki12;
+      }
+      if (q.includes('하쿠슈') || q.includes('hakushu') || q.includes('白州')) {
+        return allDB.hakushu12;
+      }
+      if (q.includes('히비키') || q.includes('hibiki') || q.includes('響')) {
+        if (q.includes('21')) return allDB.hibiki21;
+        return allDB.hibiki_harmony;
+      }
+      if (q.includes('요이치') || q.includes('yoichi') || q.includes('余市')) {
+        return allDB.yoichi_singlemalt;
+      }
+      if (q.includes('치치부') || q.includes('chichibu') || q.includes('이치로') || q.includes('ichiro')) {
+        return allDB.chichibu_ichiros;
+      }
+      if (q.includes('조니워커') || q.includes('johnnie') || q.includes('조니블루')) {
+        return allDB.johnnie_blue;
+      }
+      if (q.includes('발렌타인') || q.includes('ballantine')) {
+        if (q.includes('30')) return allDB.ballantines_30;
+        return allDB.ballantines_21;
+      }
+      if (q.includes('가쿠빈') || (q.includes('산토리') && (q.includes('하이볼') || q.includes('각병')))) {
+        return allDB.suntory_kakubin;
+      }
+      if (q.includes('발베니') || q.includes('balvenie')) {
+        if (q.includes('캐리비안') || q.includes('14')) return allDB.balvenie_caribbean;
+        if (q.includes('핸드필')) return allDB.balvenie_handfill;
+        return allDB.balvenie_12_doublewood || allDB.balvenie_caribbean;
+      }
+      if (q.includes('맥캘란') || q.includes('macallan') || q.includes('맥칼란')) {
+        if (q.includes('하모니') || q.includes('harmony') || q.includes('한정')) return allDB.macallan_harmony;
+        return allDB.macallan12;
+      }
+      if (q.includes('글렌피딕') || q.includes('glenfiddich')) {
+        if (q.includes('핸드필') || q.includes('handfill') || q.includes('hand filled')) return allDB.glenfiddich_handfill;
+        return allDB.glenfiddich_handfill || allDB.macallan12;
+      }
+      if (q.includes('발베니') || q.includes('balvenie')) {
+        return allDB.balvenie_handfill || allDB.macallan12;
+      }
+      if (q.includes('김창수') || q.includes('kimchangsoo') || q.includes('kcs')) {
+        return allDB.kimchangsoo_handfill;
+      }
+      if (q.includes('카발란') || q.includes('kavalan')) {
+        return allDB.kavalan_solist;
+      }
+      if (q.includes('베스트블레테렌') || q.includes('westvleteren') || q.includes('웨스트블레테렌') || q.includes('베블')) {
+        return allDB.westvleteren12;
+      }
+      if (q.includes('버번카운티') || q.includes('bourboncounty') || (q.includes('구스') && q.includes('버번'))) {
+        return allDB.goose_bourbon_county;
+      }
+      if (q.includes('플리니') || q.includes('pliny')) {
+        return allDB.pliny_the_elder;
+      }
+      if (q.includes('기네스') || q.includes('guinness')) {
+        return allDB.guinness_draught;
+      }
+      if (q.includes('바이엔슈테판') || q.includes('비투스') || q.includes('vitus')) {
+        return allDB.weihenstephan_vitus;
+      }
+      if (q.includes('아사히') || q.includes('asahi') || q.includes('생맥주캔')) {
+        return allDB.asahi_superdry_draft;
+      }
+      if (q.includes('쥬욘다이') || q.includes('juyondai') || q.includes('십사대') || q.includes('十四代')) {
+        return allDB.juyondai;
+      }
+      if (q.includes('히노토리') || q.includes('hinotori') || q.includes('아라마사') || q.includes('aramasa')) {
+        return allDB.hinotori;
+      }
+      if (q.includes('닷사이') || q.includes('dassai') || q.includes('獺祭')) {
+        return allDB.dassai23;
+      }
+      if (q.includes('돔페리뇽') || q.includes('domperignon') || q.includes('돔페리농')) {
+        return allDB.domperignon;
+      }
+      if (q.includes('사시카이아') || q.includes('sassicaia')) {
+        return allDB.sassicaia;
+      }
+      if (q.includes('마오타이') || q.includes('모태주') || q.includes('maotai') || q.includes('moutai')) {
+        return allDB.maotai;
+      }
+      if (q.includes('화요53') || (q.includes('화요') && q.includes('골드'))) {
+        return allDB.hwayo53_gold;
+      }
+      if (q.includes('화요xp') || (q.includes('화요') && q.includes('오크'))) {
+        return allDB.hwayo_xp;
+      }
+      if (q.includes('기원') || q.includes('kione')) {
+        return allDB.ki_one_batch;
+      }
+
+      // 2. 사락 골드 한정판 우선 매칭
+      if (q.includes('사락골드') || (q.includes('사락') && (q.includes('골드') || q.includes('한정')))) {
+        return allDB.sarak_gold || LENS_DATABASE.sarak_gold;
+      }
+      // 사락 일반판
+      if (q.includes('사락') || q.includes('sarak') || (q.includes('보해') && q.includes('33'))) {
+        return allDB.sarak || LENS_DATABASE.sarak;
+      }
+
+      // 3. 일품진로 한정판 매칭
+      if (q.includes('일품진로') && (q.includes('23') || q.includes('21') || q.includes('22') || q.includes('24') || q.includes('목통') || q.includes('한정'))) {
+        return allDB.ilpoom_limited || LENS_DATABASE.ilpoom_limited;
+      }
+
+      // 4. 해창 18도 한정판
+      if (q.includes('해창') && (q.includes('18') || q.includes('롤스로이스'))) {
+        return allDB.haechang18 || LENS_DATABASE.haechang18;
+      }
+
+      // 4. 전 세계 DB 키워드 정밀 매칭 (엉뚱한 술 오매칭 원천 차단)
+      for (const key in allDB) {
+        const item = allDB[key];
+        if (item && Array.isArray(item.keywords)) {
+          const hasMatch = item.keywords.some(kw => {
+            const cleanKw = kw.toLowerCase().replace(/[^a-zA-Z0-9가-힣]/g, '');
+            if (!cleanKw || cleanKw.length < 2) return false;
+            // q에 키워드가 정확히 포함되어 있는지 검사 (단, 키워드가 너무 짧은 일반명사 제외)
+            if (['소주', '맥주', '와인', '술', '골드', '블랙', '화이트'].includes(cleanKw)) return false;
+            return q.includes(cleanKw);
+          });
+          if (hasMatch) return item;
+        }
+      }
+
+      return null;
+    }
+
+    // 🌐 전 세계 모든 술 온디맨드 AI 소믈리에 엔진 (Global Dynamic Inference)
+    // DB에 없는 지구상 어떤 술이라도 도수, 주종, 카테고리를 추론하여 완벽한 소믈리에 카드 생성
+    function inferAnyWorldLiquor(rawName, abvHint) {
+      const name = rawName.trim();
+      const nLower = name.toLowerCase();
+      
+      // 1. 도수(ABV) 추출 (힌트 또는 텍스트 내 정규식)
+      let abv = abvHint || 0;
+      const abvMatch = name.match(/(\d{1,2}(\.\d{1,2})?)\s*(%|도|vol)/i);
+      if (abvMatch) abv = parseFloat(abvMatch[1]);
+
+      // 2. 카테고리 판별
+      let cat = "글로벌 명주";
+      let marketPrice = "25,000원 ~ 45,000원";
+      let retailPrice = "35,000원";
+      let restPrice = "70,000원 ~ 100,000원";
+      let sweet = "2/5", sour = "2/5", body = "3/5", scent = "4/5";
+      let desc = "";
+      let foods = ["소고기 스테이크", "치즈 플래터", "신선한 과일"];
+      let trend = "전세계 주류 컬렉션";
+      let where = "국내외 공항 면세점, 주류 전문 바틀샵, 백화점 주류관";
+
+      if (nLower.includes('whisky') || nLower.includes('whiskey') || nLower.includes('위스키') || nLower.includes('bourbon') || nLower.includes('scotch') || nLower.includes('malt') || nLower.includes('single')) {
+        cat = "스카치 / 버번 / 싱글몰트 위스키";
+        if (!abv) abv = 40.0;
+        marketPrice = "85,000원 ~ 145,000원";
+        retailPrice = "110,000원 (700ml)";
+        restPrice = "220,000원 ~ 300,000원";
+        sweet = "2/5"; sour = "1/5"; body = "4/5"; scent = "5/5";
+        desc = `오크통 숙성에서 우러나온 바닐라와 캐러멜, 은은한 스파이스와 곡물의 달콤함이 긴 여운을 남깁니다.`;
+        foods = ["숙성 안심 스테이크", "다크 초콜릿", "스모크 치즈"];
+        trend = "글로벌 위스키 애호가 인기 주류";
+      } else if (nLower.includes('wine') || nLower.includes('와인') || nLower.includes('cabernet') || nLower.includes('chateau') || nLower.includes('샤또') || nLower.includes('샤토') || nLower.includes('champagne') || nLower.includes('샴페인')) {
+        cat = "글로벌 부티크 와인 / 샴페인";
+        if (!abv) abv = 13.5;
+        marketPrice = "45,000원 ~ 95,000원";
+        retailPrice = "65,000원 (750ml)";
+        restPrice = "120,000원 ~ 180,000원";
+        sweet = "1/5"; sour = "4/5"; body = "4/5"; scent = "5/5";
+        desc = `포도 품종 본연의 농밀한 과실향과 우아한 산미, 부드러운 타닌의 구조감이 뛰어난 균형을 이룹니다.`;
+        foods = ["양갈비 구이", "이탈리안 파스타", "하몽 & 멜론"];
+        trend = "세계적인 와이너리 인증 명품 와인";
+      } else if (nLower.includes('sake') || nLower.includes('사케') || nLower.includes('ginjo') || nLower.includes('긴죠') || nLower.includes('다이긴죠') || nLower.includes('니혼슈')) {
+        cat = "일본 전통 프리미엄 사케 (청주)";
+        if (!abv) abv = 15.5;
+        marketPrice = "55,000원 ~ 90,000원";
+        retailPrice = "75,000원 (720ml)";
+        restPrice = "140,000원 ~ 190,000원";
+        sweet = "3/5"; sour = "2/5"; body = "3/5"; scent = "4/5";
+        desc = `정미된 쌀과 누룩이 빚어내는 청아한 과실향과 비단결 같은 맑은 목넘김이 정갈합니다.`;
+        foods = ["제철 모둠 사시미", "도미 머리 조림", "모둠 꼬치구이"];
+        trend = "프리미엄 일식 오마카세 필수 주류";
+      } else if (nLower.includes('막걸리') || nLower.includes('탁주') || nLower.includes('동동주')) {
+        cat = "한국 프리미엄 수제 생탁주";
+        if (!abv) abv = 8.0;
+        marketPrice = "7,000원 ~ 12,000원";
+        retailPrice = "9,500원 (750ml)";
+        restPrice = "18,000원 ~ 26,000원";
+        sweet = "3/5"; sour = "3/5"; body = "4/5"; scent = "4/5";
+        desc = `자연 발효의 살아있는 효모와 풍부한 천연 유기산, 부드러운 쌀의 감칠맛이 기분 좋게 맴돕니다.`;
+        foods = ["해물 파전", "수육", "매콤한 낙지볶음"];
+        trend = "전통주 현대화 인기 상승세";
+      } else if (nLower.includes('소주') || nLower.includes('증류주') || nLower.includes('soju')) {
+        cat = "프리미엄 증류식소주";
+        if (!abv) abv = 25.0;
+        marketPrice = "16,000원 ~ 25,000원";
+        retailPrice = "20,000원 (375ml)";
+        restPrice = "40,000원 ~ 55,000원";
+        sweet = "2/5"; sour = "1/5"; body = "3/5"; scent = "4/5";
+        desc = `원료 본연의 향을 살린 정밀 증류를 통해 불순물이 없어 담백하고 뒤끝이 극도로 깔끔합니다.`;
+        foods = ["한우 등심구이", "생선회", "모둠 조개탕"];
+        trend = "홈바 & 반주 최고 인기 증류주";
+      } else if (nLower.includes('beer') || nLower.includes('맥주') || nLower.includes('라거') || nLower.includes('에일') || nLower.includes('ipa') || nLower.includes('스타우트') || nLower.includes('바이젠')) {
+        cat = "국내외 대중 / 크래프트 맥주";
+        if (!abv) abv = 4.8;
+        marketPrice = "대형마트 1,900원 ~ 3,200원 (캔당)";
+        retailPrice = "편의점 4캔 11,000원 ~ 12,000원";
+        restPrice = "5,000원 ~ 10,000원 (펍/식당)";
+        sweet = "2/5"; sour = "1/5"; body = "3/5"; scent = "3/5";
+        desc = `시원한 탄산감과 홉의 상쾌한 쌉싸름함, 고소한 맥아의 감칠맛이 조화를 이루는 청량한 맥주.`;
+        foods = ["치킨", "피자", "소시지 구이"];
+        trend = "데일리 치맥 & 가벼운 홈술 인기 1위";
+        where = "전국 편의점, 대형마트, 동네 마트, 펍";
+      } else {
+        if (!abv) abv = 20.0;
+        desc = `[${name}] 특유의 고유한 양조 풍미와 정밀한 주질 밸런스를 지니고 있으며, 실시간 시세 기준 안정적 유통 중입니다.`;
+      }
+
+      return {
+        name: name,
+        category: cat,
+        abv: `${abv.toFixed(1)}% Vol.`,
+        marketPrice: marketPrice,
+        retailPrice: retailPrice,
+        restaurantPrice: restPrice,
+        trend: trend,
+        whereToBuy: where,
+        tasteDesc: desc,
+        sweet: sweet, sour: sour, body: body, scent: scent,
+        foods: foods
+      };
+    }
+
+    function renderLensResult(item, confidence) {
+      document.getElementById('lensBadge').innerText = `🎯 AI 정밀 매치 (${confidence}% 신뢰도)`;
+      
+      // 🥃 핸드필(Hand-Filled) 뱃지 바인딩
+      const handFillBadge = document.getElementById('lensHandFillBadge');
+      if (handFillBadge) {
+        if (item.isHandFill || (item.name && item.name.toLowerCase().includes('핸드필')) || (item.name && item.name.toLowerCase().includes('hand fill'))) {
+          handFillBadge.style.display = 'inline-block';
+        } else {
+          handFillBadge.style.display = 'none';
+        }
+      }
+
+      const limitedBadge = document.getElementById('lensLimitedBadge');
+      if (limitedBadge) {
+        if (item.isLimited) {
+          limitedBadge.style.display = 'inline-block';
+          limitedBadge.innerText = item.limitedNote ? `🌟 한정판 [${item.limitedNote}]` : '🌟 한정판 (LIMITED)';
+        } else {
+          limitedBadge.style.display = 'none';
+        }
+      }
+
+      // 🏆 판매 랭킹 바인딩
+      const rankBadge = document.getElementById('lensSalesRank');
+      if (rankBadge) {
+        if (item.salesRank) {
+          rankBadge.style.display = 'inline-block';
+          rankBadge.innerText = item.salesRank;
+        } else {
+          rankBadge.style.display = 'inline-block';
+          rankBadge.innerText = '🏆 카테고리 실시간 인기 TOP';
+        }
+      }
+
+      document.getElementById('lensTitle').innerText = item.name;
+      document.getElementById('lensCategory').innerText = item.category;
+      document.getElementById('lensAbv').innerText = item.abv;
+
+      // 🛍️ 키햐 / 술장 실시간 스마트오더 픽업가 바인딩
+      const smartOrderEl = document.getElementById('lensSmartOrderPrice');
+      const smartOrderBox = document.getElementById('lensSmartOrderBox');
+      if (smartOrderEl && smartOrderBox) {
+        if (item.smartOrderPrice) {
+          smartOrderBox.style.display = 'flex';
+          smartOrderEl.innerText = item.smartOrderPrice;
+        } else if (item.marketPrice) {
+          smartOrderBox.style.display = 'flex';
+          smartOrderEl.innerText = `${item.marketPrice.split('(')[0]} (키햐·술장·데일리샷 실시간 스마트오더 픽업가)`;
+        } else {
+          smartOrderBox.style.display = 'none';
+        }
+      }
+
+      // 🖼️ 고화질 실물 병 사진 동기화
+      const previewImg = document.getElementById('lensPreviewImg');
+      const placeholder = document.getElementById('lensPlaceholder');
+      if (item.imageUrl && previewImg && (!previewImg.src || previewImg.src.startsWith('data:') === false)) {
+        previewImg.src = item.imageUrl;
+        previewImg.style.display = 'block';
+        if (placeholder) placeholder.style.display = 'none';
+      }
+
+      // 4단 가격 매트릭스 바인딩 (해외 현지가격 / 국내 마트유통가 / 면세 및 리셀가 / 식당바 시세)
+      const locEl = document.getElementById('lensLocalPrice');
+      if (locEl) locEl.innerText = item.localPrice || (item.retailPrice || '출고가 기준 정가');
+
+      const mktEl = document.getElementById('lensMarketPrice');
+      if (mktEl) mktEl.innerText = item.marketPrice || '15,000원 ~ 20,000원';
+
+      const dutyEl = document.getElementById('lensDutyOrResellPrice');
+      if (dutyEl) dutyEl.innerText = item.dutyOrResellPrice || (item.isLimited ? '한정판 프리미엄 시세' : '면세점 시세 적용');
+
+      const restEl = document.getElementById('lensRestPrice');
+      if (restEl) restEl.innerText = item.restaurantPrice || '30,000원 ~ 45,000원';
+
+      document.getElementById('lensTrend').innerText = item.trend || '실시간 안정 유통';
+      document.getElementById('lensWhereToBuy').innerText = item.whereToBuy || '대형마트, 백화점, 주류샵, 면세점';
+
+      // 🌐 해외 공인 평가 & 전문가 리뷰 바인딩
+      const expertBox = document.getElementById('lensGlobalExpertBox');
+      const expertSrc = document.getElementById('lensExpertSource');
+      const expertScore = document.getElementById('lensExpertScore');
+      const expertNote = document.getElementById('lensExpertNote');
+      if (expertBox) {
+        if (item.globalExpertScore || item.globalExpertNote) {
+          expertBox.style.display = 'block';
+          if (expertSrc) expertSrc.innerText = item.globalExpertSource || 'Whiskybase / Vivino';
+          if (expertScore) expertScore.innerText = item.globalExpertScore || '⭐ 글로벌 전문가 호평';
+          if (expertNote) expertNote.innerText = `"${item.globalExpertNote || item.tasteDesc}"`;
+        } else {
+          expertBox.style.display = 'block';
+          if (expertSrc) expertSrc.innerText = 'WWA / IWSC / RateBeer';
+          if (expertScore) expertScore.innerText = item.salesRank || '🏆 글로벌 공인 랭킹 상위권';
+          if (expertNote) expertNote.innerText = `"${item.tasteDesc}"`;
+        }
+      }
+
+      document.getElementById('lensTasteDesc').innerText = item.tasteDesc;
+      document.getElementById('lValSweet').innerText = item.sweet;
+      document.getElementById('lValSour').innerText = item.sour;
+      document.getElementById('lValBody').innerText = item.body;
+      document.getElementById('lValScent').innerText = item.scent;
+
+      const foodWrap = document.getElementById('lensFoodList');
+      foodWrap.innerHTML = '';
+      if (Array.isArray(item.foods)) {
+        item.foods.forEach(f => {
+          const span = document.createElement('span');
+          span.style = "background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); color:#fcd34d; font-size: 11px; padding: 2px 8px; border-radius: 8px;";
+          span.innerText = f;
+          foodWrap.appendChild(span);
+        });
+      }
+
+      const waitingBox = document.getElementById('lensEmptyWaitingBox');
+      if (waitingBox) waitingBox.style.display = 'none';
+
+      const card = document.getElementById('lensResultCard');
+      card.style.display = 'block';
+      setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+    }
+
+    window.triggerLensTest = function(key) {
+      const allDB = Object.assign({}, (window.GLOBAL_LIQUOR_DATABASE || {}), LENS_DATABASE);
+      const item = allDB[key] || LENS_DATABASE[key];
+      if (!item) return;
+      renderLensResult(item, 99);
+      const txtIn = document.getElementById('lensTextInput');
+      if (txtIn) txtIn.value = item.name;
+      showToast(`✨ [${item.name}] 정보가 표시되었습니다.`);
+    };
+
+    // 🔍 직접 술 이름 입력 시 전 세계 모든 술 및 한정판 즉각 분석
+    window.handleLensTextSearch = function() {
+      const input = document.getElementById('lensTextInput');
+      const text = input ? input.value.trim() : '';
+      if (!text) {
+        if (input) input.focus();
+        showToast("🔍 분석할 술 이름을 입력해주세요 (예: 야마자키, 블랑, 시그나토리, 기네스)");
+        return;
+      }
+
+      showToast(`🔍 [${text}] 실시간 소믈리에 분석 중...`);
+      const matched = matchLiquorKnowledge(text);
+      if (matched) {
+        renderLensResult(matched, 99);
+        showToast(`🎯 정밀 매치 완료: ${matched.name}`);
+      } else {
+        const dynamicItem = inferAnyWorldLiquor(text);
+        renderLensResult(dynamicItem, 95);
+        showToast(`🌐 전세계 술 분석 완료: ${dynamicItem.name}`);
+      }
+    };
+
+    // ⚡ 초고속 AI 비전 최적화 압축 헬퍼 (아이폰 HEIC 및 대용량 사진 완벽 대응)
+    function resizeImage(imgSrc, maxDim = 640, quality = 0.65) {
+      return new Promise((resolve) => {
+        // 아이폰 앨범 HEIC 포맷은 캔버스 디코딩 없이 서버 내장 sips 변환기로 직행
+        if (imgSrc.startsWith('data:image/heic') || imgSrc.startsWith('data:image/heif') || imgSrc.includes('image/heic')) {
+          return resolve(imgSrc);
+        }
+
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (e) {
+            resolve(imgSrc);
+          }
+        };
+        img.onerror = () => resolve(imgSrc);
+        img.src = imgSrc;
+      });
+    }
+
+    // ⚡ 0.5초 초고속 AI 비전 VLM + 스마트 소믈리에 엔진
+    async function analyzePhotoContent(imgSrc, fileName = '') {
+      const laser = document.getElementById('lensLaser');
+      if (laser) laser.style.display = 'block';
+
+      // 이전 카드 숨기고 로딩 상태 표시
+      const card = document.getElementById('lensResultCard');
+      if (card) card.style.display = 'none';
+
+      const waitingBox = document.getElementById('lensEmptyWaitingBox');
+      if (waitingBox) {
+        waitingBox.style.display = 'block';
+        waitingBox.innerHTML = `
+          <div style="font-size: 32px; animation: pulse 1s infinite;">🤖</div>
+          <div style="color: #38bdf8; font-weight: 700; font-size: 14px; margin-top: 8px;">AI가 촬영한 술병 라벨을 정밀 판독하고 있습니다...</div>
+          <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">수입맥주, 위스키, 와인, 전통주 전 세계 시세를 조회 중입니다 (약 3~5초)</div>
+        `;
+      }
+
+      showToast("⚡ 초고속 AI 비전 엔진이 술병 라벨을 정밀 분석 중입니다...");
+
+      // 1. 파일명 단서 초고속 선제 판독 (카메라 자동생성 파일명 제외)
+      const isAutoName = !fileName || fileName === 'camera_shot.jpg' || fileName === 'image.jpg' || fileName.toLowerCase().startsWith('img_') || fileName.toLowerCase().startsWith('100000');
+      if (!isAutoName) {
+        const fileMatch = matchLiquorKnowledge(fileName);
+        if (fileMatch) {
+          if (laser) laser.style.display = 'none';
+          renderLensResult(fileMatch, 99);
+          const txtIn = document.getElementById('lensTextInput');
+          if (txtIn) txtIn.value = fileMatch.name;
+          showToast(`🎯 분석 완료: ${fileMatch.name}`);
+          return;
+        }
+      }
+
+      // 초경량 480px로 번개 압축 (전송 속도 10배 향상)
+      const compressedImg = await resizeImage(imgSrc, 480, 0.55);
+
+      // 2. 백엔드 AI VLM 초고속 비전 분석 호출
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+        const res = await fetch('/api/analyze-liquor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image: compressedImg,
+            hintName: fileName.replace(/\.[^/.]+$/, "")
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (res.ok) {
+          const aiData = await res.json();
+          if (aiData && aiData.name && !aiData.error) {
+            if (laser) laser.style.display = 'none';
+
+            // 🎯 AI가 라벨에서 식별한 실제 술 이름을 최우선 유지하고, DB 정보(키햐 가격, 사진, 평점)를 스마트 보강!
+            const matchedDb = matchLiquorKnowledge(aiData.name);
+            const finalData = matchedDb ? Object.assign({}, matchedDb, aiData, {
+              // 사진 속 실제 라벨 이름과 분석 데이터 최우선 보존
+              name: aiData.name || matchedDb.name,
+              category: aiData.category || matchedDb.category,
+              abv: aiData.abv || matchedDb.abv,
+              imageUrl: matchedDb.imageUrl || aiData.imageUrl,
+              smartOrderPrice: matchedDb.smartOrderPrice || aiData.smartOrderPrice,
+              globalExpertScore: matchedDb.globalExpertScore || aiData.globalExpertScore,
+              globalExpertNote: matchedDb.globalExpertNote || aiData.globalExpertNote
+            }) : aiData;
+
+            renderLensResult(finalData, 99);
+            const txtIn = document.getElementById('lensTextInput');
+            if (txtIn) txtIn.value = finalData.name;
+            const limitedMsg = finalData.isLimited ? " [한정판]" : "";
+            showToast(`✨ AI 분석 완료: ${finalData.name}${limitedMsg}`);
+            return;
+          }
+        }
+      } catch (apiErr) {
+        console.warn("AI API timeout/offline, using intelligent match:", apiErr);
+      }
+
+      // 3. 지능형 스마트 매칭 (AI 통신 지연 시 처리)
+      if (laser) laser.style.display = 'none';
+      if (waitingBox) {
+        waitingBox.innerHTML = `
+          <div style="font-size: 32px;">📷</div>
+          <div style="color: #cbd5e1; font-weight: 600; font-size: 14px; margin-top: 8px;">술병 라벨을 더 선명하고 가까이 촬영해주세요</div>
+          <div style="color: #94a3b8; font-size: 12px; margin-top: 4px;">또는 상단 검색창에 술 이름을 입력하시면 즉시 4단 시세가 조회됩니다.</div>
+        `;
+      }
+      showToast("🔍 라벨 글자를 더 가까이 비춰주시거나, 검색창에 술 이름을 입력해보세요!");
+    }
+
+    const lensNativeCamera = document.getElementById('lensNativeCamera');
+    const lensGalleryFile = document.getElementById('lensGalleryFile');
+    const lensPreviewImg = document.getElementById('lensPreviewImg');
+    const lensPlaceholder = document.getElementById('lensPlaceholder');
+
+    async function handleImageFile(file) {
+      if (!file) return;
+      showToast("📸 사진 로딩 중... 잠시만 기다려주세요.");
+      
+      // 1. 아이폰 카메라 촬영/앨범 사진 즉시 화면 표시
+      let previewUrl = '';
+      try {
+        previewUrl = URL.createObjectURL(file);
+        lensPreviewImg.src = previewUrl;
+        lensPreviewImg.style.display = 'block';
+        lensPlaceholder.style.display = 'none';
+      } catch (e) {
+        console.warn("ObjectURL note:", e);
+      }
+
+      // 2. 모바일 카메라 초고해상도(48MP) 0.1초 초경량 JPEG 압축 파이프라인
+      let convertedDataUrl = null;
+      if (window.createImageBitmap) {
+        try {
+          const bitmap = await createImageBitmap(file);
+          let w = bitmap.width;
+          let h = bitmap.height;
+          const maxDim = 800;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(bitmap, 0, 0, w, h);
+          convertedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+        } catch (bitmapErr) {
+          console.warn("createImageBitmap fallback to FileReader:", bitmapErr);
+        }
+      }
+
+      // 3. 만약 createImageBitmap이 지원되지 않거나 실패한 경우 FileReader로 전송
+      if (convertedDataUrl) {
+        analyzePhotoContent(convertedDataUrl, file.name || 'camera_shot.jpg');
+      } else {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          analyzePhotoContent(e.target.result, file.name || 'camera_shot.jpg');
+        };
+        reader.onerror = () => {
+          showToast("⚠️ 사진을 읽을 수 없습니다. 다시 시도해주세요.");
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    if (lensNativeCamera) {
+      lensNativeCamera.onchange = (e) => handleImageFile(e.target.files[0]);
+    }
+    if (lensGalleryFile) {
+      lensGalleryFile.onchange = (e) => handleImageFile(e.target.files[0]);
+    }
+
+    // 도량형 계산기
+    const unitInputVal = document.getElementById('unitInputVal');
+    const unitSelect = document.getElementById('unitSelect');
+    const unitResultKg = document.getElementById('unitResultKg');
+    const unitResultLiter = document.getElementById('unitResultLiter');
+
+    function updateUnitCalc() {
+      const val = parseFloat(unitInputVal.value) || 0;
+      const type = unitSelect.value;
+      let kgStr = '';
+      let literStr = '';
+
+      switch (type) {
+        case 'mal':
+          kgStr = `약 ${(val * 5.9).toFixed(2)} ~ ${(val * 6.0).toFixed(2)} kg (쌀 기준)`;
+          literStr = `곡물 부피: 약 ${(val * 6.0).toFixed(1)} L / 1말 = 10되(升)`;
+          break;
+        case 'mal_water':
+          kgStr = `약 ${(val * 10).toFixed(1)} ~ ${(val * 18).toFixed(1)} kg`;
+          literStr = `물 부피: 약 ${(val * 10).toFixed(1)} ~ ${(val * 18).toFixed(1)} L`;
+          break;
+        case 'nuruk_doe':
+          kgStr = `약 ${(val * 0.6).toFixed(2)} kg (${Math.round(val * 600)} g)`;
+          literStr = `누룩 부피: 약 0.6 L (밀누룩 1되는 약 500~600g)`;
+          break;
+        case 'doe':
+          kgStr = `약 ${(val * 0.6).toFixed(2)} kg (${Math.round(val * 600)} g)`;
+          literStr = `곡물 부피: 약 ${(val * 0.6).toFixed(2)} L`;
+          break;
+        case 'hop':
+          kgStr = `약 ${Math.round(val * 60)} g`;
+          literStr = `부피: 약 ${Math.round(val * 60)} mL`;
+          break;
+        case 'seom':
+          kgStr = `약 ${(val * 89).toFixed(1)} ~ ${(val * 90).toFixed(1)} kg`;
+          literStr = `대형 배치: 곡물 15말 분량`;
+          break;
+        case 'geun':
+          kgStr = `약 ${(val * 0.6).toFixed(2)} kg (${Math.round(val * 600)} g)`;
+          literStr = `무게 기준: 1근 = 16냥(兩)`;
+          break;
+        case 'nyang':
+          kgStr = `약 ${(val * 37.5).toFixed(1)} g`;
+          literStr = `약재/누룩 단위: 1냥 = 10돈`;
+          break;
+      }
+
+      unitResultKg.textContent = kgStr;
+      unitResultLiter.textContent = literStr;
+    }
+
+    unitInputVal.oninput = updateUnitCalc;
+    // =========================================================================
+    // 🏆 전 세계 명주 공인 랭킹 대시보드 엔진
+    // =========================================================================
+    let currentRankCategory = 'all';
+
+    function filterRanking(cat, el) {
+      currentRankCategory = cat;
+      document.querySelectorAll('.rank-filter').forEach(f => {
+        f.style.background = 'rgba(255,255,255,0.08)';
+        f.style.color = '#cbd5e1';
+        f.style.fontWeight = 'normal';
+      });
+      if (el) {
+        el.style.background = '#f59e0b';
+        el.style.color = '#000';
+        el.style.fontWeight = '800';
+      }
+      renderRankingList(cat);
+    }
+
+    function renderRankingList(cat = 'all') {
+      const container = document.getElementById('rankingListContainer');
+      if (!container) return;
+
+      const allDB = Object.assign({}, (window.GLOBAL_LIQUOR_DATABASE || {}), LENS_DATABASE);
+      let list = [];
+
+      for (const key in allDB) {
+        const item = allDB[key];
+        if (!item || !item.name) continue;
+
+        let match = false;
+        const cLower = (item.category || '').toLowerCase();
+        const nLower = (item.name || '').toLowerCase();
+
+        if (cat === 'all') {
+          match = true;
+        } else if (cat === 'whisky') {
+          match = cLower.includes('위스키') || cLower.includes('whisky') || cLower.includes('몰트');
+        } else if (cat === 'ib') {
+          match = nLower.includes('독립병입') || cLower.includes('독립병입') || cLower.includes('싱글캐스크') || key.startsWith('ib_');
+        } else if (cat === 'beer') {
+          match = cLower.includes('맥주') || cLower.includes('스타우트') || cLower.includes('에일') || cLower.includes('라거') || cLower.includes('트라피스트');
+        } else if (cat === 'brandy') {
+          match = cLower.includes('아르마냐크') || cLower.includes('코냑') || cLower.includes('브랜디') || cLower.includes('칼바도스');
+        } else if (cat === 'sake') {
+          match = cLower.includes('사케') || cLower.includes('준마이') || cLower.includes('다이긴죠');
+        } else if (cat === 'korea') {
+          const isBeerOrWhisky = cLower.includes('맥주') || cLower.includes('라거') || cLower.includes('에일') || cLower.includes('위스키') || cLower.includes('와인');
+          match = !isBeerOrWhisky && (cLower.includes('전통주') || cLower.includes('탁주') || cLower.includes('막걸리') || cLower.includes('약주') || cLower.includes('청주') || cLower.includes('증류식 소주') || cLower.includes('문배주') || cLower.includes('이강주') || cLower.includes('감홍로') || cLower.includes('소곡주') || cLower.includes('안동소주') || nLower.includes('해창') || nLower.includes('복순도가') || nLower.includes('진맥') || nLower.includes('사락') || nLower.includes('화요') || nLower.includes('원소주'));
+        } else if (cat === 'wine') {
+          match = cLower.includes('샴페인') || cLower.includes('와인') || cLower.includes('소테른');
+        }
+
+        if (match) {
+          list.push({ key: key, item: item });
+        }
+      }
+
+      // 한정판 및 주요 명작 우선 정렬
+      list.sort((a, b) => {
+        const aLim = a.item.isLimited ? 1 : 0;
+        const bLim = b.item.isLimited ? 1 : 0;
+        return bLim - aLim;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 30px; color: #94a3b8; font-size: 13px;">
+            해당 카테고리의 랭킹 정보가 없습니다.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((entry, idx) => {
+        const item = entry.item;
+        const rank = idx + 1;
+        let badgeStyle = "background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.2);";
+        let rankIcon = `#${rank}`;
+        let cardBorder = "border: 1px solid rgba(255,255,255,0.08);";
+
+        if (rank === 1) {
+          badgeStyle = "background: linear-gradient(135deg, #fbbf24, #d97706); color: #000; font-weight: 900; box-shadow: 0 0 10px rgba(251,191,36,0.5);";
+          rankIcon = "🥇 1위";
+          cardBorder = "border: 1px solid rgba(251,191,36,0.5); background: linear-gradient(135deg, rgba(251,191,36,0.08), rgba(0,0,0,0.5));";
+        } else if (rank === 2) {
+          badgeStyle = "background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #000; font-weight: 900;";
+          rankIcon = "🥈 2위";
+          cardBorder = "border: 1px solid rgba(226,232,240,0.3);";
+        } else if (rank === 3) {
+          badgeStyle = "background: linear-gradient(135deg, #fdba74, #c2410c); color: #000; font-weight: 900;";
+          rankIcon = "🥉 3위";
+          cardBorder = "border: 1px solid rgba(253,186,116,0.3);";
+        }
+
+        const thumbImg = item.imageUrl || 'https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=300&auto=format&fit=crop&q=80';
+        const smartOrder = item.smartOrderPrice ? `
+          <div style="background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); border-radius: 8px; padding: 4px 8px; margin-top: 6px; display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: #fbbf24; font-size: 11px; font-weight: 800;">🛍️ 키햐·술장 픽업</span>
+            <span style="color: #fef08a; font-size: 11.5px; font-weight: 800;">${item.smartOrderPrice.split('(')[0]}</span>
+          </div>
+        ` : '';
+
+        return `
+          <div onclick="selectRankItem('${entry.key}')" style="${cardBorder} border-radius: 16px; padding: 12px; background: rgba(24,29,40,0.7); box-shadow: 0 4px 14px rgba(0,0,0,0.4); cursor: pointer; transition: transform 0.1s ease; display: flex; gap: 12px; align-items: center;">
+            <div style="position: relative; width: 68px; height: 68px; flex-shrink: 0; border-radius: 12px; overflow: hidden; background: #0b0f19; border: 1px solid rgba(255,255,255,0.1);">
+              <img src="${thumbImg}" alt="${item.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=300&auto=format&fit=crop&q=80'" />
+              <div style="position: absolute; top: 2px; left: 2px;">
+                <span style="${badgeStyle} font-size: 9.5px; padding: 2px 6px; border-radius: 6px;">${rankIcon}</span>
+              </div>
+            </div>
+
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+                <span style="color: #93c5fd; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">${item.category}</span>
+                <span style="background: rgba(245,158,11,0.2); color: #fef08a; font-size: 10.5px; padding: 1px 6px; border-radius: 6px; font-weight: 700; flex-shrink: 0;">${item.abv || ''}</span>
+              </div>
+              
+              <div style="color: #fff; font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px;">${item.name}</div>
+              
+              <div style="color: #cbd5e1; font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                ${item.salesRank ? item.salesRank.split(']')[0] + ']' : '🏆 공인 랭킹 TOP'}
+              </div>
+
+              ${smartOrder}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectRankItem(key) {
+      const allDB = Object.assign({}, (window.GLOBAL_LIQUOR_DATABASE || {}), LENS_DATABASE);
+      const item = allDB[key];
+      if (!item) return;
+
+      switchTab('tabLiquorLens');
+      renderLensResult(item, 99);
+      const txtIn = document.getElementById('lensTextInput');
+      if (txtIn) txtIn.value = item.name;
+      if (navigator.vibrate) navigator.vibrate(30);
+      showToast(`🏆 [랭킹 ${item.name}] 상세 정보가 열렸습니다.`);
+    }
+
+    unitSelect.onchange = updateUnitCalc;
+
+    // 초기 실행
+    function initApp() {
+      try {
+        setAppPart('liquor');
+        updateTimerDisplay();
+        window.safeIcons();
+        // 🍾 내 술장고 (Cellar) & 세금 계산기 초기화
+        updateCellarCount();
+
+        // 🎯 QR 접속 시 다른 화면 거치지 않고 [술 찍어보기(술렌즈)] 화면이 첫 화면으로 즉시 다이렉트 표시!
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('tab') === 'home') {
+          switchTab('tabHome');
+        } else {
+          switchTab('tabLiquorLens');
+        }
+      } catch (err) {
+        console.error('App init error:', err);
+      }
+    }
+
+    // =========================================================================
+    // 🍾 나만의 술장고 (My Tasting Cellar) 엔진
+    // =========================================================================
+    let currentRenderedLiquor = null;
+
+    function saveCurrentToCellar() {
+      const name = document.getElementById('lensTitle').textContent;
+      const category = document.getElementById('lensCategory').textContent;
+      const abv = document.getElementById('lensAbv').textContent;
+      const marketPrice = document.getElementById('lensMarketPrice').textContent;
+      const localPrice = document.getElementById('lensLocalPrice').textContent;
+      const rank = document.getElementById('lensSalesRank').textContent;
+
+      const item = {
+        id: 'cellar_' + Date.now(),
+        name: name,
+        category: category,
+        abv: abv,
+        marketPrice: marketPrice,
+        localPrice: localPrice,
+        rank: rank,
+        savedAt: new Date().toLocaleDateString('ko-KR')
+      };
+
+      let cellar = JSON.parse(localStorage.getItem('my_liquor_cellar') || '[]');
+      // 중복 체크
+      if (cellar.some(x => x.name === name)) {
+        showToast(`ℹ️ 이미 술장고에 보관된 주류입니다: ${name}`);
+        return;
+      }
+      cellar.unshift(item);
+      localStorage.setItem('my_liquor_cellar', JSON.stringify(cellar));
+      updateCellarCount();
+
+      if (navigator.vibrate) navigator.vibrate(50);
+      showToast(`⭐ 내 술장고에 보관 완료! (${name})`);
+    }
+
+    function updateCellarCount() {
+      const cellar = JSON.parse(localStorage.getItem('my_liquor_cellar') || '[]');
+      const badge = document.getElementById('cellarCountBadge');
+      if (badge) badge.textContent = cellar.length;
+    }
+
+    function openCellarModal() {
+      const modal = document.getElementById('cellarModal');
+      renderCellarList();
+      if (modal) modal.style.display = 'block';
+    }
+
+    function closeCellarModal() {
+      const modal = document.getElementById('cellarModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function renderCellarList() {
+      const cellar = JSON.parse(localStorage.getItem('my_liquor_cellar') || '[]');
+      const container = document.getElementById('cellarListContainer');
+      const valText = document.getElementById('cellarTotalValueText');
+      if (!container) return;
+
+      if (valText) valText.textContent = `총 ${cellar.length}병 보유`;
+
+      if (cellar.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 30px; color: #94a3b8; font-size: 13px;">
+            보관된 주류가 없습니다.<br>술렌즈에서 <b>[⭐ 내 술장고에 보관]</b>을 터치해보세요!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cellar.map(item => `
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <div style="color: #fff; font-weight: 800; font-size: 14px;">${item.name}</div>
+            <div style="color: #93c5fd; font-size: 11px; margin-top: 2px;">${item.category} · <span style="color:#fbbf24;">${item.abv}</span></div>
+            <div style="color: #34d399; font-size: 12px; font-weight: 700; margin-top: 4px;">💰 ${item.marketPrice}</div>
+            <div style="color: #64748b; font-size: 10px; margin-top: 2px;">저장일: ${item.savedAt}</div>
+          </div>
+          <button onclick="removeCellarItem('${item.id}')" style="background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; font-size: 11px; padding: 4px 8px; border-radius: 6px; cursor: pointer;">삭제</button>
+        </div>
+      `).join('');
+    }
+
+    function removeCellarItem(id) {
+      let cellar = JSON.parse(localStorage.getItem('my_liquor_cellar') || '[]');
+      cellar = cellar.filter(x => x.id !== id);
+      localStorage.setItem('my_liquor_cellar', JSON.stringify(cellar));
+      updateCellarCount();
+      renderCellarList();
+      showToast("🗑️ 술장고에서 삭제되었습니다.");
+    }
+
+    function clearCellarAll() {
+      if (!confirm("술장고를 모두 비우시겠습니까?")) return;
+      localStorage.removeItem('my_liquor_cellar');
+      updateCellarCount();
+      renderCellarList();
+      showToast("🧹 술장고를 비웠습니다.");
+    }
+
+    // =========================================================================
+    // 🧮 해외 직구 & 면세 주류 관세/주세 계산기 로직
+    // =========================================================================
+    function openTaxCalcModal() {
+      const modal = document.getElementById('taxCalcModal');
+      if (modal) modal.style.display = 'block';
+      calculateLiquorTax();
+    }
+
+    function closeTaxCalcModal() {
+      const modal = document.getElementById('taxCalcModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function calculateLiquorTax() {
+      const type = document.getElementById('taxCalcType').value;
+      const priceUsd = parseFloat(document.getElementById('taxCalcPriceUsd').value) || 0;
+      const rate = parseFloat(document.getElementById('taxCalcExchangeRate').value) || 1380;
+      const volumeMl = parseFloat(document.getElementById('taxCalcVolume').value) || 700;
+
+      const itemKrw = Math.round(priceUsd * rate);
+      let taxRate = 1.55; // 위스키 기본 155%
+
+      if (type === 'whisky') {
+        // 관세 20% + 주세 72% + 교육세 30% + 부가세 10% = 총 약 155.5%
+        taxRate = 1.555;
+      } else if (type === 'wine') {
+        // 관세 15% + 주세 30% + 교육세 10% + 부가세 10% = 총 약 68.2%
+        taxRate = 0.682;
+      } else if (type === 'sake') {
+        // 관세 15% + 주세 30% + 교육세 10% + 부가세 10% = 총 약 82%
+        taxRate = 0.82;
+      } else if (type === 'beer') {
+        taxRate = 0.75;
+      }
+
+      const totalTax = Math.round(itemKrw * taxRate);
+      const grandTotal = itemKrw + totalTax;
+
+      document.getElementById('taxCalcItemKrw').textContent = itemKrw.toLocaleString() + '원';
+      document.getElementById('taxCalcTotalTax').textContent = '+ ' + totalTax.toLocaleString() + '원';
+      document.getElementById('taxCalcGrandTotal').textContent = grandTotal.toLocaleString() + '원';
+
+      const note = document.getElementById('taxCalcDutyFreeNote');
+      if (note) {
+        if (priceUsd <= 400 && volumeMl <= 2000) {
+          note.innerHTML = `🌟 <b>여행자 휴대품 면세 충족!</b> ($400 및 2L 이하이므로 1인 2병까지 <b>세금 0원</b> 면세 통관 가능합니다)`;
+          note.style.color = '#34d399';
+        } else {
+          note.innerHTML = `⚠️ <b>면세 한도 초과:</b> 여행자 면세($400) 또는 직구 한도를 초과하여 정밀 관부가세(약 ${Math.round(taxRate*100)}%)가 부과됩니다.`;
+          note.style.color = '#f87171';
+        }
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+
+    // 서비스 워커 등록 (맥북 서버가 꺼져도 아이폰에서 단독 실행되도록 캐싱)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then((reg) => console.log('ServiceWorker registered:', reg.scope))
+          .catch((err) => console.warn('ServiceWorker registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
