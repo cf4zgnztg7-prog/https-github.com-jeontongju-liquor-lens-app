@@ -1,12 +1,13 @@
-const CACHE_NAME = 'on-go-ji-ju-cache-v18';
+const CACHE_NAME = 'on-go-ji-ju-cache-v41';
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/apple-touch-icon.png',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/favicon.ico'
+  './',
+  './index.html',
+  './globalLiquorDatabase.js',
+  './manifest.json',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './favicon.ico'
 ];
 
 // 설치 단계: 핵심 리소스 사전 캐싱
