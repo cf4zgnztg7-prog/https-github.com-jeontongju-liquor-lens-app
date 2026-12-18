@@ -1500,7 +1500,7 @@
             <div style="font-size: 14.5px; font-weight: 800; color: #fff;">여기를 터치하여 술병 라벨을 촬영하세요</div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
               💡 라벨 글자가 화면 중앙에 크게 들어오게 찍으면 인식률이 높아집니다<br/>
-              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 198종+ 정밀 분석</span>
+              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 242종+ 정밀 분석</span>
             </div>
           </div>
         </div>
@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v48)</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v49)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -2165,6 +2165,361 @@
             ]
           }
         ]
+      },
+      {
+        id: 'seoktanhyang',
+        name: '석탄향 / 석탄주 (삼키기 아까운 향기의 술)',
+        hanja: '惜呑香',
+        category: '약주/청주',
+        book: '임원경제지 정조지 · 시의전서 · 양주방 (1800년대)',
+        dynasty: '조선 후기',
+        author: '풍석 서유구 외 종가 비서',
+        summary: '입에 머금으면 그 맛과 향기가 너무 빼어나 차마 목으로 삼키기 아깝다 하여 이름 붙여진 조선 대표 명주. 멥쌀 죽 밑술과 찹쌀 고두밥 덧술의 조화로 농밀한 단맛과 과실향이 일품.',
+        sweetness: 5, acidity: 2, body: 5, aroma: 5, alcohol: '15 ~ 17%',
+        ancientText: `白米一斗磨末作粥，待冷，以好麴五升和勻入甕。翌朝，糯米二斗蒸飯攤冷，入前甕攪勻，密封二七日乃熟。含之惜呑，故名惜呑香。`,
+        modernText: `멥쌀 1말을 곱게 빻아 죽을 쑤어 식힌 뒤, 좋은 누룩 5되를 섞어 독에 안친다. 이튿날 아침 찹쌀 2말로 고두밥을 쪄서 식힌 뒤 앞의 독에 넣어 고루 저어 밀봉하고 14일이 지나면 익는다. 맛과 향이 뛰어나 삼키기 아깝다 하여 석탄향이라 한다.`,
+        academicText: `멥쌀 죽 밑술로 효모와 유산균을 24시간 만에 급속 배양한 뒤, 2배량의 찹쌀 고두밥을 덧술하여 고당도·저산도의 농후한 바디감과 에스테르 향을 극대화하는 조선식 이양주의 정수입니다.`,
+        baseGrainKg: 18.0,
+        ratios: [
+          { name: '찹쌀 고두밥 (덧술)', percent: 38.7, color: '#F59E0B' },
+          { name: '정제수 (밑술 죽)', percent: 32.3, color: '#3B82F6' },
+          { name: '멥쌀 가루 (밑술 죽)', percent: 19.3, color: '#FBBF24' },
+          { name: '전통 밀누룩', percent: 9.7, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (밑술 죽용)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '19.3%' },
+          { name: '정제수 (밑술 죽)', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '32.3%' },
+          { name: '전통 밀누룩 (법제)', ancientUnit: '5되', baseKg: 3.0, type: 'nuruk', ratioText: '9.7%' },
+          { name: '찹쌀 (덧술 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '38.7%' }
+        ],
+        finishingGuide: [
+          { title: '14~21일 저온 숙성 및 상등액 확인', desc: '발효가 잦아들고 밥알이 삭아 가라앉으면서 짙은 호박빛 맑은 청주층이 분리됩니다.' },
+          { title: '용수 채주 및 저온 안정화', desc: '용수를 박아 맑은 청주만 떠낸 뒤 5℃ 냉장고에서 1주일간 안정화하면 꿀과 살구 같은 농밀한 향이 살아납니다.' }
+        ],
+        stages: [
+          {
+            name: '밑술 (멥쌀 죽 24시간 배양)',
+            temp: '20 ~ 23℃', days: '1일',
+            timerMinutes: 30, timerTitle: '석탄향 멥쌀 죽 끓이기 및 냉각',
+            steps: [
+              { title: '멥쌀 백세 & 죽 쑤기', desc: '멥쌀을 맑은 물이 나올 때까지 씻어 가루 낸 뒤 멍울 없이 죽을 쑤어 20℃ 이하로 식힙니다.', points: ['완전 호화 후 완전 냉각 필수'] },
+              { title: '누룩 혼화 & 1일 발효', desc: '법제한 누룩을 넣고 고루 저어 24시간 동안 기포가 활발히 올라오게 합니다.', points: ['초기 효모 밀도 확보'] }
+            ]
+          },
+          {
+            name: '덧술 (찹쌀 고두밥 투입)',
+            temp: '16 ~ 19℃', days: '14 ~ 21일',
+            timerMinutes: 40, timerTitle: '석탄향 찹쌀 고두밥 증자',
+            steps: [
+              { title: '고두밥 증자 & 합독', desc: '찹쌀 2말을 고두밥으로 쪄서 차게 식힌 뒤 밑술과 고루 버무립니다.', points: ['덧술 후 저온 유지로 잡미 차단'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'byeokhyangju',
+        name: '벽향주 (푸른 옥빛과 맑은 향기의 술)',
+        hanja: '碧香酒',
+        category: '약주/청주',
+        book: '요록 · 규곤시의방 · 산림경제 (1680년대)',
+        dynasty: '조선 중기',
+        author: '사대부가 비전 주방문',
+        summary: '맑고 푸른 옥빛을 띠며 은은하고 고아한 향기가 빼어난 조선 중기 사대부가의 대표 이양주. 밑술은 멥쌀, 덧술은 멥쌀·찹쌀을 조화시켜 깔끔하고 드라이한 여운을 남깁니다.',
+        sweetness: 2, acidity: 3, body: 3, aroma: 5, alcohol: '15 ~ 16%',
+        ancientText: `白米一斗作粥待冷，麴末二升半，水一斗，和勻入甕。三日後，白米二斗蒸飯攤冷，投甕攪勻。二七日熟，色碧香淸。`,
+        modernText: `멥쌀 1말로 죽을 쑤어 식힌 뒤 누룩가루 2되 반, 물 1말을 섞어 독에 안친다. 사흘 뒤에 멥쌀 2말로 고두밥을 쪄서 펼쳐 식힌 후 독에 넣고 고루 젓는다. 14일이면 익는데, 빛이 푸르스름하고 향기가 맑다.`,
+        academicText: `찹쌀 대신 멥쌀 비중을 높여 잔당을 줄이고 깔끔한 산미와 맑은 청향(淸香)을 살린 주방문입니다. 저온에서 발효하면 아밀로펙틴 분해 속도가 조절되어 투명한 옥빛을 띱니다.`,
+        baseGrainKg: 18.0,
+        ratios: [
+          { name: '멥쌀 고두밥 (덧술)', percent: 40.7, color: '#F59E0B' },
+          { name: '정제수 (밑술)', percent: 33.9, color: '#3B82F6' },
+          { name: '멥쌀 죽 (밑술)', percent: 20.3, color: '#FBBF24' },
+          { name: '전통 밀누룩', percent: 5.1, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (밑술 죽)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '20.3%' },
+          { name: '정제수 (밑술)', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '33.9%' },
+          { name: '정선 밀누룩 (내부곡 추천)', ancientUnit: '2되 반', baseKg: 1.5, type: 'nuruk', ratioText: '5.1%' },
+          { name: '멥쌀 (덧술 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '40.7%' }
+        ],
+        finishingGuide: [
+          { title: '14~20일 후 맑은 옥빛 청주 채주', desc: '거품이 잦아들고 표면이 거울처럼 맑아지면 용수로 맑은 술만 떠냅니다.' },
+          { title: '냉장 침전 후 병입', desc: '차게 식혀 마시면 깔끔한 청량감과 풋사과·배 같은 맑은 향이 도드라집니다.' }
+        ],
+        stages: [
+          {
+            name: '밑술 (멥쌀 죽)',
+            temp: '18 ~ 20℃', days: '3일',
+            timerMinutes: 30, timerTitle: '벽향주 밑술 죽 냉각',
+            steps: [
+              { title: '멥쌀 죽 & 누룩 혼화', desc: '죽을 차게 식혀 누룩과 물을 고루 섞어 3일간 발효합니다.', points: ['누룩 법제 필수'] }
+            ]
+          },
+          {
+            name: '덧술 (멥쌀 고두밥)',
+            temp: '16 ~ 18℃', days: '14 ~ 20일',
+            timerMinutes: 40, timerTitle: '벽향주 멥쌀 고두밥 증자',
+            steps: [
+              { title: '고두밥 냉각 및 합독', desc: '멥쌀 고두밥을 쪄서 완전히 식힌 뒤 밑술과 섞어 2주 이상 숙성합니다.', points: ['18℃ 이하 저온 유지'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'cheongmyeongju',
+        name: '청명주 (청명절에 빚어 마시는 봄 명주)',
+        hanja: '淸明酒',
+        category: '약주/청주',
+        book: '임원경제지 · 규합총서 · 향전록 (1800년대)',
+        dynasty: '조선 후기 (충북 무형문화재)',
+        author: '충주 김해 김씨 가문 및 서유구',
+        summary: '24절기 중 청명(淸明) 무렵에 빚어 마시는 충북 중원 지방 대표 전통 명주. 찹쌀 죽 밑술에 1~2일 만에 덧술을 치는 빠른 단기 이양주 공법으로 깔끔한 산미와 부드러운 목넘김이 특징.',
+        sweetness: 3, acidity: 3, body: 4, aroma: 4, alcohol: '16 ~ 17%',
+        ancientText: `糯米二升磨末，水二升煮粥待冷，和好麴末一升、麥麴二升入甕。二日後，糯米二斗蒸飯攤冷投之，熟後濾清。`,
+        modernText: `찹쌀 2되를 곱게 빻아 물 2되와 섞어 죽을 쑤어 차게 식힌 뒤, 좋은 밀누룩 1되와 보리누룩 2되를 섞어 독에 안친다. 이틀 뒤 찹쌀 2말로 고두밥을 지어 식혀 넣고, 익으면 맑게 거른다.`,
+        academicText: `밀누룩과 보리누룩을 병용하거나 짧은 1~2일 간격으로 덧술을 투입하여 잡균 오염을 막고, 청명절의 온화한 봄 기온(18~20℃)에 맞춰 2주 만에 완성하는 실용적이고 완성도 높은 계절주입니다.`,
+        baseGrainKg: 13.2,
+        ratios: [
+          { name: '찹쌀 고두밥 (덧술)', percent: 74.1, color: '#F59E0B' },
+          { name: '정제수 (밑술 죽)', percent: 11.1, color: '#3B82F6' },
+          { name: '찹쌀 죽 (밑술)', percent: 7.4, color: '#FBBF24' },
+          { name: '밀누룩 + 보리누룩', percent: 7.4, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '찹쌀 (밑술 죽)', ancientUnit: '2되', baseKg: 1.2, type: 'rice', ratioText: '7.4%' },
+          { name: '정제수 (밑술 죽)', ancientUnit: '2되', baseKg: 2.0, type: 'water', ratioText: '11.1%' },
+          { name: '전통 밀누룩 + 보리누룩', ancientUnit: '총 2~3되', baseKg: 1.2, type: 'nuruk', ratioText: '7.4%' },
+          { name: '찹쌀 (덧술 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '74.1%' }
+        ],
+        finishingGuide: [
+          { title: '15~20일 발효 후 맑게 여과', desc: '발효가 멈추면 용수로 뜨거나 고운 체로 걸러 황금빛 청주를 얻습니다.' },
+          { title: '후수(물 첨가) 조절 가능', desc: '문헌에 따라 알코올 도수가 너무 진할 경우 끓여 식힌 물을 소량 보태 부드럽게 마십니다.' }
+        ],
+        stages: [
+          {
+            name: '밑술 (찹쌀 죽 2일 발효)',
+            temp: '18 ~ 22℃', days: '2일',
+            timerMinutes: 25, timerTitle: '청명주 찹쌀 죽 식히기',
+            steps: [
+              { title: '찹쌀 죽 & 복합 누룩', desc: '찹쌀 죽을 식힌 뒤 밀누룩·보리누룩을 섞어 48시간 발효합니다.', points: ['짧은 밑술 기간이 핵심'] }
+            ]
+          },
+          {
+            name: '덧술 (찹쌀 고두밥)',
+            temp: '18 ~ 20℃', days: '14 ~ 18일',
+            timerMinutes: 40, timerTitle: '청명주 덧술 고두밥 증자',
+            steps: [
+              { title: '고두밥 합독 및 숙성', desc: '고두밥을 차게 식혀 밑술과 버무린 후 2~3주 숙성합니다.', points: ['청량한 봄기운의 균형미'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'songsunju',
+        name: '송순주 (봄 소나무 새순의 솔향 명주)',
+        hanja: '松筍酒',
+        category: '가향주/약용주',
+        book: '산가요록 · 승부리안주방문 · 규합총서 (1450~1800년대)',
+        dynasty: '조선 전기~후기 (전북 무형문화재)',
+        author: '전순의 외 종가 전승',
+        summary: '음력 3~4월 송진이 오르기 직전의 연한 소나무 새순(송순)을 따서 찹쌀·누룩과 함께 빚는 불로장수 가향주. 상쾌한 솔향과 쌉싸름한 피톤치드, 찹쌀의 단맛이 조화를 이룹니다.',
+        sweetness: 3, acidity: 2, body: 4, aroma: 5, alcohol: '15 ~ 17%',
+        ancientText: `春取嫩松筍洗淨陰乾。糯米一斗蒸飯待冷，以麴一升、水一斗拌勻，入松筍五合和入甕中。二十一日熟，香清延年。`,
+        modernText: `봄에 연한 송순(소나무 새순)을 따서 깨끗이 씻어 그늘에 말린다. 찹쌀 1말을 고두밥으로 쪄서 식힌 뒤, 누룩 1되와 물 1말을 섞고 송순 5홉을 함께 넣어 독에 안친다. 21일이 지나 익으면 향이 맑고 수명을 연장한다.`,
+        academicText: `송순의 알파-피넨(α-pinene)과 테르펜 성분이 알코올 발효 중 용출되어 천연 방부 효과와 상쾌한 삼림욕 아로마를 부여합니다. 껍질을 벗긴 새순을 써야 떫은 송진 맛을 줄일 수 있습니다.`,
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '찹쌀 고두밥', percent: 35.5, color: '#F59E0B' },
+          { name: '정제수', percent: 59.2, color: '#3B82F6' },
+          { name: '전통 밀누룩', percent: 3.5, color: '#10B981' },
+          { name: '연한 송순 (봄 새순)', percent: 1.8, color: '#059669' }
+        ],
+        ingredients: [
+          { name: '찹쌀 (고두밥)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '35.5%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '59.2%' },
+          { name: '전통 밀누룩', ancientUnit: '1되', baseKg: 0.6, type: 'nuruk', ratioText: '3.5%' },
+          { name: '봄 송순 (갈색 비늘 제거)', ancientUnit: '5홉', baseKg: 0.3, type: 'flower', ratioText: '1.8%' }
+        ],
+        finishingGuide: [
+          { title: '21일 숙성 후 송순 건져내기', desc: '발효가 끝나면 송순에서 지나친 떫은맛이 우러나지 않도록 즉시 체에 걸러 맑은 청주를 분리합니다.' },
+          { title: '냉암소 1개월 후숙', desc: '병입 후 한 달간 저온 숙성하면 솔향과 곡물 단맛이 부드럽게 어우러집니다.' }
+        ],
+        stages: [
+          {
+            name: '송순 손질 및 본발효',
+            temp: '18 ~ 20℃', days: '21일',
+            timerMinutes: 40, timerTitle: '송순주 찹쌀 고두밥 증자',
+            steps: [
+              { title: '송순 껍질 손질 & 덖기/건조', desc: '연한 송순의 갈색 속껍질을 벗겨 씻은 뒤 그늘에서 물기를 말립니다.', points: ['송진 떫은맛 제거'] },
+              { title: '혼화 및 21일 발효', desc: '고두밥, 누룩, 물, 송순을 버무려 21일간 서늘하게 발효합니다.', points: ['송순이 뭉치지 않게 고루 섞기'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'dugyeonju',
+        name: '두견주 (진달래꽃으로 빚은 면천 명주)',
+        hanja: '杜鵑酒',
+        category: '가향주',
+        book: '산림경제 · 임원경제지 (1715~1820년대)',
+        dynasty: '조선 후기 (국가무형유산)',
+        author: '충남 당진 면천 전승 및 홍만선',
+        summary: '고려 개국공신 복지겸의 병을 고치기 위해 딸 영랑이 빚었다는 전설의 진달래꽃술. 꽃술(수술)을 제거한 참꽃(진달래) 꽃잎을 찹쌀과 함께 빚어 연분홍빛과 달콤한 꽃향이 매혹적인 명주.',
+        sweetness: 4, acidity: 2, body: 4, aroma: 5, alcohol: '17 ~ 19%',
+        ancientText: `三月取杜鵑花，去蒂蕊陰乾。糯米一斗作粥或飯，和麴末一升、水一斗，投花瓣三升共釀。色微紅，香甘異常。`,
+        modernText: `삼월에 진달래꽃을 따서 꽃받침과 수술을 떼고 그늘에 말린다. 찹쌀 1말로 죽이나 고두밥을 지어 누룩가루 1되, 물 1말과 섞고 진달래 꽃잎 3되를 함께 넣어 빚는다. 빛깔이 은은히 붉고 향과 단맛이 남다르다.`,
+        academicText: `진달래 꽃잎(철쭉 절대 금지)의 안토시아닌과 플라보노이드 성분이 발효주에 은은한 연홍빛과 화사한 꽃향을 입힙니다. 꽃술에는 독성이 있으므로 반드시 수술과 꽃받침을 완전히 제거해야 합니다.`,
+        baseGrainKg: 12.0,
+        ratios: [
+          { name: '찹쌀 (밑술+덧술)', percent: 51.3, color: '#F59E0B' },
+          { name: '정제수', percent: 42.7, color: '#3B82F6' },
+          { name: '전통 밀누룩', percent: 3.4, color: '#10B981' },
+          { name: '진달래 꽃잎 (수술 제거)', percent: 2.6, color: '#EC4899' }
+        ],
+        ingredients: [
+          { name: '찹쌀 (밑술 죽 + 덧술 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '51.3%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '42.7%' },
+          { name: '전통 밀누룩', ancientUnit: '1.3되', baseKg: 0.8, type: 'nuruk', ratioText: '3.4%' },
+          { name: '손질한 진달래 꽃잎', ancientUnit: '3되(건조 600g)', baseKg: 0.6, type: 'flower', ratioText: '2.6%' }
+        ],
+        finishingGuide: [
+          { title: '덧술 시 진달래 꽃잎 절반 추가 투입', desc: '밑술의 향이 약해지지 않도록 덧술 단계에서 남은 꽃잎을 넣으면 생화 같은 꽃향이 살아납니다.' },
+          { title: '100일 저온 숙성 (면천 전통)', desc: '면천 두견주 비법에 따라 서늘한 곳에서 장기 숙성하면 꽃잎의 풋내가 사라지고 부드러운 감미가 완성됩니다.' }
+        ],
+        stages: [
+          {
+            name: '진달래 손질 및 밑술·덧술',
+            temp: '16 ~ 19℃', days: '30 ~ 100일',
+            timerMinutes: 35, timerTitle: '두견주 꽃잎 손질 및 고두밥 증자',
+            steps: [
+              { title: '꽃받침·수술 완전 제거', desc: '식용 참진달래만 골라 꽃받침과 수술을 하나씩 제거합니다.', points: ['철쭉 혼입 절대 금지', '수술 독성 제거'] },
+              { title: '합독 및 장기 저온 숙성', desc: '밑술 2일 후 찹쌀 고두밥과 꽃잎을 함께 섞어 서늘한 곳에서 숙성합니다.', points: ['빛 차단으로 연분홍 색감 유지'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'gamhyangju',
+        name: '감향주 (물보다 쌀이 많아 꿀처럼 단 술)',
+        hanja: '甘香酒',
+        category: '약주/청주',
+        book: '음식디미방 · 산가요록 (1450~1670년대)',
+        dynasty: '조선 전기~중기',
+        author: '정부인 안동 장씨 · 전순의',
+        summary: '물을 극도로 적게 쓰고 고두밥을 치대어 빚어 마시지 않고 떠먹거나 조금씩 아껴 마실 만큼 꿀처럼 달고 진한 조선 최고급 농후주.',
+        sweetness: 5, acidity: 2, body: 5, aroma: 5, alcohol: '15 ~ 17%',
+        ancientText: `糯米一斗蒸飯，水五升，麴末一升半，和勻極揉入甕。三日後，更以糯米一斗蒸飯攤冷投之，不加水，厚如蜜。`,
+        modernText: `찹쌀 1말을 쪄서 고두밥을 짓고 물 5되, 누룩가루 1되 반을 섞어 힘껏 치대어 독에 안친다. 사흘 뒤 다시 찹쌀 1말로 고두밥을 쪄서 식혀 넣되 물은 더 붓지 않으니, 걸쭉하고 달기가 꿀과 같다.`,
+        academicText: `물 비율이 곡물 대비 40% 수준에 불과한 초저가수(低加水) 발효법입니다. 높은 삼투압으로 인해 효모의 알코올 전환이 일정 수준에서 완만해지면서 엄청난 양의 천연 맥아당과 포도당이 잔당으로 남습니다.`,
+        baseGrainKg: 12.0,
+        ratios: [
+          { name: '찹쌀 (밑술+덧술 고두밥)', percent: 67.0, color: '#F59E0B' },
+          { name: '정제수 (밑술 소량)', percent: 27.9, color: '#3B82F6' },
+          { name: '전통 밀누룩', percent: 5.1, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '찹쌀 (밑술 고두밥)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '33.5%' },
+          { name: '정제수 (소량)', ancientUnit: '5되', baseKg: 5.0, type: 'water', ratioText: '27.9%' },
+          { name: '전통 밀누룩', ancientUnit: '1되 반', baseKg: 0.9, type: 'nuruk', ratioText: '5.1%' },
+          { name: '찹쌀 (덧술 고두밥·무가수)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '33.5%' }
+        ],
+        finishingGuide: [
+          { title: '무가수 덧술 후 20분 이상 치대기', desc: '물을 넣지 않으므로 밑술의 수분이 덧술 밥알에 배어들도록 손으로 정성껏 섞어줍니다.' },
+          { title: '삼베 주머니 압착 채주', desc: '점도가 높아 용수가 잘 박히지 않으므로 발효 완료 후 면포에 담아 지그시 눌러 황금 꿀빛 원액을 받아냅니다.' }
+        ],
+        stages: [
+          {
+            name: '저가수 밑술 및 무가수 덧술',
+            temp: '18 ~ 21℃', days: '25 ~ 30일',
+            timerMinutes: 40, timerTitle: '감향주 찹쌀 고두밥 증자',
+            steps: [
+              { title: '밑술 저가수 치대기', desc: '물 5되만으로 고두밥과 누룩을 30분간 치대어 3일간 당화시킵니다.', points: ['삼투압 적응 단계'] },
+              { title: '무가수 덧술 & 장기 숙성', desc: '물 없이 고두밥 1말을 추가해 30일간 천천히 당화·발효시킵니다.', points: ['꿀처럼 진한 단맛 완성'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hosanchun',
+        name: '호산춘 (솔잎 향이 어우러진 문경 삼양주)',
+        hanja: '壺山春',
+        category: '약주/청주',
+        book: '임원경제지 · 규합총서 (1800년대)',
+        dynasty: '조선 후기 (경북 무형문화재)',
+        author: '문경 장수 황씨 종가',
+        summary: '경북 문경 장수 황씨 종가에서 대대로 빚어온 삼양주. 누룩과 찹쌀·멥쌀에 솔잎을 곁들여 세 번에 걸쳐 빚음으로써 18도 안팎의 묵직한 바디와 솔향, 감칠맛을 완성한 명주.',
+        sweetness: 3, acidity: 2, body: 5, aroma: 5, alcohol: '17 ~ 19%',
+        ancientText: `白米一斗作粥待冷，和麴末三升入甕。三日後，白米一斗蒸飯投之。又三日後，糯米三斗蒸飯，和松葉五合投甕，周月乃熟。`,
+        modernText: `멥쌀 1말로 죽을 쑤어 식힌 뒤 누룩가루 3되를 섞어 독에 안친다. 사흘 뒤 멥쌀 1말로 고두밥을 지어 넣는다. 또 사흘 뒤 찹쌀 3말로 고두밥을 쪄서 솔잎 5홉과 함께 독에 넣고 한 달을 두면 익는다.`,
+        academicText: `1차 멥쌀 죽, 2차 멥쌀 고두밥, 3차 찹쌀 고두밥+솔잎으로 이어지는 전형적인 사대부가 삼양주입니다. 3차에 솔잎을 투입해 알코올 추출 효율을 높이고 잡균을 억제합니다.`,
+        baseGrainKg: 30.0,
+        ratios: [
+          { name: '찹쌀 고두밥 (3차)', percent: 42.8, color: '#F59E0B' },
+          { name: '정제수 (1차)', percent: 23.8, color: '#3B82F6' },
+          { name: '멥쌀 (1차 죽 + 2차 밥)', percent: 28.5, color: '#FBBF24' },
+          { name: '전통 밀누룩 + 솔잎', percent: 4.9, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (1차 죽 + 2차 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '28.5%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '23.8%' },
+          { name: '전통 밀누룩', ancientUnit: '3되', baseKg: 1.8, type: 'nuruk', ratioText: '4.3%' },
+          { name: '찹쌀 (3차 덧술) + 솔잎', ancientUnit: '3말 + 5홉', baseKg: 18.25, type: 'rice', ratioText: '43.4%' }
+        ],
+        finishingGuide: [
+          { title: '30일 숙성 후 용수 채주', desc: '솔잎이 바닥에 가라앉고 맑은 황금빛 약주층이 형성되면 용수로 조심스럽게 떠냅니다.' },
+          { title: '저온 숙성 (3개월 이상)', desc: '문경 종가에서는 땅속 항아리에서 장기간 후숙하여 18도의 높은 도수에도 목넘김이 비단처럼 부드럽습니다.' }
+        ],
+        stages: [
+          {
+            name: '1차 밑술 ~ 3차 솔잎 덧술',
+            temp: '15 ~ 18℃', days: '30 ~ 40일',
+            timerMinutes: 40, timerTitle: '호산춘 고두밥 증자',
+            steps: [
+              { title: '1차 멥쌀 죽 밑술', desc: '멥쌀 죽을 식혀 누룩과 섞어 3일간 발효합니다.', points: ['초기 발효력 확보'] },
+              { title: '2차 멥쌀·3차 찹쌀+솔잎 덧술', desc: '3일 간격으로 2차 멥쌀, 3차 찹쌀 고두밥과 솔잎을 투입합니다.', points: ['깨끗이 씻어 말린 적송 잎 사용'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'nokpaju',
+        name: '녹파주 (푸른 물결빛을 띤 선비의 술)',
+        hanja: '綠波酒',
+        category: '약주/청주',
+        book: '산가요록 · 임원경제지 정조지 (1450~1820년대)',
+        dynasty: '조선 전기~후기',
+        author: '전순의 · 서유구',
+        summary: '맑게 거른 술빛이 봄날의 푸른 물결(綠波)처럼 영롱하고 투명하다 하여 이름 붙여진 조선 선비들의 풍류주. 찹쌀과 밀누룩의 조화로 은은한 배·멜론 향과 깔끔한 여운을 자랑합니다.',
+        sweetness: 3, acidity: 3, body: 3, aroma: 5, alcohol: '15 ~ 16%',
+        ancientText: `白米一斗磨末作粥待冷，和麴末二升、水一斗入甕。三日後，糯米二斗蒸飯攤冷投之。熟後澄澈如綠波，味極淸美。`,
+        modernText: `멥쌀 1말을 빻아 죽을 쑤어 식힌 뒤 누룩가루 2되와 물 1말을 섞어 독에 안친다. 사흘 뒤 찹쌀 2말로 고두밥을 쪄서 펼쳐 식혀 넣는다. 다 익으면 맑기가 푸른 물결 같고 맛이 지극히 맑고 아름답다.`,
+        academicText: `밑술에서 멥쌀 죽과 적은 누룩 비율(곡물 대비 약 6.7%)을 사용하여 누룩취를 최소화하고, 15℃ 안팎의 서늘한 온도로 천천히 발효시켜 맑고 투명한 색조와 화사한 에스테르를 얻습니다.`,
+        baseGrainKg: 18.0,
+        ratios: [
+          { name: '찹쌀 고두밥 (덧술)', percent: 41.1, color: '#F59E0B' },
+          { name: '정제수 (밑술)', percent: 34.2, color: '#3B82F6' },
+          { name: '멥쌀 죽 (밑술)', percent: 20.5, color: '#FBBF24' },
+          { name: '정선 밀누룩', percent: 4.2, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (밑술 죽)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '20.5%' },
+          { name: '정제수', ancientUnit: '1말', baseKg: 10.0, type: 'water', ratioText: '34.2%' },
+          { name: '정선 밀누룩 (백국 추천)', ancientUnit: '2되', baseKg: 1.2, type: 'nuruk', ratioText: '4.2%' },
+          { name: '찹쌀 (덧술 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '41.1%' }
+        ],
+        finishingGuide: [
+          { title: '용수 채주 및 냉장 맑히기', desc: '채주 후 4℃에서 10일간 정치시켜 미세 부유물을 가라앉히면 수정처럼 맑은 푸른빛 약주를 얻을 수 있습니다.' }
+        ],
+        stages: [
+          {
+            name: '저온 이양주 발효',
+            temp: '15 ~ 17℃', days: '25 ~ 30일',
+            timerMinutes: 40, timerTitle: '녹파주 고두밥 증자',
+            steps: [
+              { title: '밑술 및 3일 후 덧술', desc: '멥쌀 죽 밑술 3일 후 찹쌀 고두밥을 차게 식혀 합독합니다.', points: ['품온 17℃ 이하 유지로 투명도 극대화'] }
+            ]
+          }
+        ]
       }
     ];
 
@@ -2356,6 +2711,247 @@
             steps: [
               { title: '약재 즙 추출', desc: '신선한 쑥과 약초를 찧어 생즙을 짜냅니다.', points: ['인공 첨가물 없는 순수 즙'] },
               { title: '통밀 혼화 및 디딤', desc: '약초 즙으로 반죽한 뒤 누룩틀에 단단하게 디딥니다.', points: ['녹색 빛깔의 단단한 성형'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'baeksuhwandonggok',
+        name: '백수환동곡 (백발노인도 젊어진다는 녹두·찹쌀 누룩)',
+        hanja: '白首還童麴',
+        category: '녹두곡/떡누룩',
+        book: '양주방 · 승부리안주방문 · 임원경제지 정조지 (1800년대)',
+        dynasty: '조선 후기',
+        author: '사대부가 비전 주방문',
+        summary: '정월 초열흘 전에 껍질 벗긴 녹두를 살짝 쪄서 백세한 찹쌀가루와 켜켜이 빻아 오리알 모양으로 빚어 솔잎에 재워 띄우는 전설의 명품 누룩. 은은한 솔향과 녹두의 청량함이 압권.',
+        specTags: ['원료: 녹두 67% + 찹쌀 33%', '형태: 오리알형 (솔잎 재움)', '주요 균총: 거미줄곰팡이 & 백국균'],
+        baseGrainKg: 9.0,
+        ratios: [
+          { name: '거피 녹두 (살짝 찐 것)', percent: 60.6, color: '#34D399' },
+          { name: '백세 찹쌀가루', percent: 30.3, color: '#FBBF24' },
+          { name: '증기·솔잎 수분', percent: 9.1, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '껍질 벗긴 녹두 (살짝 찜)', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '60.6%' },
+          { name: '백세 찹쌀가루', ancientUnit: '5되', baseKg: 3.0, type: 'nuruk', ratioText: '30.3%' },
+          { name: '솔잎 (숙성 피복재)', ancientUnit: '충분량', baseKg: 0.9, type: 'nuruk', ratioText: '9.1%' }
+        ],
+        ancientText: `正月上旬前，綠豆一斗去皮微蒸，糯米五升百洗作末。蒸豆搗於臼中，層層入糯末合勻，捏如鴨卵大，覆以松葉。七日翻，十四日吹風，二十一日曝乾。`,
+        modernText: `정월 초열흘 전에 녹두 1말을 맷돌에 타서 껍질을 벗겨 겨우 익을 만큼 찌고, 찹쌀 5되를 백 번 씻어 가루로 만든다. 찐 녹두를 절구에 찧으며 찹쌀가루를 켜켜로 넣어 한데 섞이면 오리알처럼 쥐어 솔잎에 재워 둔다. 7일 뒤 뒤집고 14일 뒤 바람을 쐬며 21일 뒤 바짝 말린다.`,
+        academicText: `녹두를 살짝 쪄서 전분을 부분 호화시키고 찹쌀의 아밀로펙틴과 결합시켜 떡누룩을 만들면 당화력이 뛰어나고, 솔잎의 피톤치드가 잡균을 억제하여 깨끗한 백색·황색 균사가 배양됩니다.`,
+        finishingGuide: [
+          { title: '7일 뒤집기 · 14일 통풍 · 21일 출국', desc: '솔잎 속에서 품온이 오르면 7일째에 뒤집고 14일째에 바람을 쐬어 과열을 막은 뒤 21일째 꺼내어 말립니다.' },
+          { title: '햇볕 법제 및 분쇄 보관', desc: '맑은 햇볕에 3일간 말려 화독을 뺀 뒤 곱게 빻아 백수환동주 등 고급 약주 밑술에 사용합니다.' }
+        ],
+        stages: [
+          {
+            name: '녹두 증자 및 절구 혼련',
+            temp: '상온', days: '1일',
+            timerMinutes: 30, timerTitle: '백수환동곡 녹두·찹쌀 절구 찧기',
+            steps: [
+              { title: '거피 녹두 살짝 찌기', desc: '껍질을 벗긴 녹두가 으깨질 정도로만 살짝 찝니다.', points: ['너무 무르면 반죽이 질어짐'] },
+              { title: '찹쌀가루 켜켜이 섞어 오리알 성형', desc: '절구에 찐 녹두와 찹쌀가루를 번갈아 넣으며 찧어 오리알 크기로 빚습니다.', points: ['물 추가 없이 찐 녹두 수분으로 결속'] }
+            ]
+          },
+          {
+            name: '솔잎 피복 숙성 (21일)',
+            temp: '25 ~ 30℃', days: '21일',
+            timerMinutes: 2880, timerTitle: '백수환동곡 1차 솔잎 숙성 48시간',
+            steps: [
+              { title: '솔잎 재우기 및 주기적 뒤집기', desc: '깨끗한 솔잎을 깔고 누룩을 덮어 7일·14일 간격으로 관리합니다.', points: ['은은한 솔향과 백의 균사 확인'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'baekguk',
+        name: '백국 / 분곡 (밀가루와 찹쌀가루로 빚은 순백 누룩)',
+        hanja: '白麴 / 粉麴',
+        category: '백국/떡누룩',
+        book: '임원경제지 정조지 · 산가요록 (1450~1820년대)',
+        dynasty: '조선 전기~후기',
+        author: '전순의 · 풍석 서유구',
+        summary: '통밀의 거친 껍질(밀기울)을 완전히 제거한 백밀가루와 찹쌀가루를 섞어 빚는 순백색 고급 누룩. 색이 맑고 누룩취가 거의 없어 청주·약주의 투명도와 화사한 향을 극대화합니다.',
+        specTags: ['원료: 고운 밀가루 + 찹쌀가루', '특징: 무(無)밀기울 순백색', '주요 균총: 백국균 & 황국균'],
+        baseGrainKg: 9.0,
+        ratios: [
+          { name: '찹쌀가루 (백세)', percent: 55.6, color: '#FBBF24' },
+          { name: '고운 백밀가루 (거피)', percent: 27.8, color: '#E5B568' },
+          { name: '반죽 정제수', percent: 16.6, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '찹쌀가루 (백세 후 제분)', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '55.6%' },
+          { name: '고운 밀가루 (밀기울 제거)', ancientUnit: '5근', baseKg: 3.0, type: 'nuruk', ratioText: '27.8%' },
+          { name: '정제수 (반죽용)', ancientUnit: '적량', baseKg: 1.8, type: 'water', ratioText: '16.6%' }
+        ],
+        ancientText: `白麵五斤，糯米粉一斗，和勻以水拌如餠狀，印踏成餅，以楮葉裹之。置溫處生白衣，曬乾用。釀酒色白如玉。`,
+        modernText: `흰 밀가루 5근과 찹쌀가루 1말을 고루 섞어 물로 떡 반죽처럼 치대어 틀에 밟아 만들고 닥나무 잎으로 싼다. 따뜻한 곳에 두어 흰 곰팡이(백의)가 피면 볕에 말려 쓴다. 술을 빚으면 빛깔이 옥처럼 희고 맑다.`,
+        academicText: `밀기울의 페놀성 색소와 지방산 산화취를 제거하여 투명한 청주와 이화주·녹파주 같은 고급 백주를 빚는 데 최적화된 조선식 분곡(粉麴)입니다.`,
+        finishingGuide: [
+          { title: '백의(흰 곰팡이) 확인 후 그늘 건조', desc: '과도한 고온(35℃ 이상)은 갈변을 유발하므로 28~30℃에서 흰 균사를 피운 뒤 서늘하게 말립니다.' }
+        ],
+        stages: [
+          {
+            name: '분말 혼화 및 성형·띄우기',
+            temp: '27 ~ 30℃', days: '15 ~ 20일',
+            timerMinutes: 30, timerTitle: '백국 반죽 치대기',
+            steps: [
+              { title: '밀가루·찹쌀가루 반죽', desc: '덩어리 없이 수분 18~20%로 단단히 반죽해 납작하게 성형합니다.', points: ['밀기울 완전 제거'] },
+              { title: '닥나무 잎 포장 및 저온 배양', desc: '28℃ 안팎에서 흰 균사가 피어오를 때까지 숙성합니다.', points: ['갈변 방지'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'joguk',
+        name: '조국 / 거친 통밀누룩 (조선 민가 표준 떡누룩)',
+        hanja: '粗麴',
+        category: '통밀곡/떡누룩',
+        book: '증보산림경제 · 규합총서 (1766~1809년)',
+        dynasty: '조선 후기',
+        author: '유중림 · 빙허각 이씨',
+        summary: '통밀을 껍질째 거칠게 빻아(粗末) 물로 반죽해 발로 단단히 디뎌 볏짚에 띄우는 조선 민가와 주막의 가장 보편적이고 발효력이 강력한 표준 누룩.',
+        specTags: ['원료: 거친 통밀 100%', '형태: 원형 디딤판', '특징: 최강 당화력 & 복합 야생효모'],
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '거칠게 빻은 통밀', percent: 81.1, color: '#E5B568' },
+          { name: '반죽 정제수 (수분 19%)', percent: 18.9, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '통밀 (껍질째 거친 분쇄)', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '81.1%' },
+          { name: '정제수', ancientUnit: '약 1되 반', baseKg: 1.4, type: 'water', ratioText: '18.9%' },
+          { name: '건조 볏짚·쑥', ancientUnit: '피복용', baseKg: 0.5, type: 'nuruk', ratioText: '피복재' }
+        ],
+        ancientText: `七月三伏間，小麥一斗粗磨，以水微潤，入印極力踏實。覆以艾草稻草，七日翻之，二十日熟，曬乾去火毒。`,
+        modernText: `칠월 삼복 무렵에 통밀 1말을 거칠게 빻아 물로 살짝 축여 틀에 넣고 온 힘을 다해 밟아 단단히 디딘다. 쑥과 볏짚을 덮어 7일 만에 뒤집고 20일이면 익으니 볕에 말려 화독을 뺀다.`,
+        academicText: `밀기울의 거친 입자가 누룩 내부에 미세한 공기 통로를 만들어 호기성 곰팡이(Aspergillus, Rhizopus)와 젖산균, 야생 효모가 공존하는 강력한 복합 발효 생태계를 형성합니다.`,
+        finishingGuide: [
+          { title: '복날(삼복) 고온 띄우기 후 7일 법제', desc: '여름철 고온에서 띄운 누룩은 효소 역가가 매우 높지만 누룩취가 강하므로 3~7일간 낮 햇볕과 밤이슬로 충분히 법제합니다.' }
+        ],
+        stages: [
+          {
+            name: '조분쇄 반죽 및 밟아 디딤',
+            temp: '33 ~ 38℃', days: '20일',
+            timerMinutes: 30, timerTitle: '조국 통밀 누룩 디딤',
+            steps: [
+              { title: '거친 분쇄 & 가수', desc: '통밀을 3~4등분 정도로 거칠게 빻아 물을 흩뿌려 버무립니다.', points: ['너무 곱게 빻으면 통기성 저하'] },
+              { title: '누룩틀 디딤 & 볏짚 배양', desc: '단단히 밟아 성형한 뒤 볏짚을 덮어 20일간 띄웁니다.', points: ['3~4일 차 품온 38℃ 초과 시 환기'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'maekguk',
+        name: '대맥국 / 보리누룩 (보리로 띄워 담백한 남도·제주 누룩)',
+        hanja: '大麥麴',
+        category: '보리곡/떡누룩',
+        book: '증보산림경제 · 임원경제지 · 제주 전통 양조 (1766년~)',
+        dynasty: '조선 후기',
+        author: '유중림 · 서유구',
+        summary: '밀이 귀한 제주도와 남부 도서·산간 지방에서 겉보리나 쌀보리를 거칠게 빻아 띄우던 전통 누룩. 밀누룩에 비해 색이 맑고 구수하며 잡미가 적어 깔끔한 탁주·약주·청명주에 두루 쓰입니다.',
+        specTags: ['원료: 통보리 100%', '특징: 깔끔·담백한 풍미', '주요 용도: 오메기술·청명주·보리소주'],
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '거칠게 빻은 보리', percent: 78.9, color: '#D97706' },
+          { name: '반죽 정제수 (수분 21%)', percent: 21.1, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '통보리 (쌀보리·겉보리 조분쇄)', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '78.9%' },
+          { name: '정제수', ancientUnit: '약 1되 반', baseKg: 1.6, type: 'water', ratioText: '21.1%' }
+        ],
+        ancientText: `大麥一斗粗磨，水和勻極踏成餅，以草覆之。俟生黃白衣，翻轉令透，曬乾備用。釀酒極淸淡。`,
+        modernText: `보리 1말을 거칠게 빻아 물로 고루 섞어 힘껏 밟아 떡처럼 만들고 풀로 덮는다. 누렇고 흰 곰팡이 옷이 피기를 기다려 뒤집어 속까지 띄운 뒤 볕에 말려 쓴다. 술을 빚으면 지극히 맑고 담백하다.`,
+        academicText: `보리는 밀보다 글루텐이 적어 반죽 결속력이 약하므로 수분을 1~2% 더 높여 단단히 압착해야 하며, 발효 시 지방산 함량이 낮아 산패가 적고 깔끔한 곡물향을 냅니다.`,
+        finishingGuide: [
+          { title: '깨짐 방지 건조 및 법제', desc: '글루텐이 적어 부서지기 쉬우므로 곰팡이 균사가 충분히 얽힌 2주 이후에 조심스럽게 뒤집어 건조합니다.' }
+        ],
+        stages: [
+          {
+            name: '보리 조분쇄 및 압착 성형',
+            temp: '30 ~ 35℃', days: '18 ~ 21일',
+            timerMinutes: 30, timerTitle: '보리누룩 단단히 디딤',
+            steps: [
+              { title: '보리 반죽 & 강압 성형', desc: '보릿가루에 물을 고루 주어 뭉친 뒤 부서지지 않게 강하게 디딥니다.', points: ['밀누룩보다 세게 압착'] },
+              { title: '황백의 균사 배양', desc: '18~21일간 띄워 구수한 보리향이 올라오면 햇볕에 말립니다.', points: ['습기 주의'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'hongguk',
+        name: '홍국 (홍국균으로 띄운 붉은 약선 누룩)',
+        hanja: '紅麴',
+        category: '약재곡/쌀누룩',
+        book: '임원경제지 정조지 · 본초강목 (1820년대)',
+        dynasty: '조선 후기',
+        author: '풍석 서유구',
+        summary: '멥쌀 고두밥에 붉은 홍국균(Monascus) 종균을 접종해 붉은빛이 속까지 배어들게 띄운 전통 발효제. 붉은 색소와 모나콜린K 성분 덕분에 조선시대 홍주·약선 청주 제조에 귀하게 쓰였습니다.',
+        specTags: ['원료: 멥쌀 100% + 홍국 종균', '색상: 천연 선홍색', '주요 균총: 홍국균 (Monascus)'],
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '멥쌀 고두밥 (백세)', percent: 83.3, color: '#FBBF24' },
+          { name: '홍국 종균 (또는 묵은 홍국)', percent: 5.6, color: '#EF4444' },
+          { name: '분무 정제수 (수분 보충)', percent: 11.1, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (고두밥 증자)', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '83.3%' },
+          { name: '홍국 종균 (모나스쿠스)', ancientUnit: '4홉', baseKg: 0.4, type: 'nuruk', ratioText: '5.6%' },
+          { name: '깨끗한 정제수 (분무용)', ancientUnit: '적량', baseKg: 0.8, type: 'water', ratioText: '11.1%' }
+        ],
+        ancientText: `白米一斗淘淨蒸飯，攤冷以舊紅麴末拌勻，置竹篩上覆以麻布。每日微灑清水翻動，七八日通紅透心，曬乾收之。`,
+        modernText: `멥쌀 1말을 깨끗이 씻어 고두밥을 지어 펼쳐 식힌 뒤, 묵은 홍국 가루를 고루 섞어 대나무 채반에 올리고 삼베로 덮는다. 매일 깨끗한 물을 살짝 뿌리며 뒤집어 주면 7~8일 만에 속까지 온통 붉게 물드니 볕에 말려 거둔다.`,
+        academicText: `홍국균(Monascus purpureus)은 30~33℃의 따뜻한 환경에서 호기성 발효를 하며 천연 붉은 색소와 혈중 지질 개선에 도움을 주는 모나콜린 성분을 생성합니다.`,
+        finishingGuide: [
+          { title: '쌀알 중심부까지 진홍색 착색 확인', desc: '쌀알을 부러뜨렸을 때 겉만 붉고 속이 하얗다면 2~3일 더 분무·배양한 뒤 저온 건조합니다.' }
+        ],
+        stages: [
+          {
+            name: '고두밥 접종 및 7일 흩임 배양',
+            temp: '30 ~ 33℃', days: '7 ~ 10일',
+            timerMinutes: 40, timerTitle: '홍국 멥쌀 고두밥 증자',
+            steps: [
+              { title: '고두밥 냉각 및 종균 접종', desc: '고두밥을 30℃로 식혀 홍국 종균을 고루 묻혀 채반에 얇게 폅니다.', points: ['통기성 좋은 대나무 채반 사용'] },
+              { title: '매일 수분 분무 & 뒤집기', desc: '마르지 않게 물을 살짝 뿌리며 하루 1~2회 뒤집어 8일간 붉게 띄웁니다.', points: ['잡균 곰팡이 주의'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'yeonhwagok',
+        name: '연화곡 / 하엽곡 (연잎으로 감싸 띄운 향기 누룩)',
+        hanja: '蓮花麴 / 荷葉麴',
+        category: '약초누룩/가향곡',
+        book: '산가요록 · 임원경제지 정조지 (1450~1820년대)',
+        dynasty: '조선 전기~후기',
+        author: '전순의 · 서유구',
+        summary: '통밀 또는 녹두·밀 반죽 누룩을 닥나무 잎 대신 은은한 향을 지닌 연잎(荷葉)이나 연꽃으로 감싸 띄운 가향 누룩. 누룩 단계에서부터 연잎의 천연 항균·방향 성분이 스며들어 기품 있는 연향 약주를 만듭니다.',
+        specTags: ['원료: 통밀·녹두 + 생연잎 피복', '특징: 연잎 항균 & 은은한 연향', '주요 용도: 하향주·연화주'],
+        baseGrainKg: 6.0,
+        ratios: [
+          { name: '정선 통밀가루', percent: 69.8, color: '#E5B568' },
+          { name: '깐 녹두가루 (선택)', percent: 11.6, color: '#34D399' },
+          { name: '반죽 정제수', percent: 18.6, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '정선 통밀가루', ancientUnit: '1말', baseKg: 6.0, type: 'nuruk', ratioText: '69.8%' },
+          { name: '녹두가루 (청량감 보강)', ancientUnit: '1되 반', baseKg: 1.0, type: 'nuruk', ratioText: '11.6%' },
+          { name: '정제수', ancientUnit: '적량', baseKg: 1.6, type: 'water', ratioText: '18.6%' },
+          { name: '생 연잎 (하엽) / 연꽃', ancientUnit: '포장용 10장', baseKg: 0.5, type: 'nuruk', ratioText: '포장재' }
+        ],
+        ancientText: `小麥末一斗，和綠豆末一升半，水拌踏實，以鮮荷葉裹之，置溫室二十日乃成，香透肌骨。`,
+        modernText: `통밀가루 1말에 녹두가루 1되 반을 섞어 물로 반죽해 단단히 디딘 뒤, 신선한 연잎으로 감싸 따뜻한 방에 20일간 두어 띄우면 향기가 뼛속까지 스며든다.`,
+        academicText: `연잎 표면의 로투신(Lotusine) 등 알칼로이드와 천연 왁스층이 수분 증발을 적절히 조절하면서 잡균 번식을 억제하고 우아한 연향을 누룩 균사에 배이게 합니다.`,
+        finishingGuide: [
+          { title: '20일 숙성 후 연잎 제거 및 법제', desc: '연잎을 벗겨낸 뒤 햇볕에 3일간 말려 화독을 빼면 맑고 향긋한 가향 누룩이 완성됩니다.' }
+        ],
+        stages: [
+          {
+            name: '반죽 디딤 및 연잎 포장 배양',
+            temp: '32 ~ 36℃', days: '20일',
+            timerMinutes: 30, timerTitle: '연화곡 누룩 디딤 및 연잎 감싸기',
+            steps: [
+              { title: '통밀·녹두 반죽 디딤', desc: '수분 20%로 반죽해 누룩틀에 단단히 디딥니다.', points: ['표면 매끈하게 다듬기'] },
+              { title: '생연잎 포장 및 20일 띄우기', desc: '물기를 닦은 생연잎으로 겹쳐 감싸 20일간 띄웁니다.', points: ['과습 시 연잎 교체'] }
             ]
           }
         ]
@@ -2887,7 +3483,7 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 구버전 캐시 정리 및 최신 버전(v48) 불러오는 중...');
+        showToast('🔄 구버전 캐시 정리 및 최신 버전(v49) 불러오는 중...');
         try {
           if ('caches' in window) {
             const cacheKeys = await caches.keys();
@@ -3436,7 +4032,7 @@
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v48)`;
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v49)`;
             if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 및 4단 시세 동기화 완료!`);
             return;
           }
@@ -3446,7 +4042,7 @@
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v48)`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v49)`;
       }
     };
 
