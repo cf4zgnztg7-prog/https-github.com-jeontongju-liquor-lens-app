@@ -1500,7 +1500,7 @@
             <div style="font-size: 14.5px; font-weight: 800; color: #fff;">여기를 터치하여 술병 라벨을 촬영하세요</div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
               💡 라벨 글자가 화면 중앙에 크게 들어오게 찍으면 인식률이 높아집니다<br/>
-              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 242종+ 정밀 분석</span>
+              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 255종+ 정밀 분석</span>
             </div>
           </div>
         </div>
@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v50)</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v51)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -3485,7 +3485,7 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 구버전 캐시 정리 및 최신 버전(v50) 불러오는 중...');
+        showToast('🔄 구버전 캐시 정리 및 최신 버전(v51) 불러오는 중...');
         try {
           if ('caches' in window) {
             const cacheKeys = await caches.keys();
@@ -4034,7 +4034,7 @@
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v50)`;
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v51)`;
             if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 및 4단 시세 동기화 완료!`);
             return;
           }
@@ -4044,7 +4044,7 @@
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v50)`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v51)`;
       }
     };
 
@@ -4118,7 +4118,11 @@
       if (q.includes('해창21') || (q.includes('해창') && q.includes('21'))) return allDB.haechang_21;
       if (q.includes('해창18') || (q.includes('해창') && (q.includes('18') || q.includes('롤스로이스')))) return allDB.haechang18 || LENS_DATABASE.haechang18;
       if (q.includes('해창') || q.includes('haechang')) return allDB.haechang || LENS_DATABASE.haechang;
+      if ((q.includes('김창수') || q.includes('kimchangsoo')) && (q.includes('김포') || q.includes('gimpo') || q.includes('2026'))) return allDB.kimchangsoo_gimpo_2026;
       if (q.includes('김창수') || q.includes('kimchangsoo')) return allDB.kimchangsoo_whisky_cs;
+      if ((q.includes('기원') || q.includes('kione')) && (q.includes('호랑이') || q.includes('tiger'))) return allDB.ki_one_tiger;
+      if ((q.includes('기원') || q.includes('kione')) && (q.includes('유니콘') || q.includes('unicorn'))) return allDB.ki_one_unicorn;
+      if ((q.includes('기원') || q.includes('kione')) && (q.includes('독수리') || q.includes('eagle'))) return allDB.ki_one_eagle;
       if (q.includes('기원') || q.includes('kione')) return allDB.ki_one_batch_whisky;
       if (q.includes('새로') || q.includes('saero') || q.includes('새로소주')) return allDB.saero_soju;
        if (q.includes('진로') || q.includes('jinro') || q.includes('두꺼비')) return allDB.jinro_is_back;
@@ -4137,6 +4141,7 @@
       if (q.includes('복순도가') || q.includes('boksoon')) return allDB.boksoondoga_hand;
       if (q.includes('라가불린') || q.includes('lagavulin')) return allDB.lagavulin_16;
       if (q.includes('라프로익') || q.includes('laphroaig')) return allDB.laphroaig_10;
+      if ((q.includes('보모어') || q.includes('bowmore')) && q.includes('21')) return allDB.bowmore_21_sherry;
       if (q.includes('보모어') || q.includes('bowmore')) return allDB.bowmore_12;
       if (q.includes('글렌모란지') || q.includes('glenmorangie')) return allDB.glenmorangie_original;
       if (q.includes('몽키숄더') || q.includes('monkeyshoulder')) return allDB.monkey_shoulder;
@@ -4163,6 +4168,7 @@
       if (q.includes('글렌파클라스') || q.includes('glenfarclas') || q.includes('파클라스')) return allDB.glenfarclas_105;
       if (q.includes('아란') || q.includes('arran')) return allDB.arran_10;
       if (q.includes('러셀') || q.includes('russell')) return allDB.russells_reserve_single_barrel;
+      if (q.includes('쿠보타센신') || q.includes('kubotasenshin') || ((q.includes('쿠보타') || q.includes('kubota')) && q.includes('센신')) || (q.includes('kubota') && q.includes('senshin')) || q.includes('洗心')) return allDB.kubota_senshin;
       if (q.includes('쿠보타만쥬') || q.includes('만쥬사케') || q.includes('쿠보타만주')) return allDB.kubota_manju;
       if (q.includes('쿠보타센쥬') || q.includes('센쥬사케') || q.includes('쿠보타센주')) return allDB.kubota_senju;
       if (q.includes('감홍로') || q.includes('gamhongno')) return allDB.gamhongno_40;
@@ -4241,6 +4247,7 @@
       // 4. 발렌타인 연도별 매칭
       if (q.includes('발렌타인') || q.includes('ballantine')) {
         if (q.includes('30')) return allDB.ballantines_30;
+        if (q.includes('23')) return allDB.ballantines_23;
         if (q.includes('21')) return allDB.ballantines_21;
         if (q.includes('17')) return allDB.ballantines_17;
         if (q.includes('파이니스트') || q.includes('finest')) return allDB.ballantines_finest;
@@ -5166,6 +5173,17 @@
         .replace(/lagavu1in|1agavulin/gi, 'lagavulin')
         .replace(/spr1ngbank/gi, 'springbank')
         .replace(/m0rtlach|mort1ach/gi, 'mortlach')
+        .replace(/b0wmore|bowm0re|bowrnore/gi, 'bowmore')
+        .replace(/redbrea5t|r3dbreast/gi, 'redbreast')
+        .replace(/ba11antines|ballant1nes|ballantines/gi, 'ballantines')
+        .replace(/maca11an|macal1an|maca1lan/gi, 'macallan')
+        .replace(/g1enfiddich|glenf1ddich/gi, 'glenfiddich')
+        .replace(/g1endronach|glendr0nach/gi, 'glendronach')
+        .replace(/g1enallachie|glena11achie/gi, 'glenallachie')
+        .replace(/kub0ta/gi, 'kubota')
+        .replace(/k1\s*one|kl\s*one/gi, 'ki one')
+        .replace(/t0kki/gi, 'tokki')
+        .replace(/k1mchangsoo|kimchangs00/gi, 'kimchangsoo')
         .replace(/ardm0re/gi, 'ardmore')
         .replace(/blair\s*ath0l/gi, 'blair athol')
         .replace(/craigellach1e/gi, 'craigellachie')
@@ -6516,7 +6534,7 @@
           match = cLower.includes('사케') || cLower.includes('준마이') || cLower.includes('다이긴죠');
         } else if (cat === 'korea') {
           const isBeerOrWhisky = cLower.includes('맥주') || cLower.includes('라거') || cLower.includes('에일') || cLower.includes('위스키') || cLower.includes('와인');
-          match = !isBeerOrWhisky && (cLower.includes('전통주') || cLower.includes('탁주') || cLower.includes('막걸리') || cLower.includes('약주') || cLower.includes('청주') || cLower.includes('증류식 소주') || cLower.includes('문배주') || cLower.includes('이강주') || cLower.includes('감홍로') || cLower.includes('소곡주') || cLower.includes('안동소주') || nLower.includes('해창') || nLower.includes('복순도가') || nLower.includes('진맥') || nLower.includes('사락') || nLower.includes('화요') || nLower.includes('원소주'));
+          match = !isBeerOrWhisky && (cLower.includes('전통주') || cLower.includes('한국 전통') || cLower.includes('고문헌') || cLower.includes('무형문화재') || cLower.includes('탁주') || cLower.includes('막걸리') || cLower.includes('약주') || cLower.includes('청주') || cLower.includes('증류식 소주') || cLower.includes('문배주') || cLower.includes('이강주') || cLower.includes('감홍로') || cLower.includes('소곡주') || cLower.includes('안동소주') || nLower.includes('해창') || nLower.includes('복순도가') || nLower.includes('진맥') || nLower.includes('사락') || nLower.includes('화요') || nLower.includes('원소주') || nLower.includes('토끼소주') || nLower.includes('고소리술'));
         } else if (cat === 'wine') {
           match = cLower.includes('샴페인') || cLower.includes('와인') || cLower.includes('소테른');
         }
@@ -6526,12 +6544,27 @@
         }
       }
 
-      // 한정판 및 주요 명작 우선 정렬
-      list.sort((a, b) => {
-        const aLim = a.item.isLimited ? 1 : 0;
-        const bLim = b.item.isLimited ? 1 : 0;
-        return bLim - aLim;
-      });
+      // 2026 수상·전문가 평점·인기 랭킹·한정판 종합 정렬
+      const getRankingScore = (item) => {
+        let s = item.isLimited ? 25 : 0;
+        const sr = item.salesRank || '';
+        const ge = item.globalExpertScore || '';
+        const tr = item.trend || '';
+        if (sr.includes('👑')) s += 22;
+        else if (sr.includes('🏆')) s += 16;
+        else if (sr.includes('🌟')) s += 14;
+        if (/1위|대상|World's Best|최고/i.test(sr)) s += 18;
+        if (/2026|WWA 2026/i.test(sr + ' ' + ge + ' ' + tr)) s += 15;
+        const scoreMatch = ge.match(/(\d{2,3}(?:\.\d+)?)\s*(?:점|\/)/);
+        if (scoreMatch) {
+          const val = parseFloat(scoreMatch[1]);
+          if (val >= 80 && val <= 100) s += (val - 75);
+        }
+        const starMatch = ge.match(/(\d\.\d)\s*점/);
+        if (starMatch) s += parseFloat(starMatch[1]) * 4;
+        return s;
+      };
+      list.sort((a, b) => getRankingScore(b.item) - getRankingScore(a.item));
 
       if (list.length === 0) {
         container.innerHTML = `
