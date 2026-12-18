@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v47)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -2887,8 +2887,12 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 최신 버전으로 새로고침 중...');
+        showToast('🔄 구버전 캐시 정리 및 최신 버전(v47) 불러오는 중...');
         try {
+          if ('caches' in window) {
+            const cacheKeys = await caches.keys();
+            await Promise.all(cacheKeys.map(k => caches.delete(k).catch(() => null)));
+          }
           if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
             const registrations = await navigator.serviceWorker.getRegistrations();
             await Promise.all(registrations.map(registration => registration.update().catch(() => null)));
@@ -3432,7 +3436,7 @@
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료`;
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v47)`;
             if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 및 4단 시세 동기화 완료!`);
             return;
           }
@@ -3442,7 +3446,7 @@
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v47)`;
       }
     };
 
@@ -3842,7 +3846,30 @@
       return ocrWords.some(w => !/[가-힣]/.test(w) && w.length >= target.length - 1 && ocrLevenshtein(w, target, maxDist) <= maxDist);
     }
 
-    // 실제 독립병입사(IB) 이름 또는 IB 전용 시리즈명이 라벨/검색어에 명시적으로 존재할 때만 true를 반환한다.
+    function hasIbStructuralCue(rawText) {
+      if (!rawText) return false;
+      const fixed = normalizeOcrLiquorText(rawText);
+      // "Distilled and Bottled by [Distillery]"는 공식 오피셜 보틀(OB)의 전형적 문구이므로 IB 구조로 보지 않음
+      const isOfficialDistilledAndBottled = /distilled\s*(?:&|and)\s*bottled\s+(?:by|at|in)/i.test(fixed);
+      if (/independent\s+bottl|selected\s*(?:&|and)\s*bottled\s+by|bottled\s+(?:exclusively\s+)?for\b/i.test(fixed)) {
+        return true;
+      }
+      if (isOfficialDistilledAndBottled) return false;
+      // "Distilled at [증류소]" + 병입/캐스크/연도 문구 조합 (IB 인증서형 라벨)
+      if (/distilled\s+at\b/i.test(fixed) && /(?:bottled\s+(?:by|for|in|on|\d{4})|cask\s*(?:no\.?|number|#)\s*\d+|single\s+cask|outturn\s*:?\s*\d+|one\s+of\s+\d+)/i.test(fixed)) {
+        return true;
+      }
+      // "Bottled by [병입사]" (단, 증류소 자체가 병입한 오피셜 문구 제외)
+      if (/\bbottled\s+by\s+(?!(?:the\s+)?[a-z0-9'\-\s]{2,28}\bdistiller(?:y|ies|s)\b)/i.test(fixed) && /(?:single\s+cask|cask\s*(?:no\.?|number|#)\s*\d+|distilled|vintage|outturn|bottle\s+\d+\s+of\s+\d+|one\s+of\s+\d+|scotland|whisky|malt)/i.test(fixed)) {
+        return true;
+      }
+      // 싱글캐스크/캐스크번호/아웃턴 + 증류·병입 연도/병수 등 2개 이상 복합 IB 단서
+      const hasCaskIdCue = /(?:single\s+cask|cask\s*(?:no\.?|number|#)\s*\d+|outturn\s*:?\s*\d+)/i.test(fixed);
+      const hasSecondIbCue = /(?:distilled\s*(?:in|on|:)?\s*(?:19[6-9]\d|20[0-2]\d)|bottled\s*(?:in|on|:)?\s*(?:19[8-9]\d|20[0-2]\d)|one\s+of\s+\d+\s+bottles?|bottle\s*(?:no\.?|#)?\s*\d+\s*(?:of|\/)\s*\d+|matured\s+in\s+(?:a\s+)?(?:single|refill|first\s*fill|sherry|bourbon|hogshead|butt|puncheon|port|wine))/i.test(fixed);
+      return hasCaskIdCue && hasSecondIbCue;
+    }
+
+    // 실제 독립병입사(IB) 이름, IB 전용 시리즈명, 또는 명시적 IB 구조(증류소+Cask No/Bottled by 등)가 있을 때 true 반환
     // 지명(Sutherland), 일반 단어 속 약어(gm, omc, bbr, smos), 증류소명 단독으로는 절대 IB로 판정하지 않는다.
     function hasExplicitIbBottler(rawText) {
       if (!rawText) return false;
@@ -3852,33 +3879,49 @@
       const hasK = (...tokens) => tokens.some(t => q.includes(t));
 
       if (hasK(
-        '독립병입', '시그나토리', 'signatory', 'caskstrengthcollection', 'unchillfilteredcollection',
+        '독립병입', '시그나토리', 'signatory', 'symingtonschoice', 'caskstrengthcollection', 'unchillfilteredcollection',
         '고든앤맥페일', 'macphail', 'gordonmacphail', 'connoisseurschoice',
-        '카른모어', 'carnmor', 'strictlylimited', 'celebrationofthecask',
+        '카른모어', 'carnmor', 'strictlylimited', 'celebrationofthecask', 'morrisonscotchwhisky',
         '케이든헤드', 'cadenhead', '스코치몰트위스키소사이어티', 'scotchmaltwhiskysociety',
-        '헌터랭', 'hunterlaing', 'oldmaltcask', '더글라스랭', 'douglaslaing', 'oldparticular', '빅피트', 'bigpeat',
-        '베리브라더스', 'berrybros', 'berrybrosrudd', '사마롤리', 'samaroli',
-        '블랙애더', 'blackadder', '로우캐스크', 'rawcask',
+        '헌터랭', 'hunterlaing', 'oldmaltcask', 'hepburnschoice', 'firsteditions',
+        '더글라스랭', 'douglaslaing', 'oldparticular', 'xtraoldparticular', 'provenance', '빅피트', 'bigpeat', 'scallywag', 'timorousbeastie',
+        '베리브라더스', 'berrybros', 'berrybrosrudd', 'berrysown', '사마롤리', 'samaroli',
+        '블랙애더', 'blackadder', '로우캐스크', 'rawcask', 'smokingislay',
         '던컨테일러', 'duncantaylor', 'theoctave', '위미스', 'wemyss',
-        '톰슨브라더스', 'thompsonbros', 'prideofislay',
-        '아델피', 'adelphi', '엘릭서', 'elixirdistillers', 'singlemaltsofscotland',
-        '벨리에', 'velier', '렝캉타다', 'encantada', 'fromtheworldfamousclynelish'
+        '톰슨브라더스', 'thompsonbros', 'prideofislay', '아델피', 'adelphi',
+        '엘릭서', 'elixirdistillers', 'singlemaltsofscotland', 'portaskaig', 'elementsofislay',
+        '벨리에', 'velier', '렝캉타다', 'encantada', 'fromtheworldfamousclynelish',
+        '컴파스박스', 'compassbox', '머레이맥데이빗', 'murraymcdavid', '노스스타', 'northstarspirits',
+        '래트레이', 'adreattray', 'adrattray', 'rattray', '부티크위스키', 'boutiqueywhisky', 'thatboutiquey',
+        '인프리퀀트플라이어', 'infrequentflyers', 'alistairwalker', '클랙스턴', 'claxtons',
+        '위스키스펀지', 'whiskysponge', 'decadentdrinks', 'restbethankful', 'singlecasknation',
+        'whiskybase', 'archives', 'shinanoya', '신아노야', 'chorlton', 'scotchuniverse', 'maltbarn', 'dailydram', 'wudramclan', 'hartbrothers', 'gleannmor'
       )) return true;
 
-      if (/\b(smws|smos|g\s*&\s*m)\b/i.test(fixed)) return true;
+      if (/\b(smws|smos|g\s*&\s*m|tbwc)\b/i.test(fixed)) return true;
+      // SMWS 고유 숫자 코드(예: 29.275, 53.401) + 위스키/캐스크 문구
+      if (/\b(?:[1-9]\d?|1[0-5]\d)\.\d{2,3}\b/.test(fixed) && /(society|cask|single|malt|whisky|years|aged|distill|outturn|bottles)/i.test(fixed)) return true;
       if (/\bsutherland\b/i.test(fixed) && /(8\s*년|8\s*years?|8\s*yo|clynelish\s*8\b)/i.test(fixed) && !/\b14\b/.test(fixed)) return true;
-      if (/\bthompson\b/i.test(fixed) && /\b(bros|dornoch|islay|cask|whisky)\b/i.test(fixed)) return true;
-      if (/\bdornoch\b/i.test(fixed) && /\b(thompson|bros|cask|whisky|malt)\b/i.test(fixed)) return true;
-      if (/\b(gordon)\b/i.test(fixed) && /\b(elgin|speyside|connoisseurs|discovery|distillery\s*labels|macphail)\b/i.test(fixed)) return true;
+      if (/\bthompson\b/i.test(fixed) && /\b(bros|dornoch|islay|cask|whisky|malt)\b/i.test(fixed)) return true;
+      if (/\bdornoch\b/i.test(fixed) && /\b(thompson|bros|cask|whisky|malt|single)\b/i.test(fixed)) return true;
+      if (/\bgordon\b/i.test(fixed) && /\b(elgin|speyside|connoisseurs|discovery|distillery\s*labels|macphail)\b/i.test(fixed)) return true;
+      if (/\b100\s*proof\b/i.test(fixed) && /(signatory|edition|cask|single\s*malt|distill)/i.test(fixed)) return true;
 
-      // 장식 서체 IB 병입사 1~2글자 OCR 오인식 보정 (예: SICNATORY, MACPHAlL, CADENHEAO, BLACKADOER, ADELPH1)
+      // 장식 서체 IB 병입사 1~2글자 OCR 오인식 보정
       const fuzzyBottlers = [
         ['signatory', 2], ['macphail', 2], ['cadenhead', 2], ['blackadder', 2],
         ['samaroli', 1], ['adelphi', 1], ['wemyss', 1], ['encantada', 2],
-        ['velier', 1], ['carnmor', 1]
+        ['velier', 1], ['carnmor', 1], ['symington', 2], ['rattray', 1],
+        ['claxtons', 1], ['chorlton', 1], ['shinanoya', 2], ['boutiquey', 2]
       ];
       for (const [target, dist] of fuzzyBottlers) {
         if (fuzzyHasIbWord(ocrWords, target, dist)) return true;
+      }
+
+      // 명시적 IB 구조(Cask No. / Bottled by / Distilled at 등) + 증류소명이 함께 확인된 경우
+      if (hasIbStructuralCue(fixed) && typeof detectDistilleryAndAgeFromLabel === 'function') {
+        const info = detectDistilleryAndAgeFromLabel(fixed);
+        if (info && info.distillery) return true;
       }
 
       return false;
@@ -4034,8 +4077,28 @@
       return Boolean(item && Array.isArray(item.sources) && item.sources.some(url => /^https?:\/\//i.test(url)));
     }
 
+    const SMWS_DISTILLERY_CODES = {
+      1: 'Glenfarclas', 2: 'Glenlivet', 3: 'Bowmore', 4: 'Highland Park', 5: 'Auchentoshan',
+      7: 'Longmorn', 9: 'Glen Grant', 10: 'Bunnahabhain', 12: 'BenRiach', 16: 'Glenturret',
+      19: 'Glen Garioch', 21: 'Glenglassaugh', 24: 'Macallan', 26: 'Clynelish', 27: 'Springbank',
+      28: 'Tullibardine', 29: 'Laphroaig', 30: 'Glenrothes', 31: 'Jura', 33: 'Ardbeg',
+      35: 'Glen Moray', 36: 'Benrinnes', 37: 'Cragganmore', 38: 'Caperdonich', 39: 'Linkwood',
+      41: 'Dailuaine', 42: 'Ledaig', 44: 'Craigellachie', 46: 'Glenlossie', 48: 'Balmenach',
+      50: 'Bladnoch', 52: 'Old Pulteney', 53: 'Caol Ila', 54: 'Aberlour', 55: 'Royal Brackla',
+      58: 'Strathisla', 59: 'Teaninich', 63: 'Glentauchers', 64: 'Mannochmore', 66: 'Ardmore',
+      68: 'Blair Athol', 70: 'Balblair', 71: 'Glenburgie', 72: 'Miltonduff', 73: 'Aultmore',
+      76: 'Mortlach', 77: 'Glen Ord', 78: 'Ben Nevis', 79: 'Deanston', 82: 'Glencadam',
+      85: 'Glen Elgin', 88: 'Speyburn', 93: 'Glen Scotia', 94: 'Fettercairn', 95: 'Auchroisk',
+      100: 'Strathmill', 105: 'Tormore', 107: 'GlenAllachie', 108: 'Allt-a-Bhainne', 111: 'Lagavulin',
+      112: 'Loch Lomond', 115: 'AnCnoc', 119: 'Yamazaki', 120: 'Hakushu', 121: 'Arran',
+      122: 'Loch Lomond (Croftengea)', 125: 'Glenmorangie', 127: 'Port Charlotte', 129: 'Kilchoman',
+      135: 'Loch Lomond (Inchmoan)', 138: 'Nantou (Omar)', 140: 'Balcones', 149: 'Ardnamurchan'
+    };
+
     function detectDistilleryAndAgeFromLabel(fixedText) {
-      const q = String(fixedText || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+      const text = String(fixedText || '');
+      const q = text.toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
+      const ocrWords = extractOcrWords(text);
       const distilleries = [
         ['Clynelish', ['clynelish', '크라이넬리쉬', '클라이넬리쉬']],
         ['Caol Ila', ['caolila', '쿨일라', '카올일라']],
@@ -4046,6 +4109,10 @@
         ['Lagavulin', ['lagavulin', '라가불린']],
         ['Ardbeg', ['ardbeg', '아드벡']],
         ['Springbank', ['springbank', '스프링뱅크']],
+        ['Longrow', ['longrow', '롱로우']],
+        ['Hazelburn', ['hazelburn', '헤이즐번']],
+        ['Kilkerran', ['kilkerran', '킬커란', '글렌가일', 'glengyle']],
+        ['Glen Scotia', ['glenscotia', '글렌스코시아']],
         ['Macallan', ['macallan', '맥캘란']],
         ['Balvenie', ['balvenie', '발베니']],
         ['GlenDronach', ['glendronach', '글렌드로낙']],
@@ -4058,95 +4125,307 @@
         ['Oban', ['oban', '오반']],
         ['Arran', ['arran', '아란']],
         ['Bruichladdich', ['bruichladdich', '브룩라디']],
+        ['Port Charlotte', ['portcharlotte', '포트샬롯']],
+        ['Octomore', ['octomore', '옥토모어']],
+        ['Kilchoman', ['kilchoman', '킬호만']],
         ['Linkwood', ['linkwood', '링크우드']],
         ['BenRiach', ['benriach', '벤리악']],
         ['Glenrothes', ['glenrothes', '글렌로티스']],
         ['Highland Park', ['highlandpark', '하이랜드파크']],
         ['Blair Athol', ['blairathol', '블레어아톨']],
+        ['Craigellachie', ['craigellachie', '크레이겔라키']],
+        ['Dailuaine', ['dailuaine', '달유인']],
+        ['Ardmore', ['ardmore', '아드모어']],
+        ['Glenburgie', ['glenburgie', '글렌버기']],
+        ['Longmorn', ['longmorn', '롱몬']],
+        ['Ledaig', ['ledaig', '레칙', '토버모리', 'tobermory']],
+        ['Edradour', ['edradour', '에드라두어', '발레친', 'ballechin']],
+        ['Deanston', ['deanston', '딘스톤']],
+        ['Tamdhu', ['tamdhu', '탐듀']],
+        ['Benrinnes', ['benrinnes', '벤리네스']],
+        ['Aultmore', ['aultmore', '올트모어']],
+        ['Royal Brackla', ['royalbrackla', '로얄브라클라']],
+        ['Teaninich', ['teaninich', '티니닉']],
+        ['Glentauchers', ['glentauchers', '글렌토커스']],
+        ['Miltonduff', ['miltonduff', '밀튼더프']],
+        ['Glen Grant', ['glengrant', '글렌그란트']],
+        ['Glen Elgin', ['glenelgin', '글렌엘긴']],
+        ['Glen Moray', ['glenmoray', '글렌모레이']],
+        ['Aberlour', ['aberlour', '아벨라워']],
+        ['Cragganmore', ['cragganmore', '크래건모어']],
+        ['Strathisla', ['strathisla', '스트라스아일라']],
+        ['Strathmill', ['strathmill', '스트라스밀']],
+        ['Auchroisk', ['auchroisk', '오크로이스크']],
+        ['Balmenach', ['balmenach', '발메낙']],
+        ['Glenlossie', ['glenlossie', '글렌로시']],
+        ['Mannochmore', ['mannochmore', '마녹모어']],
+        ['Fettercairn', ['fettercairn', '페터케언']],
+        ['Glenturret', ['glenturret', '글렌터렛']],
+        ['Glen Garioch', ['glengarioch', '글렌기리']],
+        ['Old Pulteney', ['oldpulteney', 'pulteney', '올드풀트니']],
+        ['Balblair', ['balblair', '발블레어']],
+        ['Dalmore', ['dalmore', '달모어']],
+        ['Glenmorangie', ['glenmorangie', '글렌모렌지']],
+        ['Glenglassaugh', ['glenglassaugh', '글렌글라사']],
+        ['Glencadam', ['glencadam', '글렌카담']],
+        ['Loch Lomond', ['lochlomond', '로크로몬드', 'inchmurrin', 'croftengea']],
+        ['Ardnamurchan', ['ardnamurchan', '아드나무르칸']],
+        ['Auchentoshan', ['auchentoshan', '오큰토션']],
+        ['Bladnoch', ['bladnoch', '블라드녹']],
+        ['Jura', ['isleofjura', 'juradistillery', '주라']],
+        ['Port Ellen', ['portellen', '포트엘렌']],
+        ['Brora', ['broradistillery', '브로라']],
+        ['Imperial', ['imperialdistillery', '임페리얼증류소']],
+        ['Chichibu', ['chichibu', '치치부']],
+        ['Yamazaki', ['yamazaki', '야마자키']],
+        ['Hakushu', ['hakushu', '하쿠슈']],
+        ['Yoichi', ['yoichi', '요이치']],
+        ['Miyagikyo', ['miyagikyo', '미야기쿄']],
+        ['Kavalan', ['kavalan', '카발란']],
         ['Secret Orkney', ['secretorkney', '시크릿오크니']],
-        ['Secret Speyside', ['secretspeyside', '시크릿스페이사이드']]
+        ['Secret Speyside', ['secretspeyside', '시크릿스페이사이드']],
+        ['Secret Islay', ['secretislay', '시크릿아일라']],
+        ['Secret Highland', ['secrethighland', '시크릿하이랜드']],
+        ['Williamson', ['williamson', '윌리엄슨']],
+        ['Croftengea', ['croftengea', '크로프텐지아']],
+        ['Staoisha', ['staoisha', '스타오이샤']],
+        ['Ruadh Maor', ['ruadhmaor', '루아마오르']],
+        ['Invergordon', ['invergordon', '인버고든']],
+        ['Cameronbridge', ['cameronbridge', '카메론브릿지']],
+        ['North British', ['northbritish', '노스브리티시']],
+        ['Girvan', ['girvan', '거반']]
       ];
+
       let distillery = '';
       for (const [label, keys] of distilleries) {
         if (keys.some(k => q.includes(k))) { distillery = label; break; }
       }
-      const ageMatch = String(fixedText || '').match(/\b(8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|30|32|35)\s*(?:years?|yo|yr|년)\b/i)
-        || String(fixedText || '').match(/aged\s*(8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|30)\b/i);
-      const abvMatch = String(fixedText || '').match(/\b([4-6]\d(?:\.\d)?)\s*(?:%|vol)\b/i);
+      // 1~2글자 OCR 오인식 보정(예: CLYNELLSH -> Clynelish, BUNNAHABHAN -> Bunnahabhain)
+      if (!distillery) {
+        for (const [label, keys] of distilleries) {
+          for (const k of keys) {
+            if (/[가-힣]/.test(k) || k.length < 6) continue;
+            const maxDist = k.length >= 9 ? 2 : 1;
+            if (ocrWords.some(w => !/[가-힣]/.test(w) && w.length >= k.length - 1 && ocrLevenshtein(w, k, maxDist) <= maxDist)) {
+              distillery = label;
+              break;
+            }
+          }
+          if (distillery) break;
+        }
+      }
+
+      // SMWS 코드(예: 29.275)에서 증류소 자동 역추적
+      let smwsCode = '';
+      const smwsMatch = text.match(/\b([1-9]\d?|1[0-5]\d)\.(\d{2,3})\b/);
+      if (smwsMatch && /(smws|society|cask|single|malt|whisky|years|aged|distill|outturn|bottles)/i.test(text)) {
+        smwsCode = `${smwsMatch[1]}.${smwsMatch[2]}`;
+        if (!distillery && SMWS_DISTILLERY_CODES[Number(smwsMatch[1])]) {
+          distillery = SMWS_DISTILLERY_CODES[Number(smwsMatch[1])];
+        }
+      }
+
+      const ageMatch = text.match(/\b([5-9]|[1-4]\d|50)\s*(?:years?(?:\s*old)?|y\.?o\.?|yrs?|년)\b/i)
+        || text.match(/aged\s*([5-9]|[1-4]\d|50)\b/i);
+      const distilledYearMatch = text.match(/distilled\s*(?:in|on|:)?\s*(?:[a-z]{3,9}\s+\d{1,2},?\s*)?(19[6-9]\d|20[0-2]\d)\b/i)
+        || text.match(/vintage\s*(19[6-9]\d|20[0-2]\d)\b/i);
+      const bottledYearMatch = text.match(/bottled\s*(?:in|on|:)?\s*(?:[a-z]{3,9}\s+\d{1,2},?\s*)?(19[8-9]\d|20[0-2]\d)\b/i);
+      let agedYears = ageMatch ? Number(ageMatch[1]) : null;
+      if (!agedYears && distilledYearMatch && bottledYearMatch) {
+        const diff = Number(bottledYearMatch[1]) - Number(distilledYearMatch[1]);
+        if (diff >= 3 && diff <= 60) agedYears = diff;
+      }
+
+      const abvMatch = text.match(/\b([4-6]\d(?:\.\d{1,2})?)\s*(?:%|alc\.?\/?vol|vol)\b/i);
+      const caskNoMatch = text.match(/cask\s*(?:no\.?|number|#)\s*[:.]?\s*([a-z0-9\-\/]{1,12})/i);
+      let caskType = '';
+      if (/px|pedro\s*ximenez/i.test(text)) caskType = 'PX 셰리 캐스크';
+      else if (/oloroso/i.test(text)) caskType = '올로로소 셰리 캐스크';
+      else if (/first\s*fill\s*sherry|1st\s*fill\s*sherry/i.test(text)) caskType = '퍼스트필 셰리 캐스크';
+      else if (/sherry\s*(?:butt|hogshead|puncheon|cask|finish)/i.test(text)) caskType = '셰리 캐스크';
+      else if (/bourbon\s*(?:barrel|hogshead|cask)/i.test(text)) caskType = '버번 캐스크';
+      else if (/port\s*(?:pipe|cask|hogshead|finish)/i.test(text)) caskType = '포트 와인 캐스크';
+      else if (/madeira|sauternes|bordeaux|wine\s*(?:barrique|cask|finish)/i.test(text)) caskType = '와인 캐스크';
+      else if (/rum\s*(?:cask|barrel|finish)/i.test(text)) caskType = '럼 캐스크';
+      else if (/refill\s*(?:hogshead|butt|barrel|cask)/i.test(text)) caskType = '리필 캐스크';
+      else if (/hogshead/i.test(text)) caskType = '호그스헤드 캐스크';
+      else if (/single\s*cask/i.test(text)) caskType = '싱글 캐스크';
+
       return {
         distillery,
-        agedYears: ageMatch ? Number(ageMatch[1]) : null,
-        abv: abvMatch ? `${abvMatch[1]}% Vol.` : null
+        agedYears,
+        abv: abvMatch ? `${abvMatch[1]}% Vol.` : null,
+        caskNo: caskNoMatch ? caskNoMatch[1] : '',
+        vintage: distilledYearMatch ? distilledYearMatch[1] : '',
+        caskType,
+        smwsCode
       };
     }
 
     function enrichIbItem(baseItem, fixedText, isSpecificBottle = false) {
       if (!baseItem || isSpecificBottle) return baseItem;
       const info = detectDistilleryAndAgeFromLabel(fixedText);
-      if (!info.distillery && !info.agedYears) return baseItem;
+      if (!info.distillery && !info.agedYears && !info.caskNo && !info.smwsCode && !info.caskType) return baseItem;
       const bottlerShort = String(baseItem.ibBrand || baseItem.name || '독립병입')
         .replace(/^\[[^\]]+\]\s*/, '')
         .split('(')[0]
         .trim();
-      const agePart = info.agedYears ? ` ${info.agedYears}년` : '';
+      const smwsPart = info.smwsCode ? ` #${info.smwsCode}` : '';
       const distPart = info.distillery ? ` ${info.distillery}` : '';
+      const agePart = info.agedYears ? ` ${info.agedYears}년` : '';
+      const metaParts = [];
+      if (info.vintage) metaParts.push(`${info.vintage} 빈티지`);
+      if (info.caskType) metaParts.push(info.caskType);
+      if (info.caskNo) metaParts.push(`Cask #${info.caskNo}`);
+      const metaSuffix = metaParts.length > 0 ? ` · ${metaParts.join(' / ')}` : '';
+      const extraDesc = metaParts.length > 0
+        ? ` [라벨 판독: ${[info.distillery, info.agedYears ? `${info.agedYears}년 숙성` : '', ...metaParts, info.abv || ''].filter(Boolean).join(' · ')}]`
+        : '';
       return Object.assign({}, baseItem, {
-        name: `[${bottlerShort}]${distPart}${agePart} 독립병입 (${baseItem.name.replace(/^\[[^\]]+\]\s*/, '')})`,
+        name: `[${bottlerShort}]${smwsPart}${distPart}${agePart} 독립병입${metaSuffix}`,
         distillery: info.distillery || baseItem.distillery,
         agedYears: info.agedYears || baseItem.agedYears,
         abv: info.abv || baseItem.abv,
+        description: `${baseItem.description || ''}${extraDesc}`,
         isIndependentBottling: true
       });
     }
 
-    // 명시적 독립병입사명 또는 공식 IB 시리즈명이 확인된 경우에만 IB 보틀로 매칭한다.
+    function buildDynamicIbItem(bottlerKo, bottlerEn, fixedText, bottlerDesc) {
+      const info = detectDistilleryAndAgeFromLabel(fixedText);
+      const distPart = info.distillery ? ` ${info.distillery}` : '';
+      const agePart = info.agedYears ? ` ${info.agedYears}년` : '';
+      const metaParts = [];
+      if (info.vintage) metaParts.push(`${info.vintage} 빈티지`);
+      if (info.caskType) metaParts.push(info.caskType);
+      if (info.caskNo) metaParts.push(`Cask #${info.caskNo}`);
+      const metaSuffix = metaParts.length > 0 ? ` (${metaParts.join(' · ')})` : '';
+      const isPeated = /laphroaig|lagavulin|ardbeg|caol\s*ila|bowmore|port\s*charlotte|octomore|kilchoman|ledaig|ardmore|staoisha|williamson|secret\s*islay|big\s*peat/i.test(`${info.distillery} ${fixedText}`);
+      const isSherry = /셰리|sherry|oloroso|px/i.test(`${info.caskType} ${fixedText}`);
+      const estPrice = info.agedYears >= 18
+        ? '280,000원 ~ 550,000원 (고숙성 IB 시세)'
+        : (info.agedYears >= 12 ? '160,000원 ~ 290,000원 (독립병입 시세)' : '110,000원 ~ 220,000원 (독립병입 시세)');
+      const pairing = isPeated
+        ? ['훈제 굴·연어', '블루 치즈', '다크 초콜릿 70%']
+        : (isSherry ? ['하몽·살라미', '무화과·건과일', '숙성 안심 스테이크'] : ['숙성 고다·콩테 치즈', '구운 아몬드', '크림 브륄레']);
+      return {
+        name: `[${bottlerKo}]${distPart}${agePart} 독립병입${metaSuffix}`,
+        ibBrand: `${bottlerKo} (${bottlerEn})`,
+        isIndependentBottling: true,
+        isLimited: true,
+        distillery: info.distillery || undefined,
+        agedYears: info.agedYears || undefined,
+        category: '스코틀랜드 독립병입 싱글몰트 (IB)',
+        abv: info.abv || '52.0% ~ 60.0% Vol. (Cask Strength)',
+        marketPrice: estPrice,
+        retailPrice: '국내 주류 전문 바틀샵·위스키바 한정 유통',
+        restaurantPrice: '위스키바 1잔(30ml) 22,000원 ~ 45,000원',
+        smartOrderPrice: '한정판 소량 병입 (바틀샵·스마트오더 수시 입고)',
+        sweetness: isSherry ? '4/5' : '2/5',
+        acidity: '2/5',
+        body: '5/5',
+        aroma: '5/5',
+        description: `${bottlerDesc}${info.distillery ? ` ${info.distillery} 증류소 원액을 기반으로` : ''} ${info.caskType || '단일 캐스크'} 본연의 논칠필터드·내추럴 컬러 풍미를 살린 독립병입(IB) 보틀입니다.${metaParts.length > 0 ? ` [${metaParts.join(' · ')}]` : ''}`,
+        foods: pairing,
+        trend: '위스키 애호가 수집용 한정 독립병입(IB)',
+        whereToBuy: '국내 위스키 전문 바틀샵, 몰트바, 데일리샷·키햐 한정 입고',
+        salesRank: '[독립병입 IB] 소량 한정 싱글캐스크 컬렉션',
+        imageUrl: 'https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=600&auto=format&fit=crop&q=80'
+      };
+    }
+
+    // 명시적 독립병입사명, IB 전용 시리즈명, 또는 명시적 IB 라벨 구조(증류소+Cask No/Distilled at 등)가 확인된 경우 IB 보틀로 매칭한다.
     function matchIndependentBottling(rawText) {
       if (!rawText || !hasExplicitIbBottler(rawText)) return null;
       const fixed = normalizeOcrLiquorText(rawText);
       const q = fixed.toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
       const ocrWords = extractOcrWords(fixed);
+      const info = detectDistilleryAndAgeFromLabel(fixed);
       const db = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, LENS_DATABASE);
       const has = (...tokens) => tokens.some(token => q.includes(token));
 
-      if (has('시그나토리', 'signatory', 'caskstrengthcollection', 'unchillfilteredcollection') || fuzzyHasIbWord(ocrWords, 'signatory', 2)) {
-        if (has('크라이넬리쉬', 'clynelish', 'clvnelish', 'ciynelish', 'clyne')) return db.ib_signatory_clynelish_14_cs;
-        if (has('쿨일라', 'caolila', 'caol')) return db.ib_signatory_caolila_12;
+      if (has('시그나토리', 'signatory', 'symingtonschoice', 'caskstrengthcollection', 'unchillfilteredcollection') || fuzzyHasIbWord(ocrWords, 'signatory', 2) || fuzzyHasIbWord(ocrWords, 'symington', 2) || (/\b100\s*proof\b/i.test(fixed) && /(signatory|edition|cask|single\s*malt|distill)/i.test(fixed))) {
+        if (has('크라이넬리쉬', 'clynelish') && (!info.agedYears || info.agedYears === 14)) return db.ib_signatory_clynelish_14_cs;
+        if (has('쿨일라', 'caolila') && (!info.agedYears || info.agedYears === 12)) return db.ib_signatory_caolila_12;
         return enrichIbItem(db.ib_signatory_vintage, fixed);
       }
       if (has('고든앤맥페일', 'macphail', 'gordonmacphail', 'connoisseurschoice') || /\bg\s*&\s*m\b/i.test(fixed) || fuzzyHasIbWord(ocrWords, 'macphail', 2) || (/\bgordon\b/i.test(fixed) && /\b(elgin|speyside|connoisseurs|discovery|distillery\s*labels)\b/i.test(fixed))) {
-        if (has('모르트락', 'mortlach')) return db.ib_gordon_mortlach_15;
+        if (has('모르트락', 'mortlach') && (!info.agedYears || info.agedYears === 15)) return db.ib_gordon_mortlach_15;
         return enrichIbItem(db.ib_gordon_macphail, fixed);
       }
-      if (has('카른모어', 'carnmor', 'strictlylimited', 'celebrationofthecask') || fuzzyHasIbWord(ocrWords, 'carnmor', 1)) {
-        if (has('벤네비스', 'bennevis', 'nevis')) return db.ib_carn_mor_ben_nevis_10;
+      if (has('카른모어', 'carnmor', 'strictlylimited', 'celebrationofthecask', 'morrisonscotchwhisky') || fuzzyHasIbWord(ocrWords, 'carnmor', 1)) {
+        if (has('벤네비스', 'bennevis') && (!info.agedYears || info.agedYears === 10)) return db.ib_carn_mor_ben_nevis_10;
         return enrichIbItem(db.ib_carn_mor, fixed);
       }
       if (has('fromtheworldfamousclynelish') || (/\bsutherland\b/i.test(fixed) && has('clynelish', '크라이넬리쉬') && /(8\s*년|8\s*years?|8\s*yo|clynelish\s*8\b)/i.test(fixed) && !/\b14\b/.test(fixed))) {
         return db.ib_sutherland_clynelish_8;
       }
-      if (/\bsmws\b/i.test(fixed) || has('스코치몰트위스키소사이어티', 'scotchmaltwhiskysociety')) return enrichIbItem(db.ib_smws, fixed);
+      if (/\bsmws\b/i.test(fixed) || has('스코치몰트위스키소사이어티', 'scotchmaltwhiskysociety') || Boolean(info.smwsCode)) return enrichIbItem(db.ib_smws, fixed);
       if (has('케이든헤드', 'cadenhead') || fuzzyHasIbWord(ocrWords, 'cadenhead', 2)) return enrichIbItem(db.ib_cadenhead, fixed);
-      if (has('헌터랭', 'hunterlaing', 'oldmaltcask')) return enrichIbItem(db.ib_hunter_laing, fixed);
-      if (has('더글라스랭', 'douglaslaing', 'oldparticular', '빅피트', 'bigpeat')) return enrichIbItem(db.ib_douglas_laing, fixed);
-      if (has('베리브라더스', 'berrybros', 'berrybrosrudd')) return enrichIbItem(db.ib_berry_bros, fixed);
+      if (has('헌터랭', 'hunterlaing', 'oldmaltcask', 'hepburnschoice', 'firsteditions')) return enrichIbItem(db.ib_hunter_laing, fixed);
+      if (has('더글라스랭', 'douglaslaing', 'oldparticular', 'xtraoldparticular', 'provenance', '빅피트', 'bigpeat', 'scallywag', 'timorousbeastie')) return enrichIbItem(db.ib_douglas_laing, fixed);
+      if (has('베리브라더스', 'berrybros', 'berrybrosrudd', 'berrysown')) return enrichIbItem(db.ib_berry_bros, fixed);
       if (has('사마롤리', 'samaroli') || fuzzyHasIbWord(ocrWords, 'samaroli', 1)) return enrichIbItem(db.ib_samaroli, fixed);
-      if (has('블랙애더', 'blackadder', 'rawcask', '로우캐스크') || fuzzyHasIbWord(ocrWords, 'blackadder', 2)) return enrichIbItem(db.ib_blackadder, fixed);
+      if (has('블랙애더', 'blackadder', 'rawcask', '로우캐스크', 'smokingislay') || fuzzyHasIbWord(ocrWords, 'blackadder', 2)) return enrichIbItem(db.ib_blackadder, fixed);
       if (has('던컨테일러', 'duncantaylor', 'theoctave')) return enrichIbItem(db.ib_duncan_taylor, fixed);
       if (has('위미스', 'wemyss') || fuzzyHasIbWord(ocrWords, 'wemyss', 1)) return enrichIbItem(db.ib_wemyss, fixed);
       if (has('톰슨브라더스', 'thompsonbros', 'prideofislay') || (/\b(thompson|dornoch)\b/i.test(fixed) && /\b(bros|dornoch|thompson|islay|cask|whisky|malt)\b/i.test(fixed))) return enrichIbItem(db.ib_thompson_bros, fixed);
       if (has('아델피', 'adelphi') || fuzzyHasIbWord(ocrWords, 'adelphi', 1)) return enrichIbItem(db.ib_adelphi, fixed);
-      if (has('엘릭서', 'elixirdistillers', 'singlemaltsofscotland') || /\bsmos\b/i.test(fixed)) return enrichIbItem(db.ib_elixir_smos, fixed);
+      if (has('엘릭서', 'elixirdistillers', 'singlemaltsofscotland', 'portaskaig', 'elementsofislay') || /\bsmos\b/i.test(fixed)) return enrichIbItem(db.ib_elixir_smos, fixed);
       if (has('벨리에', 'velier') || fuzzyHasIbWord(ocrWords, 'velier', 1)) return enrichIbItem(db.ib_velier, fixed);
       if (has('렝캉타다', 'encantada') || fuzzyHasIbWord(ocrWords, 'encantada', 2)) return enrichIbItem(db.ib_encantada, fixed);
+
+      // 확장 글로벌 독립병입사(IB) 자동 판별 및 상세 카드 생성
+      const extendedIbBottlers = [
+        { check: () => has('컴파스박스', 'compassbox'), ko: '컴파스 박스', en: 'Compass Box', desc: '런던 기반의 혁신적 부티크 위스키 메이커 컴파스 박스(Compass Box)의 독립 블렌딩·병입작입니다.' },
+        { check: () => has('머레이맥데이빗', 'murraymcdavid'), ko: '머레이 맥데이빗', en: 'Murray McDavid', desc: '와인·셰리·포트 등 다채로운 캐스크 피니시 예술로 유명한 스코틀랜드 독립병입사 머레이 맥데이빗의 보틀입니다.' },
+        { check: () => has('노스스타', 'northstarspirits'), ko: '노스 스타 스피리츠', en: 'North Star Spirits', desc: '글래스고의 실력파 독립병입사 노스 스타 스피리츠(North Star Spirits)가 엄선한 소량 한정 캐스크입니다.' },
+        { check: () => has('래트레이', 'adrattray', 'adreattray', 'rattray') || fuzzyHasIbWord(ocrWords, 'rattray', 1), ko: 'A.D. 래트레이', en: 'A.D. Rattray', desc: '1868년 설립된 전통 스코틀랜드 독립병입사 A.D. 래트레이(Cask Collection)의 싱글캐스크 보틀입니다.' },
+        { check: () => has('부티크위스키', 'boutiqueywhisky', 'thatboutiquey') || /\btbwc\b/i.test(fixed) || fuzzyHasIbWord(ocrWords, 'boutiquey', 2), ko: '부티크 위스키 컴퍼니', en: 'That Boutique-y Whisky Company', desc: '위트 있는 일러스트 라벨과 500ml 소량 배치로 사랑받는 영국 독립병입사 TBWC의 한정판입니다.' },
+        { check: () => has('인프리퀀트플라이어', 'infrequentflyers', 'alistairwalker'), ko: '인프리퀀트 플라이어', en: 'Alistair Walker / Infrequent Flyers', desc: '알리스테어 워커(Alistair Walker)가 선보이는 싱글캐스크 독립병입 시리즈 인프리퀀트 플라이어입니다.' },
+        { check: () => has('클랙스턴', 'claxtons') || fuzzyHasIbWord(ocrWords, 'claxtons', 1), ko: '클랙스턴스', en: "Claxton's", desc: '영국 요크셔의 가족 경영 독립병입사 클랙스턴스(Claxton\'s)가 엄선한 싱글캐스크 보틀입니다.' },
+        { check: () => has('위스키스펀지', 'whiskysponge', 'decadentdrinks'), ko: '위스키 스펀지', en: 'Whisky Sponge / Decadent Drinks', desc: '풍자적 아트워크와 탁월한 원액 셀렉션으로 세계적 인기를 끄는 데카던트 드링크스(Whisky Sponge)의 병입작입니다.' },
+        { check: () => has('restbethankful'), ko: '레스트 앤 비 땡크풀', en: 'Rest & Be Thankful', desc: '희귀 아일라·스페이사이드 원액을 논칠필터드 캐스크 스트렝스로 담아내는 독립병입사 Rest & Be Thankful의 보틀입니다.' },
+        { check: () => has('singlecasknation'), ko: '싱글 캐스크 네이션', en: 'Single Cask Nation', desc: '글로벌 위스키 애호가 커뮤니티에서 출발한 독립병입사 싱글 캐스크 네이션의 한정 병입작입니다.' },
+        { check: () => has('whiskybase', 'archives'), ko: '아카이브스 (위스키베이스)', en: 'Archives / Whiskybase', desc: '네덜란드 Whiskybase가 운영하는 컬트 독립병입 레이블 아카이브스(Archives)의 희귀 싱글캐스크입니다.' },
+        { check: () => has('shinanoya', '신아노야') || fuzzyHasIbWord(ocrWords, 'shinanoya', 2), ko: '시나노야', en: 'Shinanoya Private Bottling', desc: '일본 도쿄의 명문 주류 셀렉트샵 시나노야(Shinanoya)가 직접 고른 프라이빗 싱글캐스크 보틀입니다.' },
+        { check: () => has('chorlton') || fuzzyHasIbWord(ocrWords, 'chorlton', 1), ko: '촐튼 위스키', en: 'Chorlton Whisky', desc: '맨체스터의 장인 독립병입사 촐튼 위스키(Chorlton Whisky)의 소량 한정 싱글캐스크입니다.' },
+        { check: () => has('scotchuniverse'), ko: '스카치 유니버스', en: 'Scotch Universe', desc: '증류소명을 천문 좌표 코드로 표기하는 독일의 인기 독립병입사 스카치 유니버스의 보틀입니다.' },
+        { check: () => has('maltbarn'), ko: '몰트반', en: 'Maltbarn', desc: '독일의 마니아층이 열광하는 초소량 독립병입사 몰트반(Maltbarn)의 싱글캐스크입니다.' },
+        { check: () => has('dailydram'), ko: '데일리 드램', en: 'The Nectar / Daily Dram', desc: '벨기에 The Nectar가 선보이는 유럽 대표 독립병입 시리즈 데일리 드램(Daily Dram)입니다.' },
+        { check: () => has('wudramclan'), ko: '우 드램 클랜', en: 'Wu Dram Clan', desc: '유럽·아시아 컬렉터들이 주목하는 독일 독립병입사 우 드램 클랜(Wu Dram Clan)의 한정 보틀입니다.' },
+        { check: () => has('hartbrothers'), ko: '하트 브라더스', en: 'Hart Brothers', desc: '스코틀랜드 글래스고의 전통 독립병입사 하트 브라더스(Hart Brothers)의 Finest Collection 보틀입니다.' },
+        { check: () => has('gleannmor'), ko: '글렌 모르', en: 'Gleann Mór', desc: '에든버러의 독립병입사 글렌 모르(Rare Find 시리즈)가 선별한 싱글캐스크 위스키입니다.' }
+      ];
+      for (const b of extendedIbBottlers) {
+        if (b.check()) {
+          return buildDynamicIbItem(b.ko, b.en, fixed, b.desc);
+        }
+      }
+
+      // 병입사 로고가 필기체·그림이라 못 읽었더라도, 명시적 IB 구조(Distilled at / Single Cask / Cask No. / Bottled for 등) + 증류소명이 확인되면 독립병입 카드 생성
+      if (hasIbStructuralCue(fixed) && info.distillery) {
+        return buildDynamicIbItem(
+          '독립병입 IB',
+          'Independent Single Cask Bottling',
+          fixed,
+          '라벨의 싱글캐스크·캐스크 번호·병입 표기를 기반으로 판독한 독립병입(IB) 또는 프라이빗 캐스크 보틀입니다.'
+        );
+      }
+
       return null;
     }
 
     function normalizeOcrLiquorText(rawText) {
       return String(rawText || '')
+        // 자간이 넓은 장식 서체/독립병입 헤더 복원 (예: "S I G N A T O R Y" -> "SIGNATORY")
+        .replace(/(?<![A-Za-z])(?:[A-Za-z] ){3,}[A-Za-z](?![A-Za-z])/g, m => m.replace(/ /g, ''))
         // 영문 OCR 잦은 자모/숫자 오인식 보정 (일반 + 독립병입 장식 폰트 포함)
         .replace(/clvnelish|ciynelish|clynellsh|clynelsh/gi, 'clynelish')
         .replace(/signatorv|signat0ry|signatry|s1gnatory|5ignatory|sicnatory|signatdry/gi, 'signatory')
+        .replace(/symingt0n|sym1ngton/gi, 'symington')
         .replace(/macpha1l|macphai1|macphall|macpiiail/gi, 'macphail')
+        .replace(/conno1sseurs|conn0isseurs/gi, 'connoisseurs')
         .replace(/càrn\s*mòr|carn\s*m[o0ò]r|carm\s*mor/gi, 'carn mor')
         .replace(/cadenheao|cadennead|cadenh3ad/gi, 'cadenhead')
         .replace(/blackadoer|b1ackadder/gi, 'blackadder')
@@ -4157,8 +4436,33 @@
         .replace(/duncan\s*tayl0r/gi, 'duncan taylor')
         .replace(/hunter\s*la1ng/gi, 'hunter laing')
         .replace(/douglas\s*la1ng/gi, 'douglas laing')
+        .replace(/particu1ar|part1cular/gi, 'particular')
+        .replace(/un-?chi11filtered/gi, 'unchillfiltered')
         .replace(/berry\s*br0s/gi, 'berry bros')
+        .replace(/rattrav|rattr4y/gi, 'rattray')
+        .replace(/bout1quey|b0utiquey/gi, 'boutiquey')
+        .replace(/murrav/gi, 'murray')
+        .replace(/mcdav1d/gi, 'mcdavid')
+        .replace(/compa5s/gi, 'compass')
         .replace(/disti11ery|distiilery/gi, 'distillery')
+        .replace(/1inkwood|linkw00d/gi, 'linkwood')
+        .replace(/bunnahabha1n/gi, 'bunnahabhain')
+        .replace(/ca0l\s*ila|cao1\s*ila|caol\s*i1a|caol\s*1la/gi, 'caol ila')
+        .replace(/laphroa1g|1aphroaig/gi, 'laphroaig')
+        .replace(/lagavu1in|1agavulin/gi, 'lagavulin')
+        .replace(/spr1ngbank/gi, 'springbank')
+        .replace(/m0rtlach|mort1ach/gi, 'mortlach')
+        .replace(/ardm0re/gi, 'ardmore')
+        .replace(/blair\s*ath0l/gi, 'blair athol')
+        .replace(/craigellach1e/gi, 'craigellachie')
+        .replace(/dailua1ne/gi, 'dailuaine')
+        .replace(/edrad0ur/gi, 'edradour')
+        .replace(/deanst0n/gi, 'deanston')
+        .replace(/glenburg1e/gi, 'glenburgie')
+        .replace(/glenr0thes/gi, 'glenrothes')
+        .replace(/longm0rn/gi, 'longmorn')
+        .replace(/kilch0man/gi, 'kilchoman')
+        .replace(/ki1kerran/gi, 'kilkerran')
         .replace(/maca11an|macai1an|maca1lan|macaIIan/gi, 'macallan')
         .replace(/ba1venie|balven1e|baIvenie/gi, 'balvenie')
         .replace(/g1enfiddich|glenf1ddich|glenfidd1ch/gi, 'glenfiddich')
@@ -4607,14 +4911,14 @@
       new Promise(resolve => setTimeout(() => resolve(fallback), ms))
     ]);
 
-    // 🧠 Tesseract.js v5 워커 재사용 풀 (매 패스마다 워커 재생성/모델 재다운로드 방지)
+    // 🧠 Tesseract.js v5 워커 재사용 풀 (매 패스마다 워커 재생성/모델 재다운로드 방지 + 패스별 PSM 동적 설정)
     const _ocrWorkerCache = {};
     async function getOcrWorker(lang) {
       if (_ocrWorkerCache[lang]) return _ocrWorkerCache[lang];
       const workerPromise = (async () => {
         const worker = await Tesseract.createWorker(lang);
         await worker.setParameters({
-          tessedit_pageseg_mode: '11',
+          tessedit_pageseg_mode: '6',
           preserve_interword_spaces: '1'
         });
         return worker;
@@ -4639,7 +4943,7 @@
       }
     }
 
-    async function runOcrPassWithTimeout(src, lang, timeoutMs) {
+    async function runOcrPassWithTimeout(src, lang, timeoutMs, psm = '6') {
       let timerId = null;
       try {
         const worker = await waitWithTimeout(getOcrWorker(lang), timeoutMs, null);
@@ -4647,6 +4951,10 @@
           void resetOcrWorker(lang);
           return '';
         }
+        await worker.setParameters({
+          tessedit_pageseg_mode: String(psm || '6'),
+          preserve_interword_spaces: '1'
+        });
         const result = await Promise.race([
           worker.recognize(src),
           new Promise(resolve => {
@@ -4825,10 +5133,11 @@
     function matchBestLiquorFromOcr(rawText) {
       if (!rawText || rawText.trim().length < 2) return null;
       const cleaned = normalizeOcrLiquorText(rawText);
-      // 1. 명시적 독립병입사명 또는 IB 공식 시리즈명이 확인된 경우에만 IB로 판정
+      // 1. 명시적 독립병입사명·IB 전용 시리즈·IB 라벨 구조가 확인된 경우 즉시 IB로 확정
+      // (matchIndependentBottling 내부에서 이미 hasExplicitIbBottler를 엄격 검증하므로 별도 재거부하지 않음)
       if (hasExplicitIbBottler(cleaned)) {
         const ibCandidate = matchIndependentBottling(cleaned);
-        if (ibCandidate && hasReliableOcrEvidence(cleaned, ibCandidate)) return ibCandidate;
+        if (ibCandidate) return ibCandidate;
       }
       // 2. 그 외 모든 경우는 일반(오피셜) 주류를 우선 판정
       const domesticCandidate = matchDomesticLabel(cleaned);
@@ -4948,7 +5257,7 @@
         }
       }
 
-      // 3. 🔍 고성능 온디바이스 라벨 텍스트 비전 인식 엔진 (비율보존 다중전처리 + 워커 재사용 OCR)
+      // 3. 🔍 고성능 온디바이스 라벨 텍스트 비전 인식 엔진 (비율보존 다중전처리 + 패스별 PSM 최적화 OCR)
       let detectedText = '';
       let matchedByLabel = null;
       try {
@@ -4957,29 +5266,32 @@
         await waitWithTimeout(new Promise(r => { testImg.onload = r; testImg.onerror = r; }), 4000);
         if (!testImg.width || !testImg.height || !isCurrentAnalysis()) throw new Error('image-load-timeout');
 
-        // 비율을 100% 보존한 7종 정밀 전처리 패스 (상단 IB 병입사 헤더 전용 패스 포함 · 매치 즉시 조기 종료)
+        // 비율을 100% 보존한 8종 정밀 전처리 패스
+        // 1~2패스는 초경량 영문 전용(eng, PSM 6/3)으로 한글 오인식 없이 독립병입/위스키 세리프 서체를 고속 판독
         const ocrInputs = [];
         try {
           const isZoomed = Boolean(window._lensZoomEnabled);
           const cropOpts = isZoomed
-            ? { rx: 0.04, ry: 0.04, rw: 0.92, rh: 0.92 }
-            : { rx: 0.12, ry: 0.10, rw: 0.76, rh: 0.78 };
-          const enhancedFront = buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1400, mode: 'contrast' });
+            ? { rx: 0.03, ry: 0.03, rw: 0.94, rh: 0.94 }
+            : { rx: 0.08, ry: 0.05, rw: 0.84, rh: 0.86 };
+          const enhancedFront = buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1450, mode: 'contrast' });
           window._lastEnhancedLabelUrl = enhancedFront;
           if (window._lensShowEnhanced && typeof updateLensPreviewDisplay === 'function') {
             updateLensPreviewDisplay();
           }
-          ocrInputs.push({ src: enhancedFront, lang: 'eng+kor', label: '전면라벨 고대비·선명화' });
+          ocrInputs.push({ src: enhancedFront, lang: 'eng', psm: '6', label: '전면라벨 영문·선명화' });
           // 독립병입(IB) 라벨은 상단 헤더에 병입사명이 작게 인쇄되는 경우가 많아 상단·중앙 고배율 패스 배치
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.10, ry: 0.04, rw: 0.80, rh: 0.56, maxDim: 1450, mode: 'otsu' }), lang: 'eng', label: '상단헤더·영문 정밀' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0, ry: 0, rw: 1, rh: 1, maxDim: 1450, mode: 'raw' }), lang: 'eng+kor', label: '원본 전체' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1350, mode: 'invert' }), lang: 'eng+kor', label: '어두운라벨 반전' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1350, mode: 'otsu' }), lang: 'eng', label: '자동 이진화' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.10, ry: 0.08, rw: 0.80, rh: 0.84, maxDim: 1250, rotateDeg: -90, mode: 'contrast' }), lang: 'eng+kor', label: '세로라벨 회전' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1250, mode: 'gold' }), lang: 'eng+kor', label: '금박/색상 분리' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.06, ry: 0.02, rw: 0.88, rh: 0.58, maxDim: 1500, mode: 'contrast' }), lang: 'eng', psm: '3', label: '상단헤더·독립병입 정밀' });
+          ocrInputs.push({ src: enhancedFront, lang: 'eng+kor', psm: '6', label: '전면라벨 한글·영문' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1350, mode: 'invert' }), lang: 'eng', psm: '11', label: '어두운라벨 반전' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0, ry: 0, rw: 1, rh: 1, maxDim: 1450, mode: 'raw' }), lang: 'eng+kor', psm: '3', label: '원본 전체' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1400, mode: 'otsu' }), lang: 'eng', psm: '6', label: '자동 이진화' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.08, ry: 0.06, rw: 0.84, rh: 0.88, maxDim: 1250, rotateDeg: -90, mode: 'contrast' }), lang: 'eng+kor', psm: '6', label: '세로라벨 회전' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1250, mode: 'gold' }), lang: 'eng+kor', psm: '6', label: '금박/색상 분리' });
         } catch (prepErr) {
           console.warn("OCR Preprocess note:", prepErr);
-          ocrInputs.push({ src: compressedImg, lang: 'eng+kor', label: '원본' });
+          ocrInputs.push({ src: compressedImg, lang: 'eng', psm: '6', label: '원본 영문' });
+          ocrInputs.push({ src: compressedImg, lang: 'eng+kor', psm: '6', label: '원본 한글·영문' });
         }
 
         const ocrResults = [];
@@ -4995,7 +5307,11 @@
                 ocrResults.push(nativeText);
                 detectedText = nativeText;
                 console.log("Native TextDetector Recognized:", nativeText);
-                matchedByLabel = matchBestLiquorFromOcr(detectedText);
+                const nativeIbCueWithoutBottler = /(single\s*cask|cask\s*(?:no|#|number)|bottled\s*(?:by|for)|distilled\s*at|unchillfiltered|cask\s*strength|independent\s*bottl)/i.test(nativeText)
+                  && !hasExplicitIbBottler(nativeText);
+                if (!nativeIbCueWithoutBottler) {
+                  matchedByLabel = matchBestLiquorFromOcr(detectedText);
+                }
               }
             }
           } catch (tdErr) {
@@ -5005,25 +5321,24 @@
 
         // [방법 B] 재사용 Tesseract.js v5 워커로 패스별 정밀 판독 + 신뢰 매치 즉시 조기 종료
         if (!matchedByLabel && typeof Tesseract !== 'undefined') {
-          let isFirstPass = true;
           for (let idx = 0; idx < ocrInputs.length; idx++) {
             const input = ocrInputs[idx];
             if (!isCurrentAnalysis()) return;
+            const isColdLangLoad = !_ocrWorkerCache[input.lang];
             setWaitingProgress(
               `라벨 글자 정밀 판독 중... (${idx + 1}/${ocrInputs.length})`,
-              `${input.label} 분석 중 · 첫 실행 시 언어팩 로딩으로 수 초 걸릴 수 있습니다`
+              `${input.label} 분석 중${isColdLangLoad ? ' · 첫 실행 시 언어팩 로딩으로 수 초 걸릴 수 있습니다' : ''}`
             );
 
-            const passTimeout = isFirstPass ? 14000 : 7500;
-            isFirstPass = false;
+            const passTimeout = isColdLangLoad ? 15000 : 7500;
             let text = '';
             try {
-              text = await runOcrPassWithTimeout(input.src, input.lang, passTimeout);
+              text = await runOcrPassWithTimeout(input.src, input.lang, passTimeout, input.psm || '6');
             } catch (tessErr) {
               console.warn(`Tesseract ${input.label} note:`, tessErr);
               if (input.lang !== 'eng') {
                 try {
-                  text = await runOcrPassWithTimeout(input.src, 'eng', 7000);
+                  text = await runOcrPassWithTimeout(input.src, 'eng', 7000, input.psm || '6');
                 } catch (fallbackErr) {
                   console.warn(`Tesseract ${input.label} English fallback note:`, fallbackErr);
                 }
@@ -5042,7 +5357,7 @@
               if (candidate) {
                 // 첫 패스에 독립병입 전용 포장 문구(Single Cask / Cask No / Bottled By / Distilled At 등)가
                 // 함께 읽혔는데 아직 병입사 헤더가 안 잡힌 경우에만 상단헤더 패스(idx=1)를 1회 더 확인한다.
-                const hasIbPackagingCue = /(single\s*cask|cask\s*(?:no|#|number)|bottled\s*by|distilled\s*at|unchillfiltered|cask\s*strength\s*collection|independent\s*bottl)/i.test(detectedText);
+                const hasIbPackagingCue = /(single\s*cask|cask\s*(?:no|#|number)|bottled\s*(?:by|for)|distilled\s*at|unchillfiltered|cask\s*strength\s*collection|independent\s*bottl)/i.test(detectedText);
                 if (hasIbPackagingCue && !hasExplicitIbBottler(detectedText) && idx === 0) {
                   matchedByLabel = candidate;
                   continue;
