@@ -1475,19 +1475,42 @@
           술병 라벨을 촬영하거나 사진을 선택하면 도수, 마트·식당 실시간 시세, 단맛·산미·바디감 맛 프로파일, 추천 안주를 즉시 분석합니다.
         </p>
 
-        <!-- 카메라 뷰포트 & 미리보기 -->
-        <div style="position: relative; width: 100%; aspect-ratio: 4/3; background: #000; border-radius: 16px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.3); display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="document.getElementById('lensNativeCamera').click()">
-          <img id="lensPreviewImg" style="display: none; width: 100%; height: 100%; object-fit: cover;" alt="촬영된 술" />
-          <div id="lensGuideBox" style="position: absolute; width: 80%; height: 75%; border: 2px dashed rgba(56,189,248,0.6); border-radius: 12px; pointer-events: none;"></div>
+        <!-- 카메라 뷰포트 & 고선명 라벨 미리보기 -->
+        <div id="lensViewportBox" style="position: relative; width: 100%; min-height: 290px; max-height: 440px; background: radial-gradient(circle at center, #141a26 0%, #090c12 100%); border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(56, 189, 248, 0.38); display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="if (!window._lensOriginalDataUrl) document.getElementById('lensNativeCamera').click()">
+          <img id="lensPreviewImg" style="display: none; width: 100%; max-height: 440px; object-fit: contain; background: #090c12; transition: transform 0.2s ease;" alt="촬영된 술 라벨" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500&auto=format&fit=crop&q=80';" />
+
+          <!-- 프리뷰 상태 뱃지 (원본 / AI 선명화 / 확대) -->
+          <div id="lensPreviewModeBadge" style="display: none; position: absolute; top: 10px; left: 10px; z-index: 12; background: rgba(9, 12, 18, 0.82); border: 1px solid rgba(56,189,248,0.45); color: #bae6fd; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(6px);">
+            📷 원본 라벨
+          </div>
+
+          <!-- 4코너 라벨 촬영 가이드 프레임 (사진 로딩 전 표시) -->
+          <div id="lensGuideBox" style="position: absolute; inset: 14px; pointer-events: none;">
+            <span style="position:absolute; top:0; left:0; width:24px; height:24px; border-top:3px solid #38bdf8; border-left:3px solid #38bdf8; border-top-left-radius:10px;"></span>
+            <span style="position:absolute; top:0; right:0; width:24px; height:24px; border-top:3px solid #38bdf8; border-right:3px solid #38bdf8; border-top-right-radius:10px;"></span>
+            <span style="position:absolute; bottom:0; left:0; width:24px; height:24px; border-bottom:3px solid #38bdf8; border-left:3px solid #38bdf8; border-bottom-left-radius:10px;"></span>
+            <span style="position:absolute; bottom:0; right:0; width:24px; height:24px; border-bottom:3px solid #38bdf8; border-right:3px solid #38bdf8; border-bottom-right-radius:10px;"></span>
+          </div>
           
           <!-- 스캐닝 레이저 효과 -->
           <div id="lensLaser" style="display: none; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: #38bdf8; box-shadow: 0 0 15px #38bdf8; z-index: 10; animation: lensScan 1.2s infinite alternate;"></div>
 
-          <div id="lensPlaceholder" style="text-align: center; color: #94a3b8; padding: 16px;">
+          <div id="lensPlaceholder" style="text-align: center; color: #94a3b8; padding: 24px 16px;">
             <i data-lucide="camera" style="width: 44px; height: 44px; margin-bottom: 8px; color: #38bdf8;"></i>
-            <div style="font-size: 14px; font-weight: 700; color: #fff;">여기를 터치하여 술을 촬영하세요</div>
-            <div style="font-size: 11px; color: #64748b; margin-top: 4px;">사락, 전통주, 위스키, 사케, 와인 모든 주류 자동 인식</div>
+            <div style="font-size: 14.5px; font-weight: 800; color: #fff;">여기를 터치하여 술병 라벨을 촬영하세요</div>
+            <div style="font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
+              💡 라벨 글자가 화면 중앙에 크게 들어오게 찍으면 인식률이 높아집니다<br/>
+              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 198종+ 정밀 분석</span>
+            </div>
           </div>
+        </div>
+
+        <!-- 🛠️ 라벨 이미지 보정 & 재인식 컨트롤 바 (사진 촬영/업로드 시 자동 표시) -->
+        <div id="lensImageToolbar" style="display: none; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px;">
+          <button type="button" id="btnLensRotate" onclick="rotateLensPhoto()" style="background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #e0f2fe; padding: 8px 4px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">🔄 90° 회전</button>
+          <button type="button" id="btnLensZoom" onclick="toggleLensLabelZoom()" style="background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #e0f2fe; padding: 8px 4px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">🔍 라벨 확대</button>
+          <button type="button" id="btnLensEnhanceView" onclick="toggleLensEnhancedView()" style="background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.4); color: #f3e8ff; padding: 8px 4px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">✨ 선명화 보기</button>
+          <button type="button" onclick="document.getElementById('lensNativeCamera').click()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #cbd5e1; padding: 8px 4px; border-radius: 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;">📸 다시 찍기</button>
         </div>
 
         <style>
@@ -3554,6 +3577,7 @@
       if (q.includes('보모어') || q.includes('bowmore')) return allDB.bowmore_12;
       if (q.includes('글렌모란지') || q.includes('glenmorangie')) return allDB.glenmorangie_original;
       if (q.includes('몽키숄더') || q.includes('monkeyshoulder')) return allDB.monkey_shoulder;
+      if (q.includes('레어브리드') || q.includes('rarebreed')) return allDB.wild_turkey_rare_breed;
       if (q.includes('와일드터키') || q.includes('wildturkey') || q.includes('와턱')) return allDB.wild_turkey_101;
       if (q.includes('메이커스마크') || q.includes('makersmark') || q.includes('빨간왁스')) return allDB.makers_mark;
       if (q.includes('버팔로트레이스') || q.includes('buffalotrace')) return allDB.buffalo_trace;
@@ -3573,7 +3597,7 @@
       if (q.includes('달모어') || q.includes('dalmore') || q.includes('킹스맨')) return allDB.the_dalmore_12;
       if (q.includes('오반') || q.includes('oban')) return allDB.oban_14;
       if (q.includes('글렌리벳') || q.includes('glenlivet')) return allDB.the_glenlivet_12;
-      if (q.includes('글렌파클라스') || q.includes('glenfarclas') || q.includes('파클')) return allDB.glenfarclas_105;
+      if (q.includes('글렌파클라스') || q.includes('glenfarclas') || q.includes('파클라스')) return allDB.glenfarclas_105;
       if (q.includes('아란') || q.includes('arran')) return allDB.arran_10;
       if (q.includes('러셀') || q.includes('russell')) return allDB.russells_reserve_single_barrel;
       if (q.includes('쿠보타만쥬') || q.includes('만쥬사케') || q.includes('쿠보타만주')) return allDB.kubota_manju;
@@ -3591,7 +3615,7 @@
       if (q.includes('켈리') || q.includes('kelly')) return allDB.kelly_lager;
       if (q.includes('하이네켄') || q.includes('heineken')) return allDB.heineken_original;
       if (q.includes('아사히') || /\basahi/i.test(normalizedQuery) || q.includes('왕뚜껑') || q.includes('생맥주캔')) return allDB.asahi_superdry;
-      if (q.includes('블랑') || q.includes('1664') || q.includes('blanc')) return allDB.blanc1664;
+      if (q.includes('1664') || q.includes('kronenbourg') || q.includes('크로넨버그') || ((q.includes('블랑') || q.includes('blanc')) && !q.includes('sauvignon') && !q.includes('소비뇽') && !q.includes('cloudy') && !q.includes('클라우디') && !q.includes('pinot') && !q.includes('wine') && !q.includes('와인'))) return allDB.blanc1664;
       if (q.includes('기네스') || q.includes('guinness')) return allDB.guinness_draught;
       if (q.includes('필스너') || q.includes('urquell') || q.includes('우르켈')) return allDB.pilsner_urquell;
       if (q.includes('듀벨') || q.includes('duvel')) return allDB.duvel;
@@ -3644,7 +3668,9 @@
       if (q.includes('조니워커') || q.includes('johnnie')) {
         if (q.includes('블루') || q.includes('blue')) return allDB.johnnie_blue;
         if (q.includes('18') || q.includes('플래티넘')) return allDB.johnnie_walker_18;
+        if (q.includes('골드') || q.includes('gold')) return allDB.johnnie_walker_gold;
         if (q.includes('그린') || q.includes('green') || q.includes('15')) return allDB.johnnie_walker_green_15;
+        if (q.includes('레드') || q.includes('red')) return allDB.johnnie_walker_red;
         if (q.includes('블랙') || q.includes('black') || q.includes('12')) return allDB.johnnie_walker_black;
         return allDB.johnnie_walker_black;
       }
@@ -3654,6 +3680,7 @@
         if (q.includes('30')) return allDB.ballantines_30;
         if (q.includes('21')) return allDB.ballantines_21;
         if (q.includes('17')) return allDB.ballantines_17;
+        if (q.includes('파이니스트') || q.includes('finest')) return allDB.ballantines_finest;
         return allDB.ballantines_21;
       }
 
@@ -3677,6 +3704,23 @@
         return allDB.glenfiddich_12;
       }
 
+      // 8. 아드벡 / 시바스 리갈 / 닛카 프롬더배럴 / 1865 매칭
+      if (q.includes('아드벡') || q.includes('ardbeg')) {
+        if (q.includes('위비스티') || q.includes('weebeastie') || q.includes('5년') || q.includes('5year')) return allDB.ardbeg_wee_beastie;
+        if (q.includes('우가달') || q.includes('uigeadail')) return allDB.ardbeg_uigeadail;
+        return allDB.ardbeg_10;
+      }
+      if (q.includes('시바스') || q.includes('chivas')) {
+        if (q.includes('18') || q.includes('goldsignature')) return allDB.chivas_regal_18;
+        return allDB.chivas_regal_12;
+      }
+      if (q.includes('프롬더배럴') || q.includes('fromthebarrel')) {
+        return allDB.nikka_from_the_barrel;
+      }
+      if (/\b1865\b/.test(normalizedQuery) && (q.includes('1865') || q.includes('sanpedro') || q.includes('와인') || q.includes('cabernet') || q.includes('selected'))) {
+        return allDB.wine_1865_cabernet;
+      }
+
       if (q.includes('가쿠빈') || (q.includes('산토리') && (q.includes('하이볼') || q.includes('각병')))) {
         return allDB.suntory_kakubin;
       }
@@ -3684,6 +3728,7 @@
         return allDB.kimchangsoo_whisky_cs;
       }
       if (q.includes('카발란') || q.includes('kavalan')) {
+        if (q.includes('클래식') || q.includes('classic')) return allDB.kavalan_classic;
         return allDB.kavalan_solist;
       }
       if (q.includes('베스트블레테렌') || q.includes('westvleteren') || q.includes('웨스트블레테렌') || q.includes('베블')) {
@@ -3711,6 +3756,7 @@
         return allDB.juyondai;
       }
       if (q.includes('닷사이') || q.includes('dassai') || q.includes('獺祭')) {
+        if (q.includes('45')) return allDB.dassai_45;
         return allDB.dassai23;
       }
       if (q.includes('돔페리뇽') || q.includes('domperignon') || q.includes('돔페리농')) {
@@ -3815,6 +3861,7 @@
 
     function isNonBrandToken(token) {
       if (!token) return true;
+      if (token === '1865' || token === '1664') return false;
       if (GENERIC_LIQUOR_TOKENS.has(token)) return true;
       if (/^\d+(?:ml|cl|dl|l|oz|vol|abv|yo|yr|yrs|years|year|년|도|병|캔)?$/.test(token)) return true;
       return false;
@@ -4282,13 +4329,15 @@
         }
       }
 
-      // 🖼️ 고화질 실물 병 사진 동기화
+      // 🖼️ 고화질 실물 병 사진 동기화 (사용자가 직접 촬영한 사진이 없을 때만 대표 보틀 이미지 표시)
       const previewImg = document.getElementById('lensPreviewImg');
       const placeholder = document.getElementById('lensPlaceholder');
-      if (item.imageUrl && previewImg && (!previewImg.src || previewImg.src.startsWith('data:') === false)) {
+      const guideBox = document.getElementById('lensGuideBox');
+      if (item.imageUrl && previewImg && !window._lensOriginalDataUrl) {
         previewImg.src = item.imageUrl;
         previewImg.style.display = 'block';
         if (placeholder) placeholder.style.display = 'none';
+        if (guideBox) guideBox.style.display = 'none';
       }
 
       // 4단 가격 매트릭스 바인딩 (해외 현지가격 vs 국내 마트유통가 vs 면세/리셀가 vs 식당/바 시세)
@@ -4597,15 +4646,27 @@
         return canvas.toDataURL('image/png');
       }
 
-      // 그레이스케일 변환 + 히스토그램 기반 2%~98% 자동 명암 스트레칭
+      // 그레이스케일 변환 + 저조도(어두운 바/식당) 자동 감마 복원 + 2%~98% 명암 스트레칭
       const grays = new Uint8Array(pixelCount);
-      const hist = new Uint32Array(256);
+      let lumSum = 0;
       for (let i = 0, p = 0; i < d.length; i += 4, p++) {
         let g = Math.round(0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]);
         if (mode === 'invert') g = 255 - g;
         grays[p] = g;
-        hist[g]++;
+        lumSum += g;
       }
+
+      // 어두운 조명 사진(평균 밝기 < 105)이면 감마 리프트로 라벨 글자 밝기 자동 복원
+      const avgLum = lumSum / pixelCount;
+      if (avgLum < 105 && mode !== 'invert') {
+        const gamma = avgLum < 65 ? 0.58 : 0.72;
+        const lut = new Uint8Array(256);
+        for (let v = 0; v < 256; v++) lut[v] = Math.min(255, Math.round(Math.pow(v / 255, gamma) * 255));
+        for (let p = 0; p < pixelCount; p++) grays[p] = lut[grays[p]];
+      }
+
+      const hist = new Uint32Array(256);
+      for (let p = 0; p < pixelCount; p++) hist[grays[p]]++;
 
       let low = 0, high = 255, acc = 0;
       const lowCut = pixelCount * 0.02;
@@ -4622,19 +4683,36 @@
       const range = Math.max(20, high - low);
 
       for (let p = 0; p < pixelCount; p++) {
-        const stretched = Math.min(255, Math.max(0, Math.round(((grays[p] - low) * 255) / range)));
-        grays[p] = stretched;
+        grays[p] = Math.min(255, Math.max(0, Math.round(((grays[p] - low) * 255) / range)));
+      }
+
+      // 3x3 Unsharp Mask 선명화 필터 (약간 흐린 휴대폰 촬영 글자의 획/윤곽선 강조)
+      const sharpened = new Uint8Array(pixelCount);
+      sharpened.set(grays);
+      const amount = mode === 'otsu' ? 1.1 : 0.95;
+      for (let y = 1; y < outH - 1; y++) {
+        const row = y * outW;
+        for (let x = 1; x < outW - 1; x++) {
+          const idx = row + x;
+          const blur = (
+            grays[idx - outW - 1] + grays[idx - outW] * 2 + grays[idx - outW + 1] +
+            grays[idx - 1] * 2 + grays[idx] * 4 + grays[idx + 1] * 2 +
+            grays[idx + outW - 1] + grays[idx + outW] * 2 + grays[idx + outW + 1]
+          ) >> 4;
+          const val = grays[idx] + Math.round((grays[idx] - blur) * amount);
+          sharpened[idx] = val < 0 ? 0 : (val > 255 ? 255 : val);
+        }
       }
 
       if (mode === 'otsu') {
-        const thresh = computeOtsuThreshold(grays);
+        const thresh = computeOtsuThreshold(sharpened);
         for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-          const v = grays[p] > thresh ? 255 : 0;
+          const v = sharpened[p] > thresh ? 255 : 0;
           d[i] = v; d[i + 1] = v; d[i + 2] = v;
         }
       } else {
         for (let i = 0, p = 0; i < d.length; i += 4, p++) {
-          const v = grays[p];
+          const v = sharpened[p];
           d[i] = v; d[i + 1] = v; d[i + 2] = v;
         }
       }
@@ -4652,6 +4730,10 @@
       if (domesticCandidate && hasReliableOcrEvidence(cleaned, domesticCandidate)) return domesticCandidate;
       const generalCandidate = matchLiquorKnowledge(cleaned);
       if (generalCandidate && hasReliableOcrEvidence(cleaned, generalCandidate)) return generalCandidate;
+      const scoredCandidates = findLiquorCandidates(cleaned, 1);
+      if (scoredCandidates.length > 0 && scoredCandidates[0].score >= 24 && hasReliableOcrEvidence(cleaned, scoredCandidates[0].item)) {
+        return scoredCandidates[0].item;
+      }
       return null;
     }
 
@@ -4773,12 +4855,21 @@
         // 비율을 100% 보존한 6종 정밀 전처리 패스 (실제로 모두 순차 실행되며 매치 즉시 조기 종료)
         const ocrInputs = [];
         try {
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.14, ry: 0.14, rw: 0.72, rh: 0.72, maxDim: 1350, mode: 'contrast' }), lang: 'eng+kor', label: '전면라벨 고대비' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0, ry: 0, rw: 1, rh: 1, maxDim: 1400, mode: 'raw' }), lang: 'eng+kor', label: '원본 전체' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.14, ry: 0.14, rw: 0.72, rh: 0.72, maxDim: 1300, mode: 'invert' }), lang: 'eng+kor', label: '어두운라벨 반전' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.16, ry: 0.16, rw: 0.68, rh: 0.68, maxDim: 1300, mode: 'otsu' }), lang: 'eng', label: '자동 이진화' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.12, ry: 0.10, rw: 0.76, rh: 0.80, maxDim: 1200, rotateDeg: -90, mode: 'contrast' }), lang: 'eng+kor', label: '세로라벨 회전' });
-          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.14, ry: 0.14, rw: 0.72, rh: 0.72, maxDim: 1200, mode: 'gold' }), lang: 'eng+kor', label: '금박/색상 분리' });
+          const isZoomed = Boolean(window._lensZoomEnabled);
+          const cropOpts = isZoomed
+            ? { rx: 0.04, ry: 0.04, rw: 0.92, rh: 0.92 }
+            : { rx: 0.14, ry: 0.14, rw: 0.72, rh: 0.72 };
+          const enhancedFront = buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1400, mode: 'contrast' });
+          window._lastEnhancedLabelUrl = enhancedFront;
+          if (window._lensShowEnhanced && typeof updateLensPreviewDisplay === 'function') {
+            updateLensPreviewDisplay();
+          }
+          ocrInputs.push({ src: enhancedFront, lang: 'eng+kor', label: '전면라벨 고대비·선명화' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0, ry: 0, rw: 1, rh: 1, maxDim: 1450, mode: 'raw' }), lang: 'eng+kor', label: '원본 전체' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1350, mode: 'invert' }), lang: 'eng+kor', label: '어두운라벨 반전' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1350, mode: 'otsu' }), lang: 'eng', label: '자동 이진화' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.10, ry: 0.08, rw: 0.80, rh: 0.84, maxDim: 1250, rotateDeg: -90, mode: 'contrast' }), lang: 'eng+kor', label: '세로라벨 회전' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1250, mode: 'gold' }), lang: 'eng+kor', label: '금박/색상 분리' });
         } catch (prepErr) {
           console.warn("OCR Preprocess note:", prepErr);
           ocrInputs.push({ src: compressedImg, lang: 'eng+kor', label: '원본' });
@@ -4951,15 +5042,158 @@
     const lensGalleryFile = document.getElementById('lensGalleryFile');
     const lensPreviewImg = document.getElementById('lensPreviewImg');
     const lensPlaceholder = document.getElementById('lensPlaceholder');
+    const lensGuideBox = document.getElementById('lensGuideBox');
+    const lensImageToolbar = document.getElementById('lensImageToolbar');
+    const lensPreviewModeBadge = document.getElementById('lensPreviewModeBadge');
     let _lastPreviewObjectUrl = null;
+    window._lensOriginalDataUrl = null;
+    window._lensActiveDataUrl = null;
+    window._lensCurrentFileName = 'camera_shot.jpg';
+    window._lensRotationDeg = 0;
+    window._lensZoomEnabled = false;
+    window._lensShowEnhanced = false;
+    window._lastEnhancedLabelUrl = null;
+
+    function updateLensPreviewDisplay() {
+      if (!lensPreviewImg) return;
+      const zoomBtn = document.getElementById('btnLensZoom');
+      const enhBtn = document.getElementById('btnLensEnhanceView');
+
+      if (window._lensShowEnhanced && window._lastEnhancedLabelUrl) {
+        lensPreviewImg.src = window._lastEnhancedLabelUrl;
+        if (lensPreviewModeBadge) {
+          lensPreviewModeBadge.style.display = 'inline-block';
+          lensPreviewModeBadge.textContent = '✨ AI 선명화 보정 라벨';
+        }
+        if (enhBtn) enhBtn.textContent = '📷 원본 보기';
+      } else if (window._lensActiveDataUrl) {
+        lensPreviewImg.src = window._lensActiveDataUrl;
+        if (lensPreviewModeBadge) {
+          lensPreviewModeBadge.style.display = 'inline-block';
+          const rotLabel = window._lensRotationDeg ? ` · ${window._lensRotationDeg}°` : '';
+          lensPreviewModeBadge.textContent = window._lensZoomEnabled
+            ? `🔍 중앙 라벨 확대${rotLabel}`
+            : `📷 촬영 라벨${rotLabel}`;
+        }
+        if (enhBtn) enhBtn.textContent = '✨ 선명화 보기';
+      }
+
+      if (zoomBtn) {
+        zoomBtn.textContent = window._lensZoomEnabled ? '🔭 전체 보기' : '🔍 라벨 확대';
+        zoomBtn.style.background = window._lensZoomEnabled ? 'rgba(56,189,248,0.32)' : 'rgba(56,189,248,0.12)';
+      }
+      if (enhBtn) {
+        enhBtn.style.background = window._lensShowEnhanced ? 'rgba(168,85,247,0.35)' : 'rgba(168,85,247,0.15)';
+      }
+    }
+
+    async function renderTransformedLensImage(srcDataUrl, rotateDeg = 0, zoomCenter = false) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const rad = (rotateDeg * Math.PI) / 180;
+            const isQuarter = Math.abs(rotateDeg) % 180 === 90;
+            const rw = isQuarter ? img.height : img.width;
+            const rh = isQuarter ? img.width : img.height;
+
+            // 1. 회전 적용
+            const rotCanvas = document.createElement('canvas');
+            rotCanvas.width = rw;
+            rotCanvas.height = rh;
+            const rctx = rotCanvas.getContext('2d');
+            rctx.translate(rw / 2, rh / 2);
+            if (rotateDeg) rctx.rotate(rad);
+            rctx.drawImage(img, -img.width / 2, -img.height / 2);
+
+            // 2. 중앙 라벨 확대 크롭(zoomCenter=true 시 중앙 58%×58%를 1600px로 선명 확대)
+            let sx = 0, sy = 0, sw = rw, sh = rh;
+            if (zoomCenter) {
+              sw = Math.round(rw * 0.58);
+              sh = Math.round(rh * 0.58);
+              sx = Math.round((rw - sw) / 2);
+              sy = Math.round((rh - sh) / 2);
+            }
+            const maxDim = 1600;
+            const scale = Math.min(maxDim / Math.max(sw, sh), 2.2);
+            const outW = Math.max(1, Math.round(sw * scale));
+            const outH = Math.max(1, Math.round(sh * scale));
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = outW;
+            outCanvas.height = outH;
+            const octx = outCanvas.getContext('2d');
+            octx.imageSmoothingEnabled = true;
+            octx.imageSmoothingQuality = 'high';
+            octx.drawImage(rotCanvas, sx, sy, sw, sh, 0, 0, outW, outH);
+            resolve(outCanvas.toDataURL('image/jpeg', 0.92));
+          } catch (e) {
+            resolve(srcDataUrl);
+          }
+        };
+        img.onerror = () => resolve(srcDataUrl);
+        img.src = srcDataUrl;
+      });
+    }
+
+    async function applyLensTransformAndReanalyze(toastMsg) {
+      if (!window._lensOriginalDataUrl) return;
+      if (toastMsg) showToast(toastMsg);
+      const transformed = await renderTransformedLensImage(
+        window._lensOriginalDataUrl,
+        window._lensRotationDeg,
+        window._lensZoomEnabled
+      );
+      window._lensActiveDataUrl = transformed;
+      window._lastEnhancedLabelUrl = null;
+      updateLensPreviewDisplay();
+      void analyzePhotoContent(transformed, window._lensCurrentFileName || 'camera_shot.jpg').catch(err => {
+        console.warn('Re-analysis recovered:', err);
+        showToast('⚠️ 재분석 중 오류가 발생했습니다.');
+      });
+    }
+
+    window.rotateLensPhoto = function() {
+      if (!window._lensOriginalDataUrl) return;
+      window._lensRotationDeg = (window._lensRotationDeg + 90) % 360;
+      window._lensShowEnhanced = false;
+      void applyLensTransformAndReanalyze(`🔄 ${window._lensRotationDeg}° 회전 후 라벨을 다시 판독합니다...`);
+    };
+
+    window.toggleLensLabelZoom = function() {
+      if (!window._lensOriginalDataUrl) return;
+      window._lensZoomEnabled = !window._lensZoomEnabled;
+      window._lensShowEnhanced = false;
+      void applyLensTransformAndReanalyze(
+        window._lensZoomEnabled
+          ? '🔍 중앙 라벨 영역을 확대해 정밀 재분석합니다...'
+          : '🔭 전체 사진 기준으로 다시 분석합니다...'
+      );
+    };
+
+    window.toggleLensEnhancedView = function() {
+      if (!window._lensOriginalDataUrl) return;
+      if (!window._lastEnhancedLabelUrl) {
+        showToast('⏳ 선명화 보정 이미지를 생성 중입니다. 잠시 후 다시 눌러주세요.');
+        return;
+      }
+      window._lensShowEnhanced = !window._lensShowEnhanced;
+      updateLensPreviewDisplay();
+      showToast(window._lensShowEnhanced ? '✨ AI 고대비·선명화 보정 라벨을 표시합니다.' : '📷 원본 라벨 사진으로 돌아왔습니다.');
+    };
 
     async function handleImageFile(file) {
       if (!file) return;
-      // 새 사진을 선택하면 진행 중인 OCR 결과는 폐기한다.
+      // 새 사진을 선택하면 진행 중인 OCR 결과 및 보정 상태를 초기화한다.
       activeAnalysisId++;
-      showToast("📸 사진 로딩 중... 잠시만 기다려주세요.");
+      window._lensRotationDeg = 0;
+      window._lensZoomEnabled = false;
+      window._lensShowEnhanced = false;
+      window._lastEnhancedLabelUrl = null;
+      window._lensCurrentFileName = file.name || 'camera_shot.jpg';
+      showToast("📸 라벨 사진 로딩 중... 잠시만 기다려주세요.");
       
-      // 1. 아이폰 카메라 촬영/앨범 사진 즉시 화면 표시 (이전 ObjectURL 해제)
+      // 1. 촬영/앨범 사진 즉시 표시 + 촬영 가이드 숨김 + 보정 툴바 활성화
       try {
         if (_lastPreviewObjectUrl) URL.revokeObjectURL(_lastPreviewObjectUrl);
         const previewUrl = URL.createObjectURL(file);
@@ -4967,6 +5201,12 @@
         lensPreviewImg.src = previewUrl;
         lensPreviewImg.style.display = 'block';
         if (lensPlaceholder) lensPlaceholder.style.display = 'none';
+        if (lensGuideBox) lensGuideBox.style.display = 'none';
+        if (lensImageToolbar) lensImageToolbar.style.display = 'grid';
+        if (lensPreviewModeBadge) {
+          lensPreviewModeBadge.style.display = 'inline-block';
+          lensPreviewModeBadge.textContent = '📷 촬영 라벨';
+        }
       } catch (e) {
         console.warn("ObjectURL note:", e);
       }
@@ -5001,20 +5241,22 @@
         }
       }
 
-      // 3. 만약 createImageBitmap이 지원되지 않거나 실패한 경우 FileReader로 전송
-      if (convertedDataUrl) {
-        void analyzePhotoContent(convertedDataUrl, file.name || 'camera_shot.jpg').catch(err => {
+      const startAnalysis = (dataUrl) => {
+        window._lensOriginalDataUrl = dataUrl;
+        window._lensActiveDataUrl = dataUrl;
+        updateLensPreviewDisplay();
+        void analyzePhotoContent(dataUrl, file.name || 'camera_shot.jpg').catch(err => {
           console.warn('Photo analysis recovered:', err);
           showToast('⚠️ 분석 중 오류가 발생했습니다. 사진을 다시 선택해 주세요.');
         });
+      };
+
+      // 3. 만약 createImageBitmap이 지원되지 않거나 실패한 경우 FileReader로 전송
+      if (convertedDataUrl) {
+        startAnalysis(convertedDataUrl);
       } else {
         const reader = new FileReader();
-        reader.onload = (e) => {
-          void analyzePhotoContent(e.target.result, file.name || 'camera_shot.jpg').catch(err => {
-            console.warn('Photo analysis recovered:', err);
-            showToast('⚠️ 분석 중 오류가 발생했습니다. 사진을 다시 선택해 주세요.');
-          });
-        };
+        reader.onload = (e) => startAnalysis(e.target.result);
         reader.onerror = () => {
           showToast("⚠️ 사진을 읽을 수 없습니다. 다시 시도해주세요.");
         };
