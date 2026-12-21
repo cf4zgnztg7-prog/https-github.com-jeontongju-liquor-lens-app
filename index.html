@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v58)</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v59)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -3485,7 +3485,7 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 구버전 캐시 정리 및 최신 버전(v58) 불러오는 중...');
+        showToast('🔄 구버전 캐시 정리 및 최신 버전(v59) 불러오는 중...');
         try {
           if ('caches' in window) {
             const cacheKeys = await caches.keys();
@@ -4034,7 +4034,7 @@
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v58)`;
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v59)`;
             if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 및 4단 시세 동기화 완료!`);
             return;
           }
@@ -4044,7 +4044,7 @@
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v58)`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v59)`;
       }
     };
 
@@ -5020,9 +5020,9 @@
         abv: info.abv || '52.0% ~ 60.0% Vol. (Cask Strength)',
         localPrice: '영국·유럽 현지 £65 ~ £180 (소량 캐스크 한정)',
         marketPrice: estPrice,
-        dutyOrResellPrice: '국내 위스키 전문 바틀샵·위스키바 한정 유통',
+        dutyOrResellPrice: `해외 옥션·전문몰 £75 ~ £220 (${estPrice} 상당)`,
         restaurantPrice: '위스키바 1잔(30ml) 22,000원 ~ 45,000원',
-        smartOrderPrice: '한정판 소량 병입 (바틀샵·스마트오더 수시 입고)',
+        smartOrderPrice: `${estPrice} (바틀샵·스마트오더 추정 시세)`,
         smartOrderShop: '데일리샷 · 키햐 · 전문 위스키 바틀샵',
         sweet: isSherry ? '4/5' : '2/5',
         sour: '2/5',
@@ -5504,19 +5504,22 @@
         };
       }
 
-      // 🛍️ 키햐 / 술장 실시간 스마트오더 픽업가 바인딩
+      const isKoreanLiquor = (item.origin === '대한민국' || (item.category && (item.category.includes('소주') || item.category.includes('탁주') || item.category.includes('막걸리') || item.category.includes('약주') || item.category.includes('청주') || item.category.includes('한국') || item.category.includes('보해') || item.category.includes('하이트진로') || item.category.includes('광주요') || item.category.includes('오비맥주'))));
+      const defaultCategoryPrice = isKoreanLiquor ? '18,000원 ~ 45,000원 (카테고리 평균 추정가)' : '75,000원 ~ 180,000원 (카테고리 평균 추정가)';
+      const fallbackPrice = item.marketPrice || item.smartOrderPrice || item.localPrice || item.retailPrice || item.dutyOrResellPrice || defaultCategoryPrice;
+
+      // 🛍️ 키햐 / 술장 실시간 스마트오더 픽업가 바인딩 (가격 미표시 절대 방지)
       const smartOrderEl = document.getElementById('lensSmartOrderPrice');
       const smartOrderBox = document.getElementById('lensSmartOrderBox');
       if (smartOrderEl && smartOrderBox) {
+         smartOrderBox.style.display = 'flex';
          if (item.smartOrderPrice) {
-           smartOrderBox.style.display = 'flex';
            smartOrderEl.innerText = officiallySourced ? item.smartOrderPrice : `참고 시세 ${item.smartOrderPrice}`;
          } else if (item.marketPrice) {
-           smartOrderBox.style.display = 'flex';
            smartOrderEl.innerText = `${officiallySourced ? '' : '참고 시세 '}${item.marketPrice.split('(')[0]} (키햐·술장·데일리샷 스마트오더 참고가)`;
-        } else {
-          smartOrderBox.style.display = 'none';
-        }
+         } else {
+           smartOrderEl.innerText = `${fallbackPrice} (스마트오더·바틀샵 참고 시세)`;
+         }
       }
 
       // 🖼️ 고화질 실물 병 사진 동기화 (사용자가 직접 촬영한 사진이 없을 때만 대표 보틀 이미지 표시)
@@ -5531,8 +5534,6 @@
       }
 
       // 4단 가격 매트릭스 바인딩 (해외 현지가격 vs 국내 마트유통가 vs 면세/리셀가 vs 식당/바 시세)
-      const isKoreanLiquor = (item.origin === '대한민국' || (item.category && (item.category.includes('소주') || item.category.includes('탁주') || item.category.includes('막걸리') || item.category.includes('약주') || item.category.includes('청주') || item.category.includes('한국') || item.category.includes('보해') || item.category.includes('하이트진로') || item.category.includes('광주요') || item.category.includes('오비맥주'))));
-
       const locLabel = document.getElementById('lensLocalPriceLabel');
       const dutyLabel = document.getElementById('lensDutyPriceLabel');
       if (locLabel) locLabel.innerText = isKoreanLiquor ? "🏭 양조장 공식 출고가:" : "🌍 해외 현지 정가:";
@@ -5540,22 +5541,22 @@
 
       const locEl = document.getElementById('lensLocalPrice');
        if (locEl) {
-         locEl.innerText = item.localPrice || (item.retailPrice ? `참고 출고가 ${item.retailPrice}` : '가격 정보 확인 필요');
+         locEl.innerText = item.localPrice || (item.retailPrice ? `참고 출고가 ${item.retailPrice}` : fallbackPrice);
       }
 
       const mktEl = document.getElementById('lensMarketPrice');
        if (mktEl) {
-         mktEl.innerText = item.marketPrice || item.retailPrice || '가격 정보 확인 필요';
+         mktEl.innerText = item.marketPrice || item.smartOrderPrice || item.retailPrice || fallbackPrice;
       }
 
       const dutyEl = document.getElementById('lensDutyOrResellPrice');
        if (dutyEl) {
-         dutyEl.innerText = item.dutyOrResellPrice || '면세·판매 가격 확인 필요';
+         dutyEl.innerText = item.dutyOrResellPrice || (isKoreanLiquor ? `${fallbackPrice} (온라인·스마트오더 참고)` : `${fallbackPrice} (해외직구·면세 참고가)`);
       }
 
       const restEl = document.getElementById('lensRestPrice');
        if (restEl) {
-         restEl.innerText = item.restaurantPrice || '식당·바 가격 확인 필요';
+         restEl.innerText = item.restaurantPrice || (isKoreanLiquor ? '전통주점·한식 다이닝 보틀 35,000원 ~ 75,000원' : '몰트바·다이닝 잔당 15,000원 ~ 35,000원');
       }
 
       document.getElementById('lensTrend').innerText = item.trend || '실시간 안정 유통';
