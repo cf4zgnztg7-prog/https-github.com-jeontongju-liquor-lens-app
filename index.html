@@ -1500,7 +1500,7 @@
             <div style="font-size: 14.5px; font-weight: 800; color: #fff;">여기를 터치하여 술병 라벨을 촬영하세요</div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
               💡 라벨 글자가 화면 중앙에 크게 들어오게 찍으면 인식률이 높아집니다<br/>
-              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 302종+ 정밀 분석</span>
+              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 314종+ 정밀 분석</span>
             </div>
           </div>
         </div>
@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v55)</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v56)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -3485,7 +3485,7 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 구버전 캐시 정리 및 최신 버전(v55) 불러오는 중...');
+        showToast('🔄 구버전 캐시 정리 및 최신 버전(v56) 불러오는 중...');
         try {
           if ('caches' in window) {
             const cacheKeys = await caches.keys();
@@ -4034,7 +4034,7 @@
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v55)`;
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v56)`;
             if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 및 4단 시세 동기화 완료!`);
             return;
           }
@@ -4044,7 +4044,7 @@
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v55)`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v56)`;
       }
     };
 
@@ -4131,24 +4131,30 @@
       if (q.includes('화요') || q.includes('hwayo')) return allDB.hwayo_25;
       if (q.includes('일품진로') || q.includes('ilpoom')) return allDB.ilpoom_jinro_25;
       if (q.includes('원소주') || q.includes('wonsoju') || q.includes('박재범')) return allDB.won_soju_original;
+      if ((q.includes('잭다니엘') || q.includes('jackdaniel')) && (q.includes('barrelproof') || q.includes('배럴프루프') || q.includes('singlebarrel') || q.includes('싱글배럴'))) return allDB.jack_daniels_sb_bp;
       if (q.includes('잭다니엘') || q.includes('jackdaniel') || q.includes('잭콕')) return allDB.jack_daniels_no7;
       if (q.includes('제임슨') || q.includes('jameson')) return allDB.jameson_standard;
       if (q.includes('짐빔') || q.includes('jimbeam')) return allDB.jim_beam_white;
       if (q.includes('조니워커블랙') || (q.includes('조니') && (q.includes('블랙') || q.includes('12')))) return allDB.johnnie_walker_black;
       if (q.includes('발렌타인17') || (q.includes('발렌타인') && q.includes('17'))) return allDB.ballantines_17;
       if (q.includes('글렌피딕12') || (q.includes('글렌피딕') && q.includes('12'))) return allDB.glenfiddich_12;
+      if ((q.includes('탈리스커') || q.includes('talisker')) && q.includes('18')) return allDB.talisker_18;
       if (q.includes('탈리스커') || q.includes('talisker')) return allDB.talisker_10;
       if (q.includes('복순도가') || q.includes('boksoon')) return allDB.boksoondoga_hand;
+      if ((q.includes('라가불린') || q.includes('lagavulin')) && q.includes('12')) return allDB.lagavulin_12_cs;
       if (q.includes('라가불린') || q.includes('lagavulin')) return allDB.lagavulin_16;
+      if ((q.includes('라프로익') || q.includes('laphroaig')) && (q.includes('caskstrength') || q.includes('cs') || q.includes('캐스크'))) return allDB.laphroaig_10_cs;
       if (q.includes('라프로익') || q.includes('laphroaig')) return allDB.laphroaig_10;
       if ((q.includes('보모어') || q.includes('bowmore')) && q.includes('21')) return allDB.bowmore_21_sherry;
       if (q.includes('보모어') || q.includes('bowmore')) return allDB.bowmore_12;
+      if (q.includes('글렌모란지시그넷') || q.includes('시그넷') || (q.includes('glenmorangie') && q.includes('signet'))) return allDB.glenmorangie_signet;
       if (q.includes('글렌모란지') || q.includes('glenmorangie')) return allDB.glenmorangie_original;
       if (q.includes('몽키숄더') || q.includes('monkeyshoulder')) return allDB.monkey_shoulder;
       if (q.includes('레어브리드') || q.includes('rarebreed')) return allDB.wild_turkey_rare_breed;
       if (q.includes('와일드터키') || q.includes('wildturkey') || q.includes('와턱')) return allDB.wild_turkey_101;
       if (q.includes('메이커스마크') || q.includes('makersmark') || q.includes('빨간왁스')) return allDB.makers_mark;
       if (q.includes('버팔로트레이스') || q.includes('buffalotrace')) return allDB.buffalo_trace;
+      if ((q.includes('안동소주') || q.includes('andongsoju')) && q.includes('45')) return allDB.andong_soju_45;
       if (q.includes('안동소주') || q.includes('andongsoju')) return allDB.andong_soju_park;
       if (q.includes('문배술') || q.includes('문배주') || q.includes('moonbaesool')) return allDB.moonbaesool_40;
       if (q.includes('이강주') || q.includes('leegangju')) return allDB.leegangju_25;
@@ -4160,7 +4166,12 @@
       if (q.includes('봄베이') || q.includes('봄베이사파이어') || q.includes('bombay')) return allDB.bombay_sapphire;
       if (q.includes('앱솔루트') || q.includes('absolut')) return allDB.absolut_vodka;
       if (q.includes('로얄살루트') || q.includes('royalsalute') || q.includes('로얄살루트21')) return allDB.royal_salute_21;
-      if (q.includes('글렌드로낙') || q.includes('glendronach') || q.includes('드로낙')) return allDB.glendronach_12;
+      if (q.includes('글렌드로낙') || q.includes('glendronach') || q.includes('드로낙')) {
+        if (q.includes('21') || q.includes('팔러먼트')) return allDB.glendronach_21_parliament;
+        if (q.includes('18') || q.includes('알라디스')) return allDB.glendronach_18_allardice;
+        if (q.includes('15') || q.includes('리바이벌') || q.includes('revival')) return allDB.glendronach_15_revival;
+        return allDB.glendronach_12;
+      }
       if (q.includes('글렌알라키') || q.includes('glenallachie') || q.includes('알라키')) return allDB.glenallachie_12;
       if (q.includes('달모어') || q.includes('dalmore') || q.includes('킹스맨')) return allDB.the_dalmore_12;
       if (q.includes('오반') || q.includes('oban')) return allDB.oban_14;
@@ -4279,6 +4290,7 @@
       if (q.includes('아드벡') || q.includes('ardbeg')) {
         if (q.includes('위비스티') || q.includes('weebeastie') || q.includes('5년') || q.includes('5year')) return allDB.ardbeg_wee_beastie;
         if (q.includes('우가달') || q.includes('uigeadail')) return allDB.ardbeg_uigeadail;
+        if (q.includes('코리브레칸') || q.includes('corryvreckan')) return allDB.ardbeg_corryvreckan;
         return allDB.ardbeg_10;
       }
       if (q.includes('시바스') || q.includes('chivas')) {
@@ -5871,6 +5883,36 @@
           const v = sharpened[p] > thresh ? 255 : 0;
           d[i] = v; d[i + 1] = v; d[i + 2] = v;
         }
+      } else if (mode === 'adaptive') {
+        // 적분 영상(Integral Image) 기반 국소 적응형 이진화: 병 곡면 빛 반사·그늘진 라벨 복원
+        const stride = outW + 1;
+        const integ = new Float64Array(stride * (outH + 1));
+        for (let y = 1; y <= outH; y++) {
+          let rowSum = 0;
+          const srcRow = (y - 1) * outW;
+          const dstRow = y * stride;
+          const prevRow = (y - 1) * stride;
+          for (let x = 1; x <= outW; x++) {
+            rowSum += sharpened[srcRow + x - 1];
+            integ[dstRow + x] = integ[prevRow + x] + rowSum;
+          }
+        }
+        const r = 14;
+        for (let y = 0; y < outH; y++) {
+          const y1 = Math.max(0, y - r);
+          const y2 = Math.min(outH - 1, y + r);
+          for (let x = 0; x < outW; x++) {
+            const x1 = Math.max(0, x - r);
+            const x2 = Math.min(outW - 1, x + r);
+            const area = (x2 - x1 + 1) * (y2 - y1 + 1);
+            const sum = integ[(y2 + 1) * stride + (x2 + 1)] - integ[y1 * stride + (x2 + 1)] - integ[(y2 + 1) * stride + x1] + integ[y1 * stride + x1];
+            const localMean = sum / area;
+            const p = y * outW + x;
+            const v = sharpened[p] > localMean * 0.87 ? 255 : 0;
+            const di = p * 4;
+            d[di] = v; d[di + 1] = v; d[di + 2] = v;
+          }
+        }
       } else {
         for (let i = 0, p = 0; i < d.length; i += 4, p++) {
           const v = sharpened[p];
@@ -5899,6 +5941,30 @@
       const scoredCandidates = findLiquorCandidates(cleaned, 1);
       if (scoredCandidates.length > 0 && scoredCandidates[0].score >= 24 && hasReliableOcrEvidence(cleaned, scoredCandidates[0].item)) {
         return scoredCandidates[0].item;
+      }
+      // 3. 최후 퍼지 토큰 보정 (6자 이상 브랜드/라벨 토큰이 OCR 오탈자로 1~2글자 깨진 경우 구제)
+      const ocrTokens = cleaned.toLowerCase().replace(/[^a-z0-9가-힣\s]/g, ' ').split(/\s+/).filter(t => t.length >= 6 && !/^(random|noise|hello|world|whisky|whiskey|scotch|single|bourbon|bottle|reserve|edition|vintage|limited|alcohol|product)$/i.test(t));
+      if (ocrTokens.length > 0 && typeof levenshteinDistance === 'function') {
+        const allDB = Object.assign({}, (window.GLOBAL_LIQUOR_DATABASE || {}), LENS_DATABASE);
+        let bestFuzzyItem = null;
+        let bestSim = 0;
+        for (const key in allDB) {
+          const item = allDB[key];
+          if (!item || !item.name || item.isIndependentBottling || key.startsWith('ib_')) continue;
+          const itemTokens = ((item.keywords || []).join(' ') + ' ' + item.name).toLowerCase().replace(/[^a-z0-9가-힣\s]/g, ' ').split(/\s+/).filter(t => t.length >= 6);
+          for (const ot of ocrTokens) {
+            for (const it of itemTokens) {
+              if (Math.abs(ot.length - it.length) > 2) continue;
+              const dist = levenshteinDistance(ot, it);
+              const sim = 1 - dist / Math.max(ot.length, it.length);
+              if (sim >= 0.82 && sim > bestSim) {
+                bestSim = sim;
+                bestFuzzyItem = item;
+              }
+            }
+          }
+        }
+        if (bestFuzzyItem) return bestFuzzyItem;
       }
       return null;
     }
@@ -6035,6 +6101,7 @@
           // 독립병입(IB) 라벨은 상단 헤더에 병입사명이 작게 인쇄되는 경우가 많아 상단·중앙 고배율 패스 배치
           ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.06, ry: 0.02, rw: 0.88, rh: 0.58, maxDim: 1500, mode: 'contrast' }), lang: 'eng', psm: '3', label: '상단헤더·독립병입 정밀' });
           ocrInputs.push({ src: enhancedFront, lang: 'eng+kor', psm: '6', label: '전면라벨 한글·영문' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.14, ry: 0.12, rw: 0.72, rh: 0.76, maxDim: 1650, mode: 'adaptive' }), lang: 'eng', psm: '6', label: '중앙라벨 고배율·빛반사 보정' });
           ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1350, mode: 'invert' }), lang: 'eng', psm: '11', label: '어두운라벨 반전' });
           ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0, ry: 0, rw: 1, rh: 1, maxDim: 1450, mode: 'raw' }), lang: 'eng+kor', psm: '3', label: '원본 전체' });
           ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1400, mode: 'otsu' }), lang: 'eng', psm: '6', label: '자동 이진화' });
