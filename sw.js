@@ -1,4 +1,4 @@
-const CACHE_NAME = 'on-go-ji-ju-cache-v61';
+const CACHE_NAME = 'on-go-ji-ju-cache-v62';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
