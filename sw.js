@@ -1,4 +1,4 @@
-const CACHE_NAME = 'on-go-ji-ju-cache-v63';
+const CACHE_NAME = 'on-go-ji-ju-cache-v64';
 const ASSETS_TO_CACHE = [
   './',
   './manifest.json',
