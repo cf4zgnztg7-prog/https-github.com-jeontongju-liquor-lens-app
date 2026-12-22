@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v62)</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v63)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -3485,16 +3485,20 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 구버전 캐시 정리 및 최신 버전(v62) 불러오는 중...');
+        showToast('🔄 캐시 정리 및 최신 버전(v63) 즉시 불러오는 중...');
         try {
-          if ('caches' in window) {
-            const cacheKeys = await caches.keys();
-            await Promise.all(cacheKeys.map(k => caches.delete(k).catch(() => null)));
-          }
-          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
-            const registrations = await navigator.serviceWorker.getRegistrations();
-            await Promise.all(registrations.map(registration => registration.update().catch(() => null)));
-          }
+          try { localStorage.removeItem('liquor_db_ota_cache_v1'); } catch (_) {}
+          const cleanupTask = (async () => {
+            if ('caches' in window) {
+              const cacheKeys = await caches.keys();
+              await Promise.all(cacheKeys.map(k => caches.delete(k).catch(() => null)));
+            }
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              const registrations = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(registrations.map(r => r.update().catch(() => null)));
+            }
+          })();
+          await Promise.race([cleanupTask, new Promise(r => setTimeout(r, 1500))]);
         } finally {
           window.location.reload();
         }
@@ -4022,34 +4026,52 @@
       }
     };
 
-    // 🔄 실시간 원격 OTA 주류 DB 자동 동기화 (JSON 안전 파싱 방식)
+    // 🔄 실시간 원격 OTA 주류 DB 자동 동기화 (즉시 캐시 복원 + 5초 타임아웃 고속 동기화)
     window.syncLatestLiquorDatabaseFromRemote = async function(isManual = false) {
       const statusEl = document.getElementById('liquorDbSyncStatus');
-      if (statusEl && isManual) statusEl.innerText = "최신 주류 DB 동기화 확인 중...";
+      if (!isManual) {
+        try {
+          const cachedRaw = localStorage.getItem('liquor_db_ota_cache_v1');
+          if (cachedRaw) {
+            const cachedDb = JSON.parse(cachedRaw);
+            if (cachedDb && typeof cachedDb === 'object' && !Array.isArray(cachedDb) && Object.keys(cachedDb).length > 0) {
+              window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, cachedDb);
+              if (statusEl) statusEl.innerText = `주류 DB ${Object.keys(window.GLOBAL_LIQUOR_DATABASE).length}종 즉시 가동 중 (v63)`;
+            }
+          }
+        } catch (_) {}
+      } else if (statusEl) {
+        statusEl.innerText = "최신 주류 DB 고속 동기화 중...";
+      }
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 5000) : null;
       try {
         const remoteUrl = `https://raw.githubusercontent.com/cf4zgnztg7-prog/https-github.com-jeontongju-liquor-lens-app/main/globalLiquorDatabase.json?t=${Date.now()}`;
-        const res = await fetch(remoteUrl, { cache: 'no-store' });
+        const res = await fetch(remoteUrl, { cache: 'no-store', signal: controller ? controller.signal : undefined });
+        if (timeoutId) clearTimeout(timeoutId);
         if (res.ok) {
           const parsed = await res.json();
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
+            try { localStorage.setItem('liquor_db_ota_cache_v1', JSON.stringify(parsed)); } catch (_) {}
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v62)`;
-            if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 및 4단 시세 동기화 완료!`);
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v63)`;
+            if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 고속 동기화 완료!`);
             return;
           }
         }
       } catch (e) {
+        if (timeoutId) clearTimeout(timeoutId);
         console.warn("OTA Live Sync fallback to local cache:", e);
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v62)`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v63)`;
       }
     };
 
-    // 앱 기동 시 백그라운드에서 즉시 최신 주류 데이터 OTA 동기화
-    setTimeout(() => { if (typeof syncLatestLiquorDatabaseFromRemote === 'function') syncLatestLiquorDatabaseFromRemote(false); }, 1000);
+    // 앱 기동 시 지연 없이 즉시 백그라운드 OTA 동기화 시작
+    setTimeout(() => { if (typeof syncLatestLiquorDatabaseFromRemote === 'function') syncLatestLiquorDatabaseFromRemote(false); }, 0);
 
     // 💡 전 세계 모든 술 & 한정판 통합 지능형 키워드 매칭 엔진
     function matchLiquorKnowledge(query) {
