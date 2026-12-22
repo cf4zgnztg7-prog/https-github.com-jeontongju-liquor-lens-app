@@ -1500,7 +1500,7 @@
             <div style="font-size: 14.5px; font-weight: 800; color: #fff;">여기를 터치하여 술병 라벨을 촬영하세요</div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
               💡 라벨 글자가 화면 중앙에 크게 들어오게 찍으면 인식률이 높아집니다<br/>
-              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 사케 · 와인 · 수입맥주 344종+ 정밀 분석</span>
+              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 브랜디 · 럼 · 사케 · 와인 · 수입맥주 358종+ 정밀 분석</span>
             </div>
           </div>
         </div>
@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v60)</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v61)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -3485,7 +3485,7 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 구버전 캐시 정리 및 최신 버전(v60) 불러오는 중...');
+        showToast('🔄 구버전 캐시 정리 및 최신 버전(v61) 불러오는 중...');
         try {
           if ('caches' in window) {
             const cacheKeys = await caches.keys();
@@ -4034,7 +4034,7 @@
           if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Object.keys(parsed).length > 0) {
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v60)`;
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v61)`;
             if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 및 4단 시세 동기화 완료!`);
             return;
           }
@@ -4044,7 +4044,7 @@
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v60)`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v61)`;
       }
     };
 
@@ -4258,6 +4258,23 @@
       if (q.includes('nightonearth') || q.includes('나이트온어스')) return allDB.macallan_night_earth_2026;
       if (q.includes('ur002') || (q.includes('clynelish') && q.includes('2014') && q.includes('11'))) return allDB.suljang_clynelish_11_ib;
       if (q.includes('torabhaig') || q.includes('토라벡')) return allDB.suljang_torabhaig_8_ib;
+      if (q.includes('헤네시') || q.includes('hennessy')) {
+        if (q.includes('xo')) return allDB.hennessy_xo;
+        if (q.includes('vsop')) return allDB.hennessy_vsop;
+      }
+      if ((q.includes('카뮈') || q.includes('카뮤') || q.includes('camus')) && (q.includes('xo') || q.includes('borderies'))) return allDB.camus_xo;
+      if ((q.includes('쿠르부아지에') || q.includes('꾸르부아지에') || q.includes('courvoisier')) && q.includes('xo')) return allDB.courvoisier_xo;
+      if ((q.includes('하인') || q.includes('hine')) && (q.includes('antique') || q.includes('앤티크') || q.includes('xo'))) return allDB.hine_antique_xo;
+      if ((q.includes('테스롱') || q.includes('테세롱') || q.includes('tesseron')) && q.includes('53')) return allDB.tesseron_lot_53;
+      if ((q.includes('샤보') || q.includes('chabot')) && (q.includes('xo') || q.includes('armagnac') || q.includes('아르마냑'))) return allDB.chabot_armagnac_xo;
+      if ((q.includes('토레스') || q.includes('torres')) && q.includes('15')) return allDB.torres_15_brandy;
+      if (q.includes('포스퀘어') || q.includes('foursquare')) return allDB.foursquare_ecs;
+      if (q.includes('햄프든') || q.includes('hampden')) return allDB.hampden_estate_8;
+      if ((q.includes('애플턴') || q.includes('appleton')) && q.includes('12')) return allDB.appleton_estate_12;
+      if ((q.includes('엘도라도') || q.includes('eldorado')) && q.includes('15')) return allDB.el_dorado_15;
+      if ((q.includes('하바나클럽') || q.includes('havanaclub')) && q.includes('7')) return allDB.havana_club_7;
+      if ((q.includes('플로르데카냐') || q.includes('flordecana')) && q.includes('18')) return allDB.flor_de_cana_18;
+      if (q.includes('카로니') || q.includes('caroni')) return allDB.caroni_vintage_rum;
       // =========================================================================
       // ⏱️ [해외 위스키 브랜드 + 연도(12, 14, 15, 17, 18, 21, 25, 30년) 정밀 매칭]
       // =========================================================================
