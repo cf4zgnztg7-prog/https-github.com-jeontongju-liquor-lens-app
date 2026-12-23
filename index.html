@@ -1500,7 +1500,7 @@
             <div style="font-size: 14.5px; font-weight: 800; color: #fff;">여기를 터치하여 술병 라벨을 촬영하세요</div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
               💡 라벨 글자가 화면 중앙에 크게 들어오게 찍으면 인식률이 높아집니다<br/>
-              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 브랜디 · 럼 · 사케 · 와인 · 수입맥주 373종+ 정밀 분석</span>
+              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 브랜디 · 럼 · 사케 · 와인 · 수입맥주 404종+ 정밀 분석</span>
             </div>
           </div>
         </div>
@@ -1664,6 +1664,7 @@
               <span id="lensExpertSource" style="font-size: 10.5px; color: #c084fc; background: rgba(147,51,234,0.25); padding: 2px 7px; border-radius: 6px; font-weight: 700;">Whiskybase / SAKETIME</span>
             </div>
             <div id="lensExpertScore" style="color: #fef08a; font-size: 13.5px; font-weight: 900; margin-bottom: 4px;">⭐ 글로벌 전문가 공인 평점: 88.5 / 100점</div>
+            <div id="lensAuctionPrice" style="display: none; color: #38bdf8; font-size: 12px; font-weight: 800; margin-bottom: 6px; background: rgba(56,189,248,0.15); padding: 5px 8px; border-radius: 6px; border-left: 3px solid #38bdf8;">🔨 해외 경매(Auction) 낙찰가: -</div>
             <div id="lensExpertNote" style="color: #e2e8f0; font-size: 11.5px; line-height: 1.45; font-style: italic; background: rgba(0,0,0,0.25); padding: 8px; border-radius: 8px;">
               "건포도, 스페니시 오크의 우아한 마멀레이드와 육두구 향이 돋보이는 셰리의 교과서."
             </div>
@@ -1803,7 +1804,7 @@
               <div style="font-size: 12px; color: #cbd5e1; margin-top: 2px;">WWA · RateBeer · SAKETIME · IWSC 공인 평점 순위</div>
             </div>
           </div>
-          <span style="background: rgba(245,158,11,0.25); border: 1px solid #f59e0b; color: #fef08a; font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 800;">TOP 79</span>
+          <span style="background: rgba(245,158,11,0.25); border: 1px solid #f59e0b; color: #fef08a; font-size: 11px; padding: 3px 8px; border-radius: 10px; font-weight: 800;">TOP 100+</span>
         </div>
 
         <!-- 랭킹 카테고리 필터 칩 바 -->
@@ -1812,7 +1813,7 @@
           <span class="rank-filter" onclick="filterRanking('whisky', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🥃 위스키</span>
           <span class="rank-filter" onclick="filterRanking('ib', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🏢 독립병입 (IB)</span>
           <span class="rank-filter" onclick="filterRanking('beer', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍺 맥주 & 배럴</span>
-          <span class="rank-filter" onclick="filterRanking('brandy', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍇 아르마냐크·코냑</span>
+          <span class="rank-filter" onclick="filterRanking('brandy', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍇 브랜디·코냑·럼</span>
           <span class="rank-filter" onclick="filterRanking('sake', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍶 사케</span>
           <span class="rank-filter" onclick="filterRanking('korea', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🌾 전통주 명작</span>
           <span class="rank-filter" onclick="filterRanking('wine', this)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 14px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer;">🍾 샴페인·와인</span>
@@ -2520,6 +2521,90 @@
             ]
           }
         ]
+      },
+      {
+        id: 'songjeolju',
+        name: '송절주 (소나무 마디를 달여 빚은 선비의 약주)',
+        hanja: '松節酒',
+        category: '약주/청주',
+        book: '규합총서 (1809년) & 산가요록',
+        dynasty: '조선 후기',
+        author: '빙허각 이씨 (憑虛閣 李氏)',
+        summary: '조선 사대부가에서 즐겨 빚던 서울시 무형문화재 제2호 명주. 겨울철 싱싱한 소나무 마디(송절)와 당귀, 진피 등을 달인 약재 추출액으로 멥쌀 밑술과 찹쌀 덧술을 안쳐 은은한 솔향과 알싸한 감칠맛이 일품입니다.',
+        sweetness: 3, acidity: 2, body: 4, aroma: 5, alcohol: '16 ~ 17%',
+        ancientText: `松節切片，煎汁待冷。以白米一斗作粥，和麴拌勻入甕。五日後，糯米二斗蒸飯，以松節煎湯潑飯待冷，投甕中。熟後澄淸，松香透肌，味極甘冽。`,
+        modernText: `소나무 마디(송절)를 얇게 썰어 진하게 달여 식힌다. 백미 1말로 죽을 쑤어 식힌 후 누룩을 섞어 독에 넣는다. 닷새 후 찹쌀 2말로 고두밥을 찌고 송절 달인 물을 밥에 끼얹어 식힌 뒤 밑술에 넣는다. 익은 뒤 맑게 거르면 솔잎 향기가 뼛속까지 시원하게 번지고 맛이 달고 상쾌하다.`,
+        academicText: `송절에서 용출된 테르펜(Terpene)계 피톤치드 성분이 잡균을 차단하고 발효 중 효모의 자가분해취를 억제하여, 16도의 단단한 알코올 바디감 속에서도 산뜻한 솔숲 향미를 오래도록 보존합니다.`,
+        baseGrainKg: 18.0,
+        ratios: [
+          { name: '찹쌀 고두밥 (덧술)', percent: 38.7, color: '#F59E0B' },
+          { name: '송절 약재 추출수', percent: 35.5, color: '#3B82F6' },
+          { name: '멥쌀 죽 (밑술)', percent: 19.4, color: '#FBBF24' },
+          { name: '정선 밀누룩 (발송곡/향온곡)', percent: 6.4, color: '#10B981' }
+        ],
+        ingredients: [
+          { name: '멥쌀 (밑술 죽)', ancientUnit: '1말', baseKg: 6.0, type: 'rice', ratioText: '19.4%' },
+          { name: '송절 달인 약재수', ancientUnit: '1말 1되', baseKg: 11.0, type: 'water', ratioText: '35.5%' },
+          { name: '전통 밀누룩 (향온곡 추천)', ancientUnit: '2되 반', baseKg: 2.0, type: 'nuruk', ratioText: '6.4%' },
+          { name: '찹쌀 (덧술 고두밥)', ancientUnit: '2말', baseKg: 12.0, type: 'rice', ratioText: '38.7%' }
+        ],
+        finishingGuide: [
+          { title: '용수 박기 및 솔가지 여과', desc: '발효 30일 후 용수를 박고 맑은 술을 뜰 때 생 솔가지를 거름망에 얹어 채주하면 솔향의 신선함이 배가됩니다.' },
+          { title: '저온 밀봉 숙성', desc: '항아리나 유리병에 담아 10~12℃ 암실에서 20일간 숙성시키면 떫은맛이 사라지고 부드러운 감칠맛이 완성됩니다.' }
+        ],
+        stages: [
+          {
+            name: '송절 달임 및 이양주 덧술',
+            temp: '16 ~ 18℃', days: '30 ~ 35일',
+            timerMinutes: 60, timerTitle: '송절 약재수 달이기',
+            steps: [
+              { title: '송절 약재 달임', desc: '소나무 마디 200g을 물 1말과 함께 1시간 은근히 달여 식힙니다.', points: ['송진 잡내를 날리기 위해 끓인 후 뚜껑 열고 냉각'] },
+              { title: '멥쌀 밑술 및 5일 후 덧술', desc: '멥쌀 죽 밑술에 5일 뒤 찹쌀 고두밥을 합독합니다.', points: ['품온 20℃ 이하 유지'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'sogokju_ancient',
+        name: '한산 소곡주 (1,500년 백제 왕실의 앉은뱅이 명주)',
+        hanja: '韓山素穀酒',
+        category: '약주/청주',
+        book: '수운잡방 (1540년대) & 산가요록',
+        dynasty: '백제 유래 ~ 조선 전기',
+        author: '김유 (金綏)',
+        summary: '백제 멸망 당시 유민들이 망국의 한을 달래며 하얀 소복을 입고 빚었다 하여 전해오는 1,500년 전통의 백제 명주(식품명인 제8호). 누룩을 매우 적게 쓰고 찹쌀과 들국화, 엿기름을 넣어 100일간 저온 발효하여 꿀처럼 감미롭고 부드러워 일어서지 못한다는 앉은뱅이술.',
+        sweetness: 5, acidity: 2, body: 5, aroma: 5, alcohol: '16 ~ 18%',
+        ancientText: `糯米一斗蒸飯，麴末五合，水一斗拌勻入甕。百日乃熟，其味如蜜，色如琥珀，醉而不覺。`,
+        modernText: `찹쌀 1말을 고두밥으로 찌고, 누룩가루 5홉과 물 1말을 섞어 독에 안친다. 100일이 지나야 비로소 익는데 그 맛이 꿀과 같고 빛깔은 호박석 같으며 취함을 깨닫지 못한다.`,
+        academicText: `극소량의 누룩(곡물 대비 약 3%)만을 투입하고 10~13℃의 저온에서 100일 동안 장기 당화·발효를 진행하여 효모의 스트레스를 줄이고 포도당과 아미노산 함량을 극대화한 한국 최고의 감미 약주입니다.`,
+        baseGrainKg: 20.0,
+        ratios: [
+          { name: '찰진 찹쌀 고두밥', percent: 46.5, color: '#F59E0B' },
+          { name: '지하 암반정제수', percent: 46.5, color: '#3B82F6' },
+          { name: '정선 밀누룩 (내부곡/조국)', percent: 4.7, color: '#10B981' },
+          { name: '야생 들국화·엿기름', percent: 2.3, color: '#EC4899' }
+        ],
+        ingredients: [
+          { name: '찹쌀 고두밥 (찰진 한산 찹쌀)', ancientUnit: '3말', baseKg: 20.0, type: 'rice', ratioText: '46.5%' },
+          { name: '청정 정제수', ancientUnit: '2말', baseKg: 20.0, type: 'water', ratioText: '46.5%' },
+          { name: '전통 밀누룩', ancientUnit: '1되', baseKg: 2.0, type: 'nuruk', ratioText: '4.7%' },
+          { name: '건조 들국화 및 엿기름', ancientUnit: '적량', baseKg: 1.0, type: 'nuruk', ratioText: '2.3%' }
+        ],
+        finishingGuide: [
+          { title: '100일 저온 발효 완료 판정', desc: '품온 12℃를 유지하며 100일이 지나면 밥알이 삭아 가라앉고 짙은 호박색 청주가 위에 고입니다.' },
+          { title: '용수 채주 및 생주 냉장 보관', desc: '가열 살균하지 않은 생주(生酒) 상태로 채주하여 4℃ 이하 냉장 보관하면 특유의 감미와 탄산감이 보존됩니다.' }
+        ],
+        stages: [
+          {
+            name: '100일 저온 단양주 발효',
+            temp: '10 ~ 13℃', days: '100일',
+            timerMinutes: 45, timerTitle: '소곡주 찹쌀 고두밥 뜸들이기',
+            steps: [
+              { title: '찹쌀 고두밥 냉각', desc: '찹쌀을 꼬들하게 쪄서 완전히 차갑게 식힙니다.', points: ['온도가 높으면 신맛 발생'] },
+              { title: '누룩 및 들국화 혼화', desc: '적은 양의 누룩과 말린 국화를 섞어 독에 안칩니다.', points: ['100일간 절대 흔들지 않고 저온 유지'] }
+            ]
+          }
+        ]
       }
     ];
 
@@ -2952,6 +3037,86 @@
             steps: [
               { title: '통밀·녹두 반죽 디딤', desc: '수분 20%로 반죽해 누룩틀에 단단히 디딥니다.', points: ['표면 매끈하게 다듬기'] },
               { title: '생연잎 포장 및 20일 띄우기', desc: '물기를 닦은 생연잎으로 겹쳐 감싸 20일간 띄웁니다.', points: ['과습 시 연잎 교체'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'choguk',
+        name: '초곡 (풀을 덮어 띄운 전통 야생초 누룩)',
+        hanja: '草麴',
+        category: '야생초곡/전통누룩',
+        book: '산가요록 (1450년대) & 수운잡방',
+        dynasty: '고려 말 ~ 조선 전기',
+        author: '전순의 (全循義)',
+        summary: '통밀을 빻아 반죽한 뒤 들판의 야생 쑥, 솔잎, 도꼬마리 잎, 볏짚 등 풀(草)로 겹겹이 덮어 띄우는 원초적 형태의 전통 누룩. 야생 식물체에 서식하는 다양한 야생 효모와 유익균이 누룩에 착생하여 깊고 독특한 풀잎 아로마와 복합미를 완성합니다.',
+        specTags: ['원료: 통밀 100% + 야생 쑥·솔잎 피복', '특징: 천연 야생초 유익균총 유도', '주요 용도: 백하주·동동주·탁약주'],
+        baseGrainKg: 10.0,
+        ratios: [
+          { name: '통밀 (거칠게 분쇄)', percent: 76.9, color: '#E5B568' },
+          { name: '반죽 정제수', percent: 23.1, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '정선 통밀 (거칠게 빻음)', ancientUnit: '1말', baseKg: 10.0, type: 'nuruk', ratioText: '76.9%' },
+          { name: '깨끗한 지하수', ancientUnit: '적량', baseKg: 3.0, type: 'water', ratioText: '23.1%' },
+          { name: '야생 쑥 및 생 솔잎', ancientUnit: '포장 묶음', baseKg: 1.5, type: 'nuruk', ratioText: '피복재' }
+        ],
+        ancientText: `小麥一斗磨粗末，和水踏實。用艾葉、松葉、稻草覆之，置溫處二十日而成。香烈而性溫。`,
+        modernText: `통밀 1말을 거칠게 빻아 물로 반죽하여 단단히 디딘다. 쑥잎, 솔잎, 볏짚으로 덮어 따뜻한 곳에 두어 20일 만에 완성한다. 향기가 강렬하고 성질이 따뜻하다.`,
+        academicText: `쑥과 솔잎 표면에 자생하는 엔도파이트(내생균) 및 아스페르길루스(Aspergillus) 계통의 곰팡이가 누룩 표면에 자연스럽게 접종되어 알파-아밀라아제 효소 활성을 높이고 잡균 부패를 천연적으로 방어합니다.`,
+        finishingGuide: [
+          { title: '20일 발효 후 피복초 제거', desc: '누룩을 덮었던 마른 쑥과 솔잎을 털어내고 표면의 곰팡이 균사 활착 상태를 점검합니다.' },
+          { title: '햇볕 자외선 건조 및 화독 제거', desc: '맑은 날 4일간 햇볕에 널어 건조시키면 은은한 풀향과 빵 굽는 구수한 향기만 남습니다.' }
+        ],
+        stages: [
+          {
+            name: '통밀 반죽 디딤 및 풀잎 피복',
+            temp: '33 ~ 37℃', days: '20일',
+            timerMinutes: 30, timerTitle: '초곡 디딤 및 야생초 포장',
+            steps: [
+              { title: '통밀 반죽 디딤', desc: '수분 23%로 통밀을 디뎌 누룩 원반을 만듭니다.', points: ['가장자리 단단히 압착'] },
+              { title: '야생 쑥·솔잎 덮기', desc: '바닥에 솔잎을 깔고 누룩을 얹은 뒤 쑥잎으로 덮습니다.', points: ['습도 조절 및 고유 향취 접종'] }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'balsonggok',
+        name: '발송곡 (솔잎 달인 물로 반죽한 소나무 누룩)',
+        hanja: '撥松麴',
+        category: '송엽곡/약재누룩',
+        book: '임원경제지 정조지 (1820년대)',
+        dynasty: '조선 후기',
+        author: '풍석 서유구 (徐有榘)',
+        summary: '소나무 솔잎을 은근히 달인 즙액으로 밀가루와 녹두를 반죽하여 디딘 후 솔가지 사이에서 띄운 조선 후기 사대부가 최고급 가향 누룩. 송절주 및 고급 송엽주 전용 누룩으로, 잡균을 억제하고 맑은 솔향을 극대화합니다.',
+        specTags: ['원료: 통밀 70% + 녹두 30% + 솔잎 추출수', '특징: 솔잎 테르펜 피톤치드 코팅', '주요 용도: 송절주·송화주·벽향주'],
+        baseGrainKg: 8.0,
+        ratios: [
+          { name: '정선 통밀가루', percent: 56.0, color: '#E5B568' },
+          { name: '깐 녹두가루', percent: 24.0, color: '#34D399' },
+          { name: '솔잎 달인 추출수', percent: 20.0, color: '#3B82F6' }
+        ],
+        ingredients: [
+          { name: '정선 통밀가루', ancientUnit: '7되', baseKg: 5.6, type: 'nuruk', ratioText: '56.0%' },
+          { name: '깐 녹두가루', ancientUnit: '3되', baseKg: 2.4, type: 'nuruk', ratioText: '24.0%' },
+          { name: '솔잎 달여 식힌 물', ancientUnit: '적량', baseKg: 2.0, type: 'water', ratioText: '20.0%' },
+          { name: '신선한 생 솔가지', ancientUnit: '시렁 적치용', baseKg: 1.0, type: 'nuruk', ratioText: '발효받침' }
+        ],
+        ancientText: `以松葉煎湯，和麥末、綠豆末，踏成麴。夾置松梢中，待發成。以此釀酒，色碧而香冷。`,
+        modernText: `솔잎을 달인 물로 통밀가루와 녹두가루를 반죽하여 디뎌 누룩을 만든다. 소나무 가지 사이에 끼워 넣어 띄운다. 이 누룩으로 술을 빚으면 빛깔이 푸르고 향기가 시원하다.`,
+        academicText: `솔잎의 캄펜(Camphene)과 알파-피넨(Alpha-Pinene) 성분이 반죽 내부로 침투하여 잡균 번식을 강력히 억제하고, 녹두의 단백질 분해효소가 조화를 이루어 맑고 푸른빛 청주를 빚는 최적의 조건을 만듭니다.`,
+        finishingGuide: [
+          { title: '출국 후 솔잎 털기 및 서늘한 건조', desc: '품온이 안정된 후 시렁의 솔잎을 털어내고 통풍이 잘되는 그늘에서 10일간 2차 건조합니다.' },
+          { title: '밤이슬 맞히기 및 파쇄 보관', desc: '맑은 가을밤 이슬을 이틀간 맞혀 화독을 뺀 뒤 콩알 크기로 빻아 한지에 밀봉 보관합니다.' }
+        ],
+        stages: [
+          {
+            name: '솔잎수 반죽 및 소나무 가지 적치',
+            temp: '32 ~ 35℃', days: '25일',
+            timerMinutes: 40, timerTitle: '솔잎 달이기 및 발송곡 디딤',
+            steps: [
+              { title: '솔잎 진액 추출', desc: '신선한 솔잎을 30분간 달여 차게 식힙니다.', points: ['향긋한 녹색 즙액 준비'] },
+              { title: '반죽 디딤 및 솔가지 적치', desc: '통밀·녹두에 솔잎수로 반죽해 디딘 후 솔가지 틈에 얹어 띄웁니다.', points: ['피톤치드 훈증 발효'] }
             ]
           }
         ]
@@ -4136,6 +4301,7 @@
        if (q.includes('사락') || q.includes('sarak')) return allDB.sarak || LENS_DATABASE.sarak;
       if (q.includes('문경바람') || q.includes('사과소주')) return allDB.mungyeong_baram_oak;
       if (q.includes('고운달') || q.includes('gowoondal')) return allDB.gowoondal_oak_52;
+      if ((q.includes('추사') || q.includes('chusa')) && (q.includes('백') || q.includes('baek') || (q.includes('사과') && q.includes('소주')))) return allDB.chusa_baek_40;
       if (q.includes('추사') || q.includes('chusa')) return allDB.chusa_40_apple_brandy;
       if (q.includes('죽력고') || q.includes('jukryeokgo')) return allDB.damyang_jukryeokgo;
       if (q.includes('불소곡주') || (q.includes('소곡주') && q.includes('43'))) return allDB.hansan_bul_sogokju;
@@ -4180,6 +4346,7 @@
       if (q.includes('와일드터키') || q.includes('wildturkey') || q.includes('와턱')) return allDB.wild_turkey_101;
       if (q.includes('메이커스마크') || q.includes('makersmark') || q.includes('빨간왁스')) return allDB.makers_mark;
       if (q.includes('버팔로트레이스') || q.includes('buffalotrace')) return allDB.buffalo_trace;
+      if ((q.includes('안동소주') || q.includes('andongsoju')) && (q.includes('조옥화') || q.includes('민속주') || q.includes('도자기'))) return allDB.andong_soju_jookwha_pottery;
       if ((q.includes('안동소주') || q.includes('andongsoju')) && q.includes('45')) return allDB.andong_soju_45;
       if (q.includes('안동소주') || q.includes('andongsoju')) return allDB.andong_soju_park;
       if (q.includes('문배술') || q.includes('문배주') || q.includes('moonbaesool')) return allDB.moonbaesool_40;
@@ -4188,6 +4355,7 @@
       if (q.includes('서울의밤') || q.includes('seoulnight')) return allDB.seoul_night;
       if (q.includes('천비향') || q.includes('cheonbihyang')) return allDB.cheonbihyang_yakju;
       if (q.includes('청명주') || q.includes('cheongmyeongju')) return allDB.cheongmyeongju_17;
+      if ((q.includes('추사') || q.includes('chusa')) && (q.includes('백') || q.includes('baek') || (q.includes('사과') && q.includes('소주')))) return allDB.chusa_baek_40;
       if (q.includes('추사40') || (q.includes('추사') && q.includes('40')) || q.includes('chusa40')) return allDB.chusa_40_apple_brandy;
       if (q.includes('지평소주') || q.includes('jipyeongsoju')) return allDB.jipyeong_soju;
       if (q.includes('베리와인') || q.includes('1168cs') || q.includes('berrywine1168')) return allDB.berrywine_1168cs;
@@ -4274,9 +4442,15 @@
         return allDB.hibiki_harmony;
       }
       if (q.includes('요이치') || q.includes('yoichi') || q.includes('余市')) {
+        if (q.includes('10')) return allDB.nikka_yoichi_10;
         return allDB.yoichi_singlemalt;
       }
+      if (q.includes('미야기쿄') || q.includes('miyagikyo') || q.includes('宮城峡')) {
+        if (q.includes('10')) return allDB.nikka_miyagikyo_10;
+        return allDB.miyagikyo_singlemalt;
+      }
       if (q.includes('치치부') || q.includes('chichibu') || q.includes('이치로') || q.includes('ichiro')) {
+        if (q.includes('peated') || q.includes('피티드') || q.includes('thepeated')) return allDB.chichibu_the_peated;
         if (q.includes('london') || q.includes('런던') || q.includes('2026')) return allDB.chichibu_london_2026;
         if (q.includes('maltandgrain') || q.includes('maltgrain') || q.includes('몰트앤그레인') || q.includes('화이트') || q.includes('whitelabel')) return allDB.ichiros_malt_grain_white;
         return allDB.chichibu_ichiros_malt;
@@ -4289,34 +4463,85 @@
       if ((q.includes('츠누키') || q.includes('tsunuki')) && (q.includes('앗케시') || q.includes('akkeshi') || q.includes('maltduo'))) return allDB.mars_tsunuki_akkeshi_duo;
       if (q.includes('앗케시') || q.includes('akkeshi') || q.includes('厚岸')) return allDB.akkeshi_single_malt;
       if (q.includes('츠누키') || q.includes('tsunuki')) return allDB.mars_tsunuki_single_malt;
+      if (q.includes('코마가타케') || q.includes('komagatake') || q.includes('駒ヶ岳')) return allDB.mars_komagatake_limited || allDB.mars_komagatake;
       if (q.includes('후지') || q.includes('fujisinglemalt') || q.includes('fujigotemba')) return allDB.fuji_single_malt;
       if (q.includes('카루이자이') || q.includes('가루이자이') || q.includes('karuizawa')) return allDB.karuizawa_vintage;
       if (q.includes('다이야메') || q.includes('daiyame') || q.includes('だいやめ')) return allDB.daiyame_shochu;
       if (q.includes('쿠로기리시마') || q.includes('구로기리시마') || q.includes('쿠로키리') || q.includes('kurokirishima') || q.includes('黒霧島')) return allDB.kuro_kirishima;
-      if ((q.includes('닷사이') || q.includes('dassai') || q.includes('獺祭')) && (q.includes('39') || q.includes('三割九分'))) return allDB.dassai_39;
+      if (q.includes('닷사이') || q.includes('dassai') || q.includes('獺祭')) {
+        if (q.includes('beyond') || q.includes('비욘드') || q.includes('그선') || q.includes('その先へ')) return allDB.dassai_beyond;
+        if (q.includes('39') || q.includes('三割九分')) return allDB.dassai_39;
+        if (q.includes('45')) return allDB.dassai_45;
+        return allDB.dassai23;
+      }
+      if (q.includes('쥬욘다이') || q.includes('juyondai') || q.includes('십사대') || q.includes('十四代')) {
+        if (q.includes('ryusen') || q.includes('류센') || q.includes('용천') || q.includes('龍泉')) return allDB.juyondai_ryusen;
+        return allDB.juyondai;
+      }
+      if (q.includes('비리디안') || q.includes('viridian') || ((q.includes('아라마사') || q.includes('aramasa') || q.includes('新政')) && (q.includes('컬러즈') || q.includes('colors') || q.includes('미사토니시키')))) return allDB.aramasa_colors_viridian;
+      if ((q.includes('지콘') || q.includes('zikon') || q.includes('jikon') || q.includes('而今')) && (q.includes('omachi') || q.includes('오마치') || q.includes('雄町'))) return allDB.jikon_omachi_junmaiginjo;
       if (q.includes('핫카이산') || q.includes('hakkaisan') || q.includes('八海山')) return allDB.hakkaisan_junmai;
-      if (q.includes('키노비') || q.includes('kinobi') || q.includes('季の美')) return allDB.ki_no_bi_gin;
+      if (q.includes('키노비') || q.includes('kinobi') || q.includes('季의美') || q.includes('季の美')) return allDB.ki_no_bi_gin;
       if (q.includes('츠루우메') || q.includes('tsuruume') || q.includes('鶴梅')) return allDB.tsuru_ume_yuzu;
       if (q.includes('nightonearth') || q.includes('나이트온어스')) return allDB.macallan_night_earth_2026;
+      if ((q.includes('classiccut') || q.includes('클래식컷') || (q.includes('classic') && q.includes('cut'))) && (q.includes('2026') || q.includes('macallan') || q.includes('맥캘란'))) return allDB.macallan_classic_cut_2026;
+      if (q.includes('springbank') && (q.includes('localbarley') || q.includes('로컬발리'))) return allDB.springbank_local_barley_2026;
+      if (q.includes('grandchateau') || q.includes('그랑샤토') || ((q.includes('글렌피딕') || q.includes('glenfiddich')) && (q.includes('31') || q.includes('chateau')))) return allDB.glenfiddich_grand_chateau;
+      if ((q.includes('아드벡') || q.includes('ardbeg')) && (q.includes('traighbhan') || q.includes('트라이반') || (q.includes('19') && (q.includes('batch') || q.includes('배치'))))) return allDB.ardbeg_vintage_auction;
       if (q.includes('ur002') || (q.includes('clynelish') && q.includes('2014') && q.includes('11'))) return allDB.suljang_clynelish_11_ib;
       if (q.includes('torabhaig') || q.includes('토라벡')) return allDB.suljang_torabhaig_8_ib;
+      if ((q.includes('술장') || q.includes('suljang')) && (q.includes('스프링뱅크') || q.includes('springbank'))) return allDB.suljang_springbank_exclusive_ib;
+      if ((q.includes('술장') || q.includes('suljang')) && (q.includes('벤네비스') || q.includes('bennevis'))) return allDB.suljang_ben_nevis_single_cask;
+      if ((q.includes('몰트락') || q.includes('mortlach')) && (q.includes('디스커버리') || q.includes('discovery') || q.includes('15'))) return allDB.gordon_macphail_mortlach_15 || allDB.ib_gordon_mortlach_15;
+      if ((q.includes('케이든헤드') || q.includes('cadenhead')) && (q.includes('보모어') || q.includes('bowmore'))) return allDB.cadenhead_original_bowmore_18;
+      if ((q.includes('풍정사계') || q.includes('pungjeong')) && (q.includes('춘') || q.includes('약주'))) return allDB.pungjeongsagye_chun;
+      if ((q.includes('풍정사계') || q.includes('pungjeong')) && (q.includes('동') || q.includes('42') || q.includes('소주'))) return allDB.pungjeongsagye_dong;
+      if (q.includes('우렁이쌀') || ((q.includes('양촌') || q.includes('yangchon')) && (q.includes('청주') || q.includes('우렁이')))) return allDB.yangchon_wooreongi_cheongju;
+      if ((q.includes('안동소주') || q.includes('andongsoju')) && (q.includes('조옥화') || q.includes('민속주') || q.includes('도자기'))) return allDB.andong_soju_jookwha_pottery;
+      if ((q.includes('추사') || q.includes('chusa')) && (q.includes('백') || q.includes('baek') || (q.includes('사과') && q.includes('소주')))) return allDB.chusa_baek_40;
+      if (q.includes('송절주') || q.includes('songjeolju') || q.includes('소나무마디')) return allDB.korean_historical_songjeolju || { name: '송절주 (서울시 무형문화재 제2호 선비의 약주)', category: '한국 전통 약주/청주', origin: '대한민국', marketPrice: '28,000원 ~ 38,000원', localPrice: '출고가 25,000원', dutyOrResellPrice: '명절 선물세트 35,000원선', restaurantPrice: '한식 다이닝 60,000원 ~ 90,000원', tasteDesc: '소나무 마디를 달여 멥쌀 죽과 찹쌀 고두밥으로 빚어 그윽한 솔향과 알싸한 감칠맛이 일품입니다.', sweet: '3/5', sour: '2/5', body: '4/5', scent: '5/5', foods: ['소고기 육회', '더덕구이'] };
       if (q.includes('헤네시') || q.includes('hennessy')) {
         if (q.includes('xo')) return allDB.hennessy_xo;
         if (q.includes('vsop')) return allDB.hennessy_vsop;
       }
+      if ((q.includes('레미마틴') || q.includes('레미마르탱') || q.includes('remymartin')) && (q.includes('1738') || q.includes('accord'))) return allDB.remy_martin_1738;
+      if (q.includes('마텔') || q.includes('마르텔') || q.includes('martell')) {
+        if (q.includes('xo') || q.includes('엑스오')) return allDB.martell_xo;
+        if (q.includes('cordon') || q.includes('코르동')) return allDB.martell_cordon_bleu;
+      }
+      if (q.includes('쿠르부아지에') || q.includes('꾸르부아지에') || q.includes('courvoisier')) {
+        if (q.includes('vsop') || q.includes('브이에스오피')) return allDB.courvoisier_vsop;
+        if (q.includes('xo')) return allDB.courvoisier_xo;
+      }
       if ((q.includes('카뮈') || q.includes('카뮤') || q.includes('camus')) && (q.includes('xo') || q.includes('borderies'))) return allDB.camus_xo;
-      if ((q.includes('쿠르부아지에') || q.includes('꾸르부아지에') || q.includes('courvoisier')) && q.includes('xo')) return allDB.courvoisier_xo;
       if ((q.includes('하인') || q.includes('hine')) && (q.includes('antique') || q.includes('앤티크') || q.includes('xo'))) return allDB.hine_antique_xo;
       if ((q.includes('테스롱') || q.includes('테세롱') || q.includes('tesseron')) && q.includes('53')) return allDB.tesseron_lot_53;
+      if (q.includes('샤토드로바드') || q.includes('로바드') || q.includes('laubade')) return allDB.chateau_laubade_xo;
       if ((q.includes('샤보') || q.includes('chabot')) && (q.includes('xo') || q.includes('armagnac') || q.includes('아르마냑'))) return allDB.chabot_armagnac_xo;
+      if ((q.includes('불라') || q.includes('boulard')) && (q.includes('xo') || q.includes('auguste') || q.includes('calvados') || q.includes('칼바도스'))) return allDB.boulard_calvados_xo;
       if ((q.includes('토레스') || q.includes('torres')) && q.includes('15')) return allDB.torres_15_brandy;
-      if (q.includes('포스퀘어') || q.includes('foursquare')) return allDB.foursquare_ecs;
+      if ((q.includes('플랜터레이') || q.includes('플랜테이션') || q.includes('planteray') || q.includes('plantation')) && (q.includes('파인애플') || q.includes('pineapple') || q.includes('스티긴스') || q.includes('stiggins'))) return allDB.planteray_stiggins_pineapple;
+      if (q.includes('자카파') || q.includes('zacapa')) {
+        if (q.includes('xo') || q.includes('엑스오')) return allDB.ron_zacapa_xo;
+        return allDB.ron_zacapa_23;
+      }
+      if (q.includes('디플로마티코') || q.includes('diplomatico')) {
+        if (q.includes('앰배서더') || q.includes('엠버서더') || q.includes('ambassador')) return allDB.diplomatico_ambassador;
+        return allDB.diplomatico_reserva;
+      }
+      if (q.includes('포스퀘어') || q.includes('foursquare')) {
+        if (q.includes('터치스톤') || q.includes('touchstone') || q.includes('xxii') || q.includes('22')) return allDB.foursquare_touchstone;
+        return allDB.foursquare_ecs;
+      }
       if (q.includes('햄프든') || q.includes('hampden')) return allDB.hampden_estate_8;
       if ((q.includes('애플턴') || q.includes('appleton')) && q.includes('12')) return allDB.appleton_estate_12;
       if ((q.includes('엘도라도') || q.includes('eldorado')) && q.includes('15')) return allDB.el_dorado_15;
       if ((q.includes('하바나클럽') || q.includes('havanaclub')) && q.includes('7')) return allDB.havana_club_7;
       if ((q.includes('플로르데카냐') || q.includes('flordecana')) && q.includes('18')) return allDB.flor_de_cana_18;
-      if (q.includes('카로니') || q.includes('caroni')) return allDB.caroni_vintage_rum;
+      if (q.includes('카로니') || q.includes('caroni')) {
+        if (q.includes('1998') || q.includes('23')) return allDB.caroni_1998_trinidad_rum;
+        return allDB.caroni_vintage_rum;
+      }
       // =========================================================================
       // ⏱️ [해외 위스키 브랜드 + 연도(12, 14, 15, 17, 18, 21, 25, 30년) 정밀 매칭]
       // =========================================================================
@@ -4551,8 +4776,9 @@
       return Boolean(
         item.isIndependentBottling ||
         item.ibBrand ||
-        (key && String(key).startsWith('ib_')) ||
-        String(item.name || '').includes('독립병입')
+        (key && (String(key).startsWith('ib_') || String(key).includes('_ib') || String(key).startsWith('suljang_'))) ||
+        String(item.name || '').includes('독립병입') ||
+        /\b(?:IB|Single\s*Cask)\b/i.test(String(item.name || ''))
       );
     }
 
@@ -4597,7 +4823,7 @@
       const hasK = (...tokens) => tokens.some(t => q.includes(t));
 
       if (hasK(
-        '독립병입', '시그나토리', 'signatory', 'symingtonschoice', 'caskstrengthcollection', 'unchillfilteredcollection',
+        '독립병입', '술장', 'suljang', '시그나토리', 'signatory', 'symingtonschoice', 'caskstrengthcollection', 'unchillfilteredcollection',
         '고든앤맥페일', 'macphail', 'macphails', 'gordonmacphail', 'connoisseurschoice', 'spiritofscotland',
         '카른모어', 'carnmor', 'strictlylimited', 'celebrationofthecask', 'morrisonscotchwhisky',
         '케이든헤드', 'cadenhead', 'warehousetasting', '스코치몰트위스키소사이어티', 'scotchmaltwhiskysociety',
@@ -5131,6 +5357,8 @@
       // 0. 술장(SULJANG) 신규 IB 보틀 우선 매칭 (signature ≈ signatory 오인식 방지)
       if (has('torabhaig', '토라벡') && (has('1210', '2018', '2026', 'signaturereserve') || info.agedYears === 8)) return db.suljang_torabhaig_8_ib;
       if (has('ur002') || (has('clynelish', '크라이넬리쉬', '클라이넬리쉬') && has('2014') && (has('2026') || info.agedYears === 11))) return db.suljang_clynelish_11_ib;
+      if (has('술장', 'suljang') && has('스프링뱅크', 'springbank')) return db.suljang_springbank_exclusive_ib;
+      if (has('술장', 'suljang') && has('벤네비스', 'bennevis')) return db.suljang_ben_nevis_single_cask;
 
       // 1. 시그나토리 빈티지 (100 Proof / Symington's Choice / Un-Chillfiltered / Cask Strength / Edradour)
       const isSignatory100Proof = /\b100\s*proof\b/i.test(fixed) && !has('portaskaig', '포트아스케익');
@@ -5150,7 +5378,7 @@
 
       // 2. 고든 앤 맥페일 (Discovery / Distillery Labels / Connoisseurs Choice / MacPhail's)
       if (has('고든앤맥페일', 'macphail', 'macphails', 'gordonmacphail', 'connoisseurschoice', 'spiritofscotland') || /\bg\s*&\s*m\b/i.test(fixed) || fuzzyHasIbWord(ocrWords, 'macphail', 2) || (/\bgordon\b/i.test(fixed) && /\b(elgin|speyside|connoisseurs|discovery|distillery\s*labels)\b/i.test(fixed))) {
-        if (has('모르트락', 'mortlach') && (!info.agedYears || info.agedYears === 15)) return db.ib_gordon_mortlach_15;
+        if (has('모르트락', '몰트락', 'mortlach') && (!info.agedYears || info.agedYears === 15)) return db.gordon_macphail_mortlach_15 || db.ib_gordon_mortlach_15;
         if (has('connoisseurschoice', '코노세어스')) return enrichIbItem(db.ib_gm_connoisseurs_choice || db.ib_gordon_macphail, fixed);
         if (/\bdiscovery\b/i.test(fixed) || has('디스커버리')) return enrichIbItem(db.ib_gm_discovery_bunnahabhain || db.ib_gordon_macphail, fixed);
         if (has('링크우드', 'linkwood') && (!info.agedYears || info.agedYears === 15)) return db.ib_gm_linkwood_15 || enrichIbItem(db.ib_gordon_macphail, fixed);
@@ -5195,7 +5423,10 @@
         return db.ib_sutherland_clynelish_8;
       }
       if (/\bsmws\b/i.test(fixed) || has('스코치몰트위스키소사이어티', 'scotchmaltwhiskysociety') || Boolean(info.smwsCode)) return enrichIbItem(db.ib_smws, fixed);
-      if (has('케이든헤드', 'cadenhead', 'warehousetasting') || fuzzyHasIbWord(ocrWords, 'cadenhead', 2)) return enrichIbItem(db.ib_cadenhead, fixed);
+      if (has('케이든헤드', 'cadenhead', 'warehousetasting') || fuzzyHasIbWord(ocrWords, 'cadenhead', 2)) {
+        if (has('보모어', 'bowmore') && (!info.agedYears || info.agedYears === 18)) return db.cadenhead_original_bowmore_18 || enrichIbItem(db.ib_cadenhead, fixed);
+        return enrichIbItem(db.ib_cadenhead, fixed);
+      }
       if (has('스카라부스', '스카라버스', 'scarabus') || fuzzyHasIbWord(ocrWords, 'scarabus', 1)) return db.ib_hunter_laing_scarabus || db.ib_hunter_laing;
       if (has('헌터랭', 'hunterlaing', 'oldmaltcask', 'hepburnschoice', 'firsteditions', 'thesovereign')) return enrichIbItem(db.ib_hunter_laing, fixed);
       if (has('베리브라더스', 'berrybros', 'berrybrosrudd', 'berrysown')) return enrichIbItem(db.ib_berry_bros, fixed);
@@ -5664,6 +5895,17 @@
           if (expertSrc) expertSrc.innerText = 'WWA / IWSC / RateBeer';
           if (expertScore) expertScore.innerText = item.salesRank || '🏆 글로벌 공인 랭킹 상위권';
           if (expertNote) expertNote.innerText = `"${item.tasteDesc}"`;
+        }
+      }
+
+      // 🔨 해외 경매(Auction) 낙찰가 바인딩
+      const auctionEl = document.getElementById('lensAuctionPrice');
+      if (auctionEl) {
+        if (item.globalAuctionPrice) {
+          auctionEl.innerText = `🔨 해외 경매(Auction) 낙찰가: ${item.globalAuctionPrice}`;
+          auctionEl.style.display = 'block';
+        } else {
+          auctionEl.style.display = 'none';
         }
       }
 
@@ -6724,7 +6966,7 @@
         } else if (cat === 'beer') {
           match = cLower.includes('맥주') || cLower.includes('스타우트') || cLower.includes('에일') || cLower.includes('라거') || cLower.includes('트라피스트');
         } else if (cat === 'brandy') {
-          match = cLower.includes('아르마냐크') || cLower.includes('코냑') || cLower.includes('브랜디') || cLower.includes('칼바도스');
+          match = cLower.includes('아르마냐크') || cLower.includes('코냑') || cLower.includes('브랜디') || cLower.includes('칼바도스') || cLower.includes('럼') || cLower.includes('rum');
         } else if (cat === 'sake') {
           match = cLower.includes('사케') || cLower.includes('준마이') || cLower.includes('다이긴죠');
         } else if (cat === 'korea') {
