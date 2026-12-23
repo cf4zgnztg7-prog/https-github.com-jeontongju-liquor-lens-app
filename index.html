@@ -1500,7 +1500,7 @@
             <div style="font-size: 14.5px; font-weight: 800; color: #fff;">여기를 터치하여 술병 라벨을 촬영하세요</div>
             <div style="font-size: 11.5px; color: #94a3b8; margin-top: 6px; line-height: 1.45;">
               💡 라벨 글자가 화면 중앙에 크게 들어오게 찍으면 인식률이 높아집니다<br/>
-              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 브랜디 · 럼 · 사케 · 와인 · 수입맥주 404종+ 정밀 분석</span>
+              <span style="color: #64748b;">전통주 · 위스키 · 버번 · 브랜디 · 럼 · 사케 · 백주 · 와인 · 리큐르 417종+ 정밀 분석</span>
             </div>
           </div>
         </div>
@@ -1524,7 +1524,7 @@
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25); border-radius: 12px; padding: 7px 12px; margin-top: 12px; font-size: 11.5px;">
           <div style="display: flex; align-items: center; gap: 6px; color: #38bdf8; font-weight: 700;">
             <span style="display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; animation: pulse 1.5s infinite;"></span>
-            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v65)</span>
+            <span id="liquorDbSyncStatus">신상 술 & 실시간 시세 자동 동기화 가동 중 (v66)</span>
           </div>
           <button onclick="syncLatestLiquorDatabaseFromRemote(true)" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(56,189,248,0.3); color: #e0f2fe; padding: 3px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; cursor: pointer;">
             🔄 최신 DB 갱신
@@ -3650,7 +3650,7 @@
     if (refreshShortcutBtn) {
       refreshShortcutBtn.onclick = async () => {
         refreshShortcutBtn.disabled = true;
-        showToast('🔄 캐시 정리 및 최신 버전(v65) 즉시 불러오는 중...');
+        showToast('🔄 캐시 정리 및 최신 버전(v66) 즉시 불러오는 중...');
         try {
           try { localStorage.removeItem('liquor_db_ota_cache_v1'); } catch (_) {}
           const cleanupTask = (async () => {
@@ -4201,7 +4201,7 @@
             const cachedDb = JSON.parse(cachedRaw);
             if (cachedDb && typeof cachedDb === 'object' && !Array.isArray(cachedDb) && Object.keys(cachedDb).length > 0) {
               window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, cachedDb);
-              if (statusEl) statusEl.innerText = `주류 DB ${Object.keys(window.GLOBAL_LIQUOR_DATABASE).length}종 즉시 가동 중 (v65)`;
+              if (statusEl) statusEl.innerText = `주류 DB ${Object.keys(window.GLOBAL_LIQUOR_DATABASE).length}종 즉시 가동 중 (v66)`;
             }
           }
         } catch (_) {}
@@ -4220,7 +4220,7 @@
             window.GLOBAL_LIQUOR_DATABASE = Object.assign({}, window.GLOBAL_LIQUOR_DATABASE || {}, parsed);
             try { localStorage.setItem('liquor_db_ota_cache_v1', JSON.stringify(parsed)); } catch (_) {}
             const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE).length;
-            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v65)`;
+            if (statusEl) statusEl.innerText = `최신 주류 ${count}종 실시간 동기화 완료 (v66)`;
             if (isManual) showToast(`✨ 최신 주류 데이터 ${count}종 고속 동기화 완료!`);
             return;
           }
@@ -4231,7 +4231,7 @@
       }
       if (statusEl) {
         const count = Object.keys(window.GLOBAL_LIQUOR_DATABASE || {}).length;
-        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v65)`;
+        statusEl.innerText = `주류 DB ${count}종 정상 가동 중 (v66)`;
       }
     };
 
@@ -4672,6 +4672,24 @@
       if (q.includes('마오타이') || q.includes('모태주') || q.includes('maotai') || q.includes('moutai') || q.includes('茅台')) {
         return allDB.maotai;
       }
+      if (q.includes('우량예') || q.includes('오량액') || q.includes('wuliangye') || q.includes('五粮液') || q.includes('五糧液')) return allDB.wuliangye_52;
+      if (q.includes('수정방') || q.includes('수이징팡') || q.includes('shuijingfang') || q.includes('水井坊')) return allDB.shuijingfang_52;
+      if (q.includes('연태고량') || q.includes('연태골드') || q.includes('yantaigold') || q.includes('烟台古酿')) return allDB.yantai_gold_38;
+      if (q.includes('공부가주') || q.includes('kongfujia') || q.includes('孔府家酒')) return allDB.kongfujia_39;
+      if (q.includes('그레이구스') || q.includes('greygoose')) return allDB.grey_goose;
+      if (q.includes('앱솔루트') || q.includes('absolut')) return allDB.absolut_vodka;
+      if (q.includes('벨베디어') || q.includes('belvedere')) return allDB.belvedere_vodka;
+      if (q.includes('클라세아줄') || q.includes('claseazul')) {
+        if (q.includes('플라타') || q.includes('plata')) return allDB.clase_azul_plata;
+        return allDB.clase_azul_reposado;
+      }
+      if (q.includes('패트론') || q.includes('patron')) return allDB.patron_silver;
+      if (q.includes('캄파리') || q.includes('campari')) return allDB.campari;
+      if (q.includes('아페롤') || q.includes('aperol')) return allDB.aperol;
+      if (q.includes('쿠앵트로') || q.includes('코앵트로') || q.includes('cointreau')) return allDB.cointreau;
+      if (q.includes('그랑마르니에') || q.includes('grandmarnier')) return allDB.grand_marnier;
+      if (q.includes('디사론노') || q.includes('아마레또') || q.includes('disaronno') || q.includes('amaretto')) return allDB.disaronno;
+      if (q.includes('깔루아') || q.includes('칼루아') || q.includes('kahlua')) return allDB.kahlua;
       if (q.includes('화요53') || (q.includes('화요') && q.includes('골드'))) {
         return allDB.hwayo53_gold;
       }
@@ -6457,10 +6475,13 @@
           ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1400, mode: 'otsu' }), lang: 'eng', psm: '6', label: '자동 이진화' });
           ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.08, ry: 0.06, rw: 0.84, rh: 0.88, maxDim: 1250, rotateDeg: -90, mode: 'contrast' }), lang: 'eng+kor', psm: '6', label: '세로라벨 회전' });
           ocrInputs.push({ src: buildOcrCanvas(testImg, { ...cropOpts, maxDim: 1250, mode: 'gold' }), lang: 'eng+kor', psm: '6', label: '금박/색상 분리' });
+          ocrInputs.push({ src: enhancedFront, lang: 'jpn', psm: '6', label: '일본어·한자 라벨 정밀' });
+          ocrInputs.push({ src: buildOcrCanvas(testImg, { rx: 0.08, ry: 0.06, rw: 0.84, rh: 0.88, maxDim: 1300, rotateDeg: -90, mode: 'contrast' }), lang: 'jpn', psm: '6', label: '세로 한자라벨(사케·백주)' });
         } catch (prepErr) {
           console.warn("OCR Preprocess note:", prepErr);
           ocrInputs.push({ src: compressedImg, lang: 'eng', psm: '6', label: '원본 영문' });
           ocrInputs.push({ src: compressedImg, lang: 'eng+kor', psm: '6', label: '원본 한글·영문' });
+          ocrInputs.push({ src: compressedImg, lang: 'jpn', psm: '6', label: '원본 일본어·한자' });
         }
 
         const ocrResults = [];

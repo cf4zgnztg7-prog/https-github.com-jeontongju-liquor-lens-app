@@ -184,7 +184,9 @@
       "발렌타인21년",
       "ballantines 21",
       "발렌타인"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "ballantines_30": {
     "name": "발렌타인 30년 (Ballantine's 30)",
@@ -256,7 +258,9 @@
       "발베니더블우드",
       "balvenie 12",
       "balvenie"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "suntory_kakubin": {
     "name": "산토리 가쿠빈 (Suntory Kakubin 角瓶)",
@@ -291,7 +295,9 @@
       "하이볼",
       "산토리하이볼",
       "kakubin"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "balvenie_caribbean": {
     "name": "발베니 14년 캐리비안 캐스크 (The Balvenie 14 Caribbean Cask)",
@@ -325,7 +331,9 @@
       "balvenie 14",
       "발베니 럼",
       "balvenie"
-    ]
+    ],
+    "globalExpertSource": "RumX & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 대표 럼 셀렉션"
   },
   "ardbeg_uigeadail": {
     "name": "아드벡 우가달 (Ardbeg Uigeadail C.S)",
@@ -359,7 +367,9 @@
       "ardbeg",
       "uigeadail",
       "아일라피트"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "pappy_van_winkle": {
     "name": "패피 반 윙클 15년/20년 [전설의 버번] (Pappy Van Winkle)",
@@ -395,7 +405,9 @@
       "패피",
       "반윙클",
       "버번위스키"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "blantons_original": {
     "name": "블랑톤스 싱글배럴 (Blanton's Original Single Barrel)",
@@ -430,7 +442,9 @@
       "blantons",
       "말뚜껑",
       "싱글배럴"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "woodford_reserve": {
     "name": "우드포드 리저브 (Woodford Reserve)",
@@ -463,7 +477,9 @@
       "우포리",
       "woodford reserve",
       "버번"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "yamazaki12": {
     "name": "야마자키 12년 (Yamazaki 12 Single Malt)",
@@ -575,7 +591,9 @@
       "야마자키증류소",
       "yamazaki distillery",
       "야마자키핸드필"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "hibiki_harmony": {
     "name": "히비키 재패니즈 하모니 (Hibiki Japanese Harmony)",
@@ -609,7 +627,9 @@
       "hibiki",
       "hibiki harmony",
       "향위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "hibiki21": {
     "name": "히비키 21년 [세계 최고 블렌디드] (Hibiki 21)",
@@ -643,7 +663,9 @@
       "히비키21년",
       "hibiki 21",
       "히비키 21"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "domaine_de_charron": {
     "name": "도멘 드 샤롱 바스-아르마냐크 2015 바코 C.S (Domaine de Charron)",
@@ -684,7 +706,9 @@
       "cask strength",
       "도멘 드 샤롱",
       "2015"
-    ]
+    ],
+    "globalExpertSource": "Cognac Expert & IWSC",
+    "globalExpertScore": "⭐ 클래식 브랜디·코냑 대표작"
   },
   "laberdolive": {
     "name": "라바돌리브 바스-아르마냐크 빈티지 (Laberdolive Bas-Armagnac)",
@@ -718,7 +742,9 @@
       "laberdolive",
       "라베르돌리브",
       "바스아르마냐크"
-    ]
+    ],
+    "globalExpertSource": "Cognac Expert & IWSC",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "louis_xiii": {
     "name": "루이 13세 코냑 (Louis XIII de Rémy Martin)",
@@ -753,7 +779,9 @@
       "레미마틴루이13세",
       "루이십삼세",
       "코냑"
-    ]
+    ],
+    "globalExpertSource": "Cognac Expert & IWSC",
+    "globalExpertScore": "⭐ 클래식 브랜디·코냑 대표작"
   },
   "hennessy_xo": {
     "name": "헤네시 XO 코냑 (Hennessy X.O Cognac)",
@@ -787,7 +815,9 @@
       "hennessy",
       "hennessy xo",
       "꼬냑"
-    ]
+    ],
+    "globalExpertSource": "Cognac Expert & IWSC",
+    "globalExpertScore": "⭐ 클래식 브랜디·코냑 대표작"
   },
   "calvados_drouin": {
     "name": "크리스티앙 드루앵 칼바도스 XO (Christian Drouin Calvados)",
@@ -821,7 +851,9 @@
       "calvados",
       "사과브랜디",
       "크리스티앙드루앵"
-    ]
+    ],
+    "globalExpertSource": "Cognac Expert & IWSC",
+    "globalExpertScore": "⭐ 클래식 브랜디·코냑 대표작"
   },
   "ron_zacapa_23": {
     "name": "론 자카파 23 (Ron Zacapa Centenario 23)",
@@ -856,7 +888,9 @@
       "ron zacapa",
       "럼",
       "rum"
-    ]
+    ],
+    "globalExpertSource": "RumX & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 대표 럼 셀렉션"
   },
   "diplomatico_reserva": {
     "name": "디플로마티코 레세르바 익스클루시바 (Diplomático Reserva Exclusiva)",
@@ -889,7 +923,9 @@
       "diplomatico",
       "디플로마티코익스클루시바",
       "다크럼"
-    ]
+    ],
+    "globalExpertSource": "RumX & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 대표 럼 셀렉션"
   },
   "plantation_xo": {
     "name": "플랜테이션 XO 20주년 (Plantation XO 20th Anniversary)",
@@ -922,7 +958,9 @@
       "플랜테이션xo",
       "plantation xo",
       "plantation"
-    ]
+    ],
+    "globalExpertSource": "Cognac Expert & IWSC",
+    "globalExpertScore": "⭐ 클래식 브랜디·코냑 대표작"
   },
   "don_julio_1942": {
     "name": "돈 훌리오 1942 (Don Julio 1942 아네호 데킬라)",
@@ -957,7 +995,9 @@
       "don julio 1942",
       "1942데킬라",
       "데킬라"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 바텐더·홈텐딩 필수 스피릿"
   },
   "clase_azul_reposado": {
     "name": "클라세 아줄 레포사도 (Clase Azul Reposado)",
@@ -991,7 +1031,9 @@
       "clase azul",
       "도자기데킬라",
       "클라세아줄레포사도"
-    ]
+    ],
+    "globalExpertSource": "DailyShot 4.9/5 & SFWSC",
+    "globalExpertScore": "👑 럭셔리 데킬라 인기 1위"
   },
   "monkey_47": {
     "name": "몽키 47 슈바르츠발트 드라이 진 (Monkey 47 Schwarzwald Dry Gin)",
@@ -1025,7 +1067,9 @@
       "독일진",
       "프리미엄진",
       "진"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 바텐더·홈텐딩 필수 스피릿"
   },
   "hendricks_gin": {
     "name": "헨드릭스 진 (Hendrick's Gin)",
@@ -1058,7 +1102,9 @@
       "hendricks",
       "헨드릭스진",
       "오이진"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 바텐더·홈텐딩 필수 스피릿"
   },
   "domperignon": {
     "name": "돔 페리뇽 빈티지 (Dom Pérignon Vintage)",
@@ -1096,7 +1142,9 @@
       "돔페",
       "상파뉴",
       "샴페인"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "sassicaia": {
     "name": "사시카이아 (Sassicaia 슈퍼투스칸)",
@@ -1130,7 +1178,9 @@
       "sassicaia",
       "슈퍼투스칸",
       "와인"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "chateau_d_yquem": {
     "name": "샤토 디켐 (Château d'Yquem 소테른 프리미에 크뤼 수페리어)",
@@ -1207,7 +1257,9 @@
       "十四代",
       "주욘다이",
       "사케"
-    ]
+    ],
+    "globalExpertSource": "IWC Sake & 일본 주류 랭킹",
+    "globalExpertScore": "⭐ 일본 정통 인기 레이블"
   },
   "dassai23": {
     "name": "닷사이 23 준마이다이긴죠 (獺祭 23)",
@@ -1282,7 +1334,9 @@
       "moutai",
       "모태주",
       "백주"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "westvleteren12": {
     "name": "베스트블레테렌 12 (Westvleteren 12 트라피스트)",
@@ -1357,7 +1411,9 @@
       "bourbon county",
       "버번배럴",
       "한정판맥주"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "cass_fresh": {
     "name": "카스 프레시 (Cass Fresh)",
@@ -1393,7 +1449,9 @@
       "오비맥주",
       "카스맥주",
       "국민맥주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "terra_lager": {
     "name": "테라 (TERRA 리얼탄산 라거)",
@@ -1429,7 +1487,9 @@
       "리얼탄산",
       "하이트진로맥주",
       "테슬라"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "kelly_lager": {
     "name": "켈리 (Kelly 더블숙성 라거)",
@@ -1463,7 +1523,9 @@
       "켈리맥주",
       "하이트진로",
       "석구맥주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "heineken_original": {
     "name": "하이네켄 오리지널 (Heineken Original)",
@@ -1497,7 +1559,9 @@
       "초록캔",
       "하이네켄오리지널",
       "하이네켄맥주"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "asahi_superdry": {
     "name": "아사히 수퍼드라이 생맥주캔 (Asahi Super Dry)",
@@ -1532,7 +1596,9 @@
       "asahi",
       "왕뚜껑맥주",
       "아사히맥주"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "blanc1664": {
     "name": "크로넨버그 1664 블랑 (Kronenbourg 1664 Blanc)",
@@ -1567,7 +1633,9 @@
       "blanc",
       "1664 blanc",
       "블랑맥주"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "guinness_draught": {
     "name": "기네스 드라프트 (Guinness Draught)",
@@ -1639,7 +1707,9 @@
       "pilsner urquell",
       "체코맥주",
       "우르켈"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "duvel": {
     "name": "듀벨 (Duvel 벨기에 골든 스트롱 에일)",
@@ -1673,7 +1743,9 @@
       "악마의맥주",
       "벨기에맥주",
       "골든에일"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "paulaner_weissbier": {
     "name": "파울라너 뮌헨 바이스비어 (Paulaner Hefe-Weissbier)",
@@ -1707,7 +1779,9 @@
       "paulaner",
       "독일밀맥주",
       "파울라너맥주"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "suntory_yamazaki_barrel_beer": {
     "name": "산토리 마스터스 드림 [야마자키 증류소 배럴 에이지드 한정판]",
@@ -1746,7 +1820,9 @@
       "야마자키숙성맥주",
       "마스터즈드림",
       "산토리배럴"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "suntory_hakushu_barrel_beer": {
     "name": "산토리 마스터스 드림 [하쿠슈 증류소 배럴 에이지드 한정판]",
@@ -1780,7 +1856,9 @@
       "하쿠슈배럴",
       "hakushu beer",
       "마스터스드림하쿠슈"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "innis_and_gunn_oak": {
     "name": "인니스 앤 건 오리지널 [스코틀랜드 싱글몰트 오크통 숙성 맥주]",
@@ -1814,7 +1892,9 @@
       "위스키맥주",
       "오크통맥주",
       "위스키숙성맥주"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "sarak": {
     "name": "사락 (SARAK 33)",
@@ -1848,7 +1928,9 @@
       "sarak",
       "보해사락",
       "보해양조"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "sarak_gold": {
     "name": "사락 GOLD (SARAK GOLD)",
@@ -1899,7 +1981,9 @@
       "선양",
       "사락한정판",
       "보해골드"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hwayo53_gold": {
     "name": "화요 53 골드 [용무늬 백자 한정판] (HWAYO 53 Gold)",
@@ -1934,7 +2018,9 @@
       "hwayo 53",
       "화요한정판",
       "화요"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "haechang18": {
     "name": "해창 18도 [롤스로이스 막걸리 한정판]",
@@ -1969,7 +2055,9 @@
       "해창 18도",
       "롤스로이스막걸리",
       "해창"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "ib_gordon_macphail": {
     "name": "[독립병입사] 고든 앤 맥페일 (Gordon & MacPhail / G&M)",
@@ -2006,7 +2094,9 @@
       "디스커버리",
       "독립병입g&m",
       "독립병입회사"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_signatory_vintage": {
     "name": "[독립병입사] 시그나토리 빈티지 (Signatory Vintage)",
@@ -2042,7 +2132,9 @@
       "signatory vintage",
       "언칠필터드",
       "독립병입시그나토리"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_cadenhead": {
     "name": "[독립병입사] 케이든헤드 (Wm Cadenhead's)",
@@ -2076,7 +2168,9 @@
       "cadenhead",
       "cadenheads",
       "독립병입케이든헤드"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_smws": {
     "name": "[독립병입협회] SMWS (The Scotch Malt Whisky Society)",
@@ -2111,7 +2205,9 @@
       "초록병",
       "독립병입smws",
       "캐스크코드"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_samaroli": {
     "name": "[독립병입사] 사마롤리 (Samaroli)",
@@ -2145,7 +2241,9 @@
       "samaroli",
       "실바노사마롤리",
       "독립병입사마롤리"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_douglas_laing": {
     "name": "[독립병입사] 더글라스 랭 (Douglas Laing & Co.)",
@@ -2181,7 +2279,9 @@
       "xop",
       "빅피트",
       "독립병입더글라스랭"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_adelphi": {
     "name": "[독립병입사] 아델피 (Adelphi Distillery)",
@@ -2215,7 +2315,9 @@
       "adelphi",
       "아드나머칸",
       "독립병입아델피"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_encantada": {
     "name": "[독립병입사] 렝캉타다 (L'Encantada Bas-Armagnac)",
@@ -2251,7 +2353,9 @@
       "타투라벨",
       "아르마냐크독립병입",
       "독립병입렝캉타다"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_velier": {
     "name": "[독립병입사] 벨리에 (Velier / Luca Gargano)",
@@ -2288,7 +2392,9 @@
       "caroni",
       "독립병입벨리에",
       "럼독립병입"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_charron": {
     "name": "[도멘 자체 독립배럴] 도멘 드 샤롱 바스-아르마냐크 (Domaine de Charron)",
@@ -2325,7 +2431,9 @@
       "바코",
       "얼룩말",
       "샤롱아르마냐크"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_kimchangsoo": {
     "name": "[K-독립병입] 김창수 위스키 독립병입 셀렉션 (KCS Independent Bottling)",
@@ -2359,7 +2467,9 @@
       "김창수ib",
       "kcs ib",
       "김창수캐스크"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_carn_mor": {
     "name": "[독립병입사] 카른 모어 (Càrn Mòr / Morrison Scotch Whisky)",
@@ -2396,7 +2506,9 @@
       "모리슨",
       "스트릭틀리리미티드",
       "독립병입카른모어"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_hunter_laing": {
     "name": "[독립병입사] 헌터 랭 (Hunter Laing & Co. / OMC)",
@@ -2431,7 +2543,9 @@
       "올드몰트캐스크",
       "omc",
       "독립병입헌터랭"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_berry_bros": {
     "name": "[독립병입사] 베리 브라더스 앤 러드 (Berry Bros. & Rudd / BBR)",
@@ -2466,7 +2580,9 @@
       "bbr",
       "berry bros",
       "독립병입bbr"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_elixir_smos": {
     "name": "[독립병입사] 엘릭서 / SMOS (The Single Malts of Scotland)",
@@ -2502,7 +2618,9 @@
       "수킨더싱",
       "elixir",
       "독립병입smos"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_thompson_bros": {
     "name": "[독립병입사] 톰슨 브라더스 (Thompson Bros. / Dornoch)",
@@ -2537,7 +2655,9 @@
       "도녹",
       "도녹캐슬",
       "독립병입톰슨"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_blackadder": {
     "name": "[독립병입사] 블랙애더 로우 캐스크 (Blackadder Raw Cask)",
@@ -2572,7 +2692,9 @@
       "로우캐스크",
       "raw cask",
       "독립병입블랙애더"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_wemyss": {
     "name": "[독립병입사] 위미스 몰트 (Wemyss Malts)",
@@ -2608,7 +2730,9 @@
       "wemyss malts",
       "스파이스킹",
       "독립병입위미스"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_duncan_taylor": {
     "name": "[독립병입사] 던컨 테일러 (Duncan Taylor / The Octave)",
@@ -2643,7 +2767,9 @@
       "duncan taylor",
       "octave",
       "독립병입던컨테일러"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "aramasa_no6": {
     "name": "아라마사 넘버식스 X-Type (新政 No.6 X-Type)",
@@ -2679,7 +2805,9 @@
       "aramasa",
       "no.6",
       "사케"
-    ]
+    ],
+    "globalExpertSource": "IWC Sake & 일본 주류 랭킹",
+    "globalExpertScore": "⭐ 일본 정통 인기 레이블"
   },
   "zikon_special": {
     "name": "지콘 토쿠베츠 준마이 (而今 特別純米)",
@@ -2714,7 +2842,9 @@
       "jikon",
       "토쿠베츠준마이",
       "지콘사케"
-    ]
+    ],
+    "globalExpertSource": "IWC Sake & 일본 주류 랭킹",
+    "globalExpertScore": "⭐ 일본 정통 인기 레이블"
   },
   "chichibu_ichiros_malt": {
     "name": "치치부 이치로스 몰트 더 더블 디스틸러리즈 (Ichiro's Malt DD)",
@@ -2750,7 +2880,9 @@
       "ichiros malt",
       "리프시리즈",
       "이치로위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "armand_de_brignac_gold": {
     "name": "아르망 드 브리냑 브륏 골드 [스페이드 샴페인] (Armand de Brignac Ace of Spades)",
@@ -2785,7 +2917,9 @@
       "armand de brignac",
       "스페이드샴페인",
       "골드샴페인"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "chamisul_fresh": {
     "name": "참이슬 후레쉬 (Chamisul Fresh Soju)",
@@ -2821,7 +2955,9 @@
       "chamisul",
       "이슬이",
       "하이트진로소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "saero_soju": {
     "name": "새로 소주 [제로슈거] (Saero Zero Sugar Soju)",
@@ -2856,7 +2992,9 @@
       "saero",
       "제로슈거소주",
       "롯데새로"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "jinro_is_back": {
     "name": "진로 이즈 백 / 진로 골드 (Jinro Is Back)",
@@ -2892,7 +3030,9 @@
       "진로골드",
       "jinro",
       "두꺼비소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hwayo_25": {
     "name": "화요 25도 (Hwayo 25 Premium Soju)",
@@ -2928,7 +3068,9 @@
       "hwayo",
       "hwayo25",
       "광주요소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hwayo_41": {
     "name": "화요 41도 (Hwayo 41 High Proof Soju)",
@@ -2961,7 +3103,9 @@
       "화요41도",
       "hwayo41",
       "화요고도수"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "ilpoom_jinro_25": {
     "name": "일품진로 25도 (Ilpoom Jinro 25)",
@@ -2994,7 +3138,9 @@
       "일품진로25",
       "ilpoom jinro",
       "진로증류주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "won_soju_original": {
     "name": "원소주 오리지널 (Won Soju Original)",
@@ -3028,7 +3174,9 @@
       "won soju",
       "박재범소주",
       "원스피리츠"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "johnnie_walker_black": {
     "name": "조니워커 블랙 라벨 (Johnnie Walker Black Label)",
@@ -3061,7 +3209,9 @@
       "조니블랙",
       "johnnie walker black",
       "조니워커12년"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "ballantines_17": {
     "name": "발렌타인 17년 (Ballantine's 17 Blended Scotch)",
@@ -3094,7 +3244,9 @@
       "발렌타인17년",
       "ballantines 17",
       "발렌타인위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "jack_daniels_no7": {
     "name": "잭다니엘 Old No.7 (Jack Daniel's Tennessee Whiskey)",
@@ -3129,7 +3281,9 @@
       "jack daniels",
       "잭콕",
       "테네시위스키"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "jameson_standard": {
     "name": "제임슨 오리지널 (Jameson Irish Whiskey)",
@@ -3162,7 +3316,9 @@
       "제임슨위스키",
       "jameson",
       "아이리시위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "jim_beam_white": {
     "name": "짐빔 화이트 라벨 (Jim Beam White Kentucky Bourbon)",
@@ -3196,7 +3352,9 @@
       "jim beam",
       "짐빔하이볼",
       "버번위스키"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glenfiddich_12": {
     "name": "글렌피딕 12년 (Glenfiddich 12 Single Malt)",
@@ -3230,7 +3388,9 @@
       "글렌피딕12년",
       "glenfiddich",
       "glenfiddich12"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "talisker_10": {
     "name": "탈리스커 10년 (Talisker 10 Single Malt)",
@@ -3264,7 +3424,9 @@
       "탈리스커10년",
       "talisker",
       "피트위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "boksoondoga_hand": {
     "name": "복순도가 손막걸리 (Boksoondoga Traditional Rice Wine)",
@@ -3298,7 +3460,9 @@
       "boksoondoga",
       "샴페인막걸리",
       "탄산막걸리"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "lagavulin_16": {
     "name": "라가불린 16년 (Lagavulin 16 Single Malt)",
@@ -3333,7 +3497,9 @@
       "lagavulin",
       "lagavulin16",
       "피트위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "laphroaig_10": {
     "name": "라프로익 10년 (Laphroaig 10 Single Malt)",
@@ -3367,7 +3533,9 @@
       "라프로익10년",
       "laphroaig",
       "laphroaig10"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "bowmore_12": {
     "name": "보모어 12년 (Bowmore 12 Single Malt)",
@@ -3401,7 +3569,9 @@
       "보모어12년",
       "bowmore",
       "bowmore12"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glenmorangie_original": {
     "name": "글렌모란지 오리지널 10년 (Glenmorangie The Original 10)",
@@ -3434,7 +3604,9 @@
       "글렌모란지오리지널",
       "glenmorangie",
       "모란지10년"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "monkey_shoulder": {
     "name": "몽키 숄더 (Monkey Shoulder Blended Malt)",
@@ -3467,7 +3639,9 @@
       "몽키숄더위스키",
       "monkey shoulder",
       "원숭이위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "wild_turkey_101": {
     "name": "와일드 터키 101 8년 (Wild Turkey 101 Bourbon)",
@@ -3501,7 +3675,9 @@
       "wild turkey",
       "와턱",
       "버번위스키"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "makers_mark": {
     "name": "메이커스 마크 (Maker's Mark Kentucky Bourbon)",
@@ -3535,7 +3711,9 @@
       "makers mark",
       "빨간왁스위스키",
       "버번"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "buffalo_trace": {
     "name": "버팔로 트레이스 (Buffalo Trace Kentucky Bourbon)",
@@ -3568,7 +3746,9 @@
       "버팔로",
       "buffalo trace",
       "물소버번"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "andong_soju_park": {
     "name": "명인 박재서 안동소주 45도 (Andong Soju 45)",
@@ -3603,7 +3783,9 @@
       "명인안동소주",
       "andong soju",
       "안동소주45도"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "moonbaesool_40": {
     "name": "문배술 40도 (Moonbaesool Heritage 40)",
@@ -3636,7 +3818,9 @@
       "문배주",
       "moonbaesool",
       "국가무형유산술"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "leegangju_25": {
     "name": "전주 이강주 25도 (Leegangju Traditional Spirits)",
@@ -3669,7 +3853,9 @@
       "전주이강주",
       "leegangju",
       "조선3대명주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hansan_sogokju": {
     "name": "한산소곡주 18도 (Hansan Sogokju Rice Wine)",
@@ -3703,7 +3889,9 @@
       "앉은뱅이술",
       "sogokju",
       "백제명주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "seoul_night": {
     "name": "서울의 밤 25도 (Seoul Night Plum Spirits)",
@@ -3737,7 +3925,9 @@
       "seoul night",
       "더한주류",
       "매실증류주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "moet_chandon_imperial": {
     "name": "모엣 & 샹동 임페리얼 (Moët & Chandon Brut Impérial)",
@@ -3771,7 +3961,9 @@
       "moet chandon",
       "모엣",
       "샴페인"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "veuve_clicquot_yellow": {
     "name": "뵈브 클리코 옐로우 라벨 (Veuve Clicquot Yellow Label Brut)",
@@ -3804,7 +3996,9 @@
       "뵈브클리코옐로우",
       "veuve clicquot",
       "노란라벨샴페인"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "montes_alpha_cabernet": {
     "name": "몬테스 알파 카베르네 소비뇽 (Montes Alpha Cabernet Sauvignon)",
@@ -3838,7 +4032,9 @@
       "montes alpha",
       "국민와인",
       "칠레와인"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "bombay_sapphire": {
     "name": "봄베이 사파이어 런던 드라이 진 (Bombay Sapphire Gin)",
@@ -3872,7 +4068,9 @@
       "bombay sapphire",
       "진토닉",
       "파란병진"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 바텐더·홈텐딩 필수 스피릿"
   },
   "absolut_vodka": {
     "name": "앱솔루트 보드카 오리지널 (Absolut Vodka Blue)",
@@ -3905,7 +4103,9 @@
       "앱솔루트보드카",
       "absolut",
       "보드카"
-    ]
+    ],
+    "globalExpertSource": "DailyShot 4.9/5 (보드카 판매 1위)",
+    "globalExpertScore": "⭐ 홈텐딩 보드카 부동의 1위"
   },
   "jose_cuervo_especial": {
     "name": "호세 쿠에르보 에스페샬 레포사도 (Jose Cuervo Especial Gold Tequila)",
@@ -3939,7 +4139,9 @@
       "jose cuervo",
       "데킬라",
       "호세쿠엘보"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 바텐더·홈텐딩 필수 스피릿"
   },
   "jagermeister": {
     "name": "예거마이스터 (Jägermeister Herbal Liqueur)",
@@ -3973,7 +4175,9 @@
       "jagermeister",
       "예거밤",
       "사슴술"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 바텐더·홈텐딩 필수 스피릿"
   },
   "baileys_irish_cream": {
     "name": "베일리스 오리지널 아이리시 크림 (Baileys Irish Cream)",
@@ -4006,7 +4210,9 @@
       "베일리스밀크",
       "baileys",
       "크림리큐르"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "clynelish_14": {
     "name": "크라이넬리쉬 14년 (Clynelish 14 Single Malt)",
@@ -4045,7 +4251,9 @@
       "크넬",
       "크라이넬리쉬14",
       "크라이넬리쉬14년"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "royal_salute_21": {
     "name": "로얄 살루트 21년 (Royal Salute 21 Signature Blend)",
@@ -4080,7 +4288,9 @@
       "royalsalute",
       "로얄살루트위스키",
       "도자기위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glendronach_12": {
     "name": "글렌드로낙 12년 (The GlenDronach 12 Original)",
@@ -4115,7 +4325,9 @@
       "glendronach",
       "드로낙",
       "셰리위스키"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glenallachie_12": {
     "name": "글렌알라키 12년 (The GlenAllachie 12 Single Malt)",
@@ -4150,7 +4362,9 @@
       "glenallachie",
       "알라키",
       "빌리워커"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "the_dalmore_12": {
     "name": "달모어 12년 (The Dalmore 12 Single Malt)",
@@ -4185,7 +4399,9 @@
       "dalmore",
       "킹스맨위스키",
       "사슴위스키"
-    ]
+    ],
+    "globalExpertSource": "RumX & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 대표 럼 셀렉션"
   },
   "oban_14": {
     "name": "오반 14년 (Oban 14 Single Malt)",
@@ -4220,7 +4436,9 @@
       "oban",
       "oban14",
       "하이랜드위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "the_glenlivet_12": {
     "name": "더 글렌리벳 12년 (The Glenlivet 12 Single Malt)",
@@ -4254,7 +4472,9 @@
       "글렌리벳12년",
       "glenlivet",
       "더글렌리벳"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glenfarclas_105": {
     "name": "글렌파클라스 105 (Glenfarclas 105 Cask Strength)",
@@ -4289,7 +4509,9 @@
       "파클라스105",
       "파클105",
       "60도위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "arran_10": {
     "name": "아란 10년 (Arran 10 Single Malt)",
@@ -4324,7 +4546,9 @@
       "arran",
       "arran10",
       "아란위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "russells_reserve_single_barrel": {
     "name": "러셀스 리저브 싱글배럴 (Russell's Reserve Single Barrel Bourbon)",
@@ -4359,7 +4583,9 @@
       "russells reserve",
       "러셀싱배",
       "버번위스키"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "kubota_manju": {
     "name": "쿠보타 만쥬 (久保田 萬寿 Junmai Daiginjo)",
@@ -4394,7 +4620,9 @@
       "만쥬사케",
       "구보다만주",
       "萬寿"
-    ]
+    ],
+    "globalExpertSource": "IWC Sake & 일본 주류 랭킹",
+    "globalExpertScore": "⭐ 일본 정통 인기 레이블"
   },
   "kubota_senju": {
     "name": "쿠보타 센쥬 (久保田 千寿 Ginjo)",
@@ -4428,7 +4656,9 @@
       "kubota senju",
       "센쥬사케",
       "千寿"
-    ]
+    ],
+    "globalExpertSource": "IWC Sake & 일본 주류 랭킹",
+    "globalExpertScore": "⭐ 일본 정통 인기 레이블"
   },
   "gamhongno_40": {
     "name": "평양 감홍로 40도 (Gamhongno Heritage 40)",
@@ -4464,7 +4694,9 @@
       "조선3대명주",
       "별주부전술",
       "붉은소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "chamisul_original_red": {
     "name": "참이슬 오리지널 [빨간뚜껑 20.1도] (Chamisul Classic)",
@@ -4499,7 +4731,9 @@
       "참이슬빨간거",
       "클래식소주",
       "20도소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "chumchurum_soju": {
     "name": "처음처럼 (Chum-Churum Soju)",
@@ -4533,7 +4767,9 @@
       "처음처럼소주",
       "chumchurum",
       "롯데소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hallasan_21": {
     "name": "한라산 소주 21도 (Hallasan Soju 21)",
@@ -4568,7 +4804,9 @@
       "한라산21",
       "hallasan",
       "제주도소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hwayo_53_dragon": {
     "name": "화요 53도 [용문양 보틀] (Hwayo 53 Dragon Edition)",
@@ -4603,7 +4841,9 @@
       "hwayo53",
       "화요용문양",
       "화요백주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hwayo_xp_whisky": {
     "name": "화요 X.P [5년 오크숙성 쌀 위스키 한정판] (Hwayo X.P Premium Oak)",
@@ -4638,7 +4878,9 @@
       "hwayo xp",
       "화요위스키",
       "쌀위스키"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "ilpoom_oak_43": {
     "name": "일품진로 오크43 (Ilpoom Jinro Oak 43)",
@@ -4671,7 +4913,9 @@
       "일품진로오크",
       "오크43",
       "ilpoom oak"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "won_soju_spirit": {
     "name": "원소주 스피릿 24도 (Won Soju Spirit)",
@@ -4704,7 +4948,9 @@
       "원스피릿",
       "won soju spirit",
       "gs25원소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "won_soju_classic": {
     "name": "원소주 클래식 28도 [누룩 숙성 한정판] (Won Soju Classic)",
@@ -4738,7 +4984,9 @@
       "원소주28도",
       "won soju classic",
       "박재범클래식"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "mungyeong_baram_oak": {
     "name": "문경바람 오크 40도 (Mungyeong Saegubaram Oak)",
@@ -4772,7 +5020,9 @@
       "사과소주",
       "애플브랜디",
       "이종기소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "gowoondal_oak_52": {
     "name": "고운달 오크 52도 [대한민국 최고가 오미자 증류주] (Gowoondal Oak 52)",
@@ -4807,7 +5057,9 @@
       "고운달52도",
       "대한민국최고가술",
       "오미자증류주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "chusa_40_apple_brandy": {
     "name": "예산 추사 40도 [오크 숙성 사과 브랜디] (Chusa 40 Apple Brandy)",
@@ -4841,7 +5093,9 @@
       "추사사과브랜디",
       "chusa40",
       "예산사과주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "damyang_jukryeokgo": {
     "name": "담양 죽력고 32도 [조선 3대 명주 완결] (Damyang Jukryeokgo)",
@@ -4878,7 +5132,9 @@
       "송명섭죽력고",
       "조선3대명주",
       "대나무술"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hansan_bul_sogokju": {
     "name": "한산 불소곡주 43도 (Hansan Bul-Sogokju Heritage Spirits)",
@@ -4911,7 +5167,9 @@
       "한산불소곡주",
       "소곡주증류주",
       "소곡화주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "gyeongju_gyodong_beopju": {
     "name": "경주 교동법주 (Gyeongju Gyodong Beopju)",
@@ -4945,7 +5203,9 @@
       "경주교동법주",
       "최부자술",
       "국가무형문화재법주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "haechang_21": {
     "name": "해창막걸리 21도 [국내 최고가 한정판] (Haechang 21 Limited Edition)",
@@ -4980,7 +5240,9 @@
       "해창막걸리21",
       "18만원막걸리",
       "해창끝판왕"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "kimchangsoo_whisky_cs": {
     "name": "김창수 위스키 [대한민국 최초 싱글몰트 C.S] (Kim Chang Soo Whisky)",
@@ -5015,7 +5277,9 @@
       "kimchangsoo",
       "한국위스키",
       "K위스키"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "ki_one_batch_whisky": {
     "name": "기원 (Ki One) 국산 싱글몰트 배치 에디션 (Three Societies Ki One)",
@@ -5050,7 +5314,9 @@
       "kione",
       "쓰리소사이어티스",
       "남양주위스키"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "macallan_18_sherry": {
     "name": "맥캘란 18년 셰리오크 (The Macallan 18 Sherry Oak)",
@@ -5085,7 +5351,9 @@
       "macallan18",
       "macallan 18",
       "맥캘란셰리18"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "macallan_15_double": {
     "name": "맥캘란 15년 더블캐스크 (The Macallan 15 Double Cask)",
@@ -5119,7 +5387,9 @@
       "맥캘란15년",
       "macallan15",
       "macallan 15"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "balvenie_21_portwood": {
     "name": "발베니 21년 포트우드 (The Balvenie 21 PortWood)",
@@ -5154,7 +5424,9 @@
       "balvenie21",
       "balvenie 21",
       "포트우드"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glendronach_18_allardice": {
     "name": "글렌드로낙 18년 알라디스 (The GlenDronach 18 Allardice)",
@@ -5189,7 +5461,9 @@
       "glendronach18",
       "glendronach 18",
       "알라디스"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glendronach_21_parliament": {
     "name": "글렌드로낙 21년 팔러먼트 (The GlenDronach 21 Parliament)",
@@ -5224,7 +5498,9 @@
       "glendronach21",
       "glendronach 21",
       "팔러먼트"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glenallachie_15": {
     "name": "글렌알라키 15년 (The GlenAllachie 15 Single Malt)",
@@ -5258,7 +5534,9 @@
       "글렌알라키15년",
       "glenallachie15",
       "glenallachie 15"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "glenfiddich_18": {
     "name": "글렌피딕 18년 스몰배치 (Glenfiddich 18 Small Batch)",
@@ -5292,7 +5570,9 @@
       "글렌피딕18년",
       "glenfiddich18",
       "glenfiddich 18"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "johnnie_walker_green_15": {
     "name": "조니워커 그린 라벨 15년 (Johnnie Walker Green Label 15)",
@@ -5326,7 +5606,9 @@
       "조니그린",
       "johnnie walker green",
       "조니워커15년"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "johnnie_walker_18": {
     "name": "조니워커 18년 (Johnnie Walker Aged 18 Years)",
@@ -5360,7 +5642,9 @@
       "조니워커18년",
       "johnnie walker 18",
       "플래티넘라벨"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "ib_signatory_clynelish_14_cs": {
     "name": "[시그나토리] 크라이넬리쉬 14년 C.S 싱글캐스크 (Signatory Clynelish 14 Cask Strength)",
@@ -5399,7 +5683,9 @@
       "시그나토리클라이넬리쉬",
       "크라이넬리쉬독립병입",
       "크라이넬리쉬cs"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_signatory_caolila_12": {
     "name": "[시그나토리] 쿨일라 12년 언칠필터드 (Signatory Caol Ila 12 Un-Chillfiltered)",
@@ -5437,7 +5723,9 @@
       "signatory caol ila",
       "쿨일라독립병입",
       "쿨일라ib"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_gordon_mortlach_15": {
     "name": "[G&M] 모르트락 15년 디스커버리 / 코노세어스 (Gordon & MacPhail Mortlach 15)",
@@ -5475,7 +5763,9 @@
       "g&m mortlach",
       "고든앤맥페일모르트락",
       "모르트락독립병입"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_carn_mor_ben_nevis_10": {
     "name": "[카른모어] 벤네비스 10년 스트릭틀리 리미티드 (Càrn Mòr Ben Nevis 10)",
@@ -5514,7 +5804,9 @@
       "carn mor",
       "carn mor ben nevis",
       "벤네비스독립병입"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_sutherland_clynelish_8": {
     "name": "[Sutherland] Clynelish 8년 싱글몰트 (From the World Famous Clynelish Distillery)",
@@ -5554,7 +5846,9 @@
       "clynelish 8",
       "크라이넬리쉬 8년",
       "크라이넬리쉬 독립병입"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "hakushu12": {
     "name": "하쿠슈 12년 싱글몰트 (Hakushu 12 Years Old)",
@@ -5591,7 +5885,9 @@
       "hakushu 12",
       "白州",
       "산토리하쿠슈"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "yoichi_singlemalt": {
     "name": "닛카 요이치 싱글몰트 (Nikka Yoichi Single Malt)",
@@ -5626,7 +5922,9 @@
       "nikka yoichi",
       "余市",
       "닛카싱글몰트"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "kavalan_solist": {
     "name": "카발란 솔리스트 비노 바리끄 / 셰리 캐스크 (Kavalan Solist CS)",
@@ -5662,7 +5960,9 @@
       "kavalan solist",
       "비노바리끄",
       "솔리스트셰리"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "pliny_the_elder": {
     "name": "러시안 리버 플리니 디 엘더 (Russian River Pliny the Elder)",
@@ -5698,7 +5998,9 @@
       "pliny the elder",
       "러시안리버",
       "russian river"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "weihenstephan_vitus": {
     "name": "바이엔슈테판 비투스 (Weihenstephaner Vitus)",
@@ -5733,7 +6035,9 @@
       "weihenstephaner",
       "weihenstephan",
       "vitus"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "hinotori": {
     "name": "아라마사 히노토리 [불사조] 귀양주 (Aramasa Hinotori / 陽乃鳥)",
@@ -5771,7 +6075,9 @@
       "aramasa",
       "陽乃鳥",
       "불사조"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "ardbeg_10": {
     "name": "아드벡 10년 (Ardbeg Ten Years Old)",
@@ -5811,7 +6117,9 @@
       "ardbeg ten",
       "아드벡텐",
       "아드벡"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "ardbeg_wee_beastie": {
     "name": "아드벡 위 비스티 5년 (Ardbeg Wee Beastie 5 Years Old)",
@@ -5849,7 +6157,9 @@
       "wee beastie",
       "ardbeg wee beastie",
       "아드벡 5년"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "nikka_from_the_barrel": {
     "name": "닛카 위스키 프롬 더 배럴 (Nikka Whisky From The Barrel)",
@@ -5887,7 +6197,9 @@
       "from the barrel",
       "닛카 배럴",
       "ftb"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "aberlour_abunadh": {
     "name": "아벨라워 아부나흐 (Aberlour A'bunadh Cask Strength)",
@@ -5927,7 +6239,9 @@
       "aberlour",
       "abunadh",
       "a'bunadh"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "🏆 리미티드 컬렉터 에디션"
   },
   "wild_turkey_rare_breed": {
     "name": "와일드 터키 레어 브리드 (Wild Turkey Rare Breed Barrel Proof)",
@@ -5964,7 +6278,9 @@
       "rare breed",
       "wild turkey rare breed",
       "레어 브리드"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "bunnahabhain_12": {
     "name": "부나하벤 12년 (Bunnahabhain 12 Years Old)",
@@ -6002,7 +6318,9 @@
       "bunnahabhain",
       "bunnahabhain 12",
       "부나하벤 12년"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "caol_ila_12": {
     "name": "쿨일라 12년 (Caol Ila 12 Years Old)",
@@ -6040,7 +6358,9 @@
       "caol ila",
       "caol ila 12",
       "카올일라"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "eagle_rare_10": {
     "name": "이글 레어 10년 (Eagle Rare 10 Years Old Kentucky Bourbon)",
@@ -6078,7 +6398,9 @@
       "eagle rare",
       "eagle rare 10",
       "이글 레어"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "kavalan_classic": {
     "name": "카발란 클래식 싱글몰트 (Kavalan Classic Single Malt)",
@@ -6114,7 +6436,9 @@
       "kavalan classic",
       "카발란 싱글몰트",
       "카발란"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "chivas_regal_12": {
     "name": "시바스 리갈 12년 (Chivas Regal 12 Years Old)",
@@ -6152,7 +6476,9 @@
       "chivas regal",
       "chivas regal 12",
       "chivas 12"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "chivas_regal_18": {
     "name": "시바스 리갈 18년 골드 시그니처 (Chivas Regal 18 Gold Signature)",
@@ -6190,7 +6516,9 @@
       "chivas regal 18",
       "chivas 18",
       "gold signature"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "bruichladdich_classic_laddie": {
     "name": "브룩라디 더 클래식 라디 (Bruichladdich The Classic Laddie)",
@@ -6224,7 +6552,9 @@
       "bruichladdich",
       "classic laddie",
       "the classic laddie"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "four_roses_single_barrel": {
     "name": "포 로지스 싱글배럴 (Four Roses Single Barrel Bourbon)",
@@ -6258,7 +6588,9 @@
       "four roses",
       "four roses single barrel",
       "포 로지스"
-    ]
+    ],
+    "globalExpertSource": "Whisky Advocate & SFWSC",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "johnnie_walker_gold": {
     "name": "조니워커 골드 라벨 리저브 (Johnnie Walker Gold Label Reserve)",
@@ -6291,7 +6623,9 @@
       "조니워커 골드",
       "johnnie walker gold",
       "gold label reserve"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "johnnie_walker_red": {
     "name": "조니워커 레드 라벨 (Johnnie Walker Red Label)",
@@ -6324,7 +6658,9 @@
       "조니워커 레드",
       "johnnie walker red",
       "red label"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "suntory_ao": {
     "name": "산토리 월드 위스키 아오 (Suntory World Whisky Ao 碧)",
@@ -6358,7 +6694,9 @@
       "suntory ao",
       "world whisky ao",
       "碧"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "suntory_chita": {
     "name": "산토리 치타 싱글 그레인 (The Chita Single Grain Whisky 知多)",
@@ -6392,7 +6730,9 @@
       "the chita",
       "suntory chita",
       "知多"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "ballantines_finest": {
     "name": "발렌타인 파이니스트 (Ballantine's Finest)",
@@ -6425,7 +6765,9 @@
       "파이니스트",
       "ballantines finest",
       "ballantine finest"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & Whisky Advocate",
+    "globalExpertScore": "⭐ 글로벌 코어 베스트셀러"
   },
   "jangsu_makgeolli": {
     "name": "서울 장수 생막걸리 (Seoul Jangsoo Raw Makgeolli)",
@@ -6460,7 +6802,9 @@
       "장수생막걸리",
       "jangsoo",
       "jangsu makgeolli"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "jipyeong_makgeolli": {
     "name": "지평 생막걸리 (Jipyeong Raw Makgeolli)",
@@ -6494,7 +6838,9 @@
       "지평주조",
       "jipyeong",
       "지평"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "neurin_maeul_makgeolli": {
     "name": "느린마을 막걸리 (Neurin Maeul Craft Makgeolli)",
@@ -6527,7 +6873,9 @@
       "느린마을막걸리",
       "배상면주가",
       "neurin maeul"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "baekseju": {
     "name": "국순당 백세주 (Kooksoondang Bekseju)",
@@ -6561,7 +6909,9 @@
       "국순당백세주",
       "bekseju",
       "baekseju"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "cheongha": {
     "name": "청하 / 별빛청하 (Lotte Cheongha Rice Wine)",
@@ -6595,7 +6945,9 @@
       "별빛청하",
       "로제청하",
       "cheongha"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "sapporo_premium": {
     "name": "삿포로 프리미엄 라거 (Sapporo Premium Beer)",
@@ -6629,7 +6981,9 @@
       "sapporo",
       "sapporo premium",
       "삿포로프리미엄"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "kirin_ichiban": {
     "name": "기린 이치방 시보리 (Kirin Ichiban Shibori)",
@@ -6664,7 +7018,9 @@
       "kirin",
       "kirin ichiban",
       "ichiban"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & WWA (일본 위스키)",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "stella_artois": {
     "name": "스텔라 아르투아 (Stella Artois)",
@@ -6698,7 +7054,9 @@
       "stella",
       "stella artois",
       "artois"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "hoegaarden": {
     "name": "호가든 오리지널 (Hoegaarden Original Witbier)",
@@ -6731,7 +7089,9 @@
       "호가든오리지널",
       "hoegaarden",
       "벨기에밀맥주"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "kozel_dark": {
     "name": "코젤 다크 (Kozel Dark Lager)",
@@ -6765,7 +7125,9 @@
       "kozel",
       "kozel dark",
       "흑맥주코젤"
-    ]
+    ],
+    "globalExpertSource": "Untappd & RateBeer",
+    "globalExpertScore": "⭐ 글로벌 베스트셀러 맥주"
   },
   "cloudy_bay_sauvignon": {
     "name": "클라우디 베이 소비뇽 블랑 (Cloudy Bay Sauvignon Blanc)",
@@ -6802,7 +7164,9 @@
       "클라우디 베이",
       "cloudy bay",
       "소비뇽블랑클라우디베이"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "wine_1865_cabernet": {
     "name": "1865 셀렉티드 빈야드 카베르네 소비뇽 (San Pedro 1865 Selected Vineyards)",
@@ -6837,7 +7201,9 @@
       "1865카베르네",
       "san pedro 1865",
       "골프와인"
-    ]
+    ],
+    "globalExpertSource": "Vivino & Wine Spectator",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "dassai_45": {
     "name": "닷사이 45 준마이다이긴죠 (Dassai 45 Junmai Daiginjo 獺祭 45)",
@@ -6871,7 +7237,9 @@
       "닷사이 45",
       "dassai 45",
       "獺祭45"
-    ]
+    ],
+    "globalExpertSource": "IWC Sake & 일본 주류 랭킹",
+    "globalExpertScore": "⭐ 일본 정통 인기 레이블"
   },
   "remy_martin_xo": {
     "name": "레미 마틴 XO 코냑 (Rémy Martin X.O Fine Champagne Cognac)",
@@ -6909,7 +7277,9 @@
       "remy martin",
       "remy martin xo",
       "레미 마틴"
-    ]
+    ],
+    "globalExpertSource": "Cognac Expert & IWSC",
+    "globalExpertScore": "⭐ 글로벌 인기 와인·샴페인"
   },
   "tanqueray_no_ten": {
     "name": "탱커레이 넘버텐 진 (Tanqueray No. Ten Gin)",
@@ -6944,7 +7314,9 @@
       "tanqueray no ten",
       "tanqueray 10",
       "넘버텐"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & IWSC",
+    "globalExpertScore": "⭐ 바텐더·홈텐딩 필수 스피릿"
   },
   "patron_silver": {
     "name": "패트론 실버 데킬라 (Patrón Silver 100% Agave Tequila)",
@@ -6978,7 +7350,9 @@
       "patron",
       "patron silver",
       "파트론"
-    ]
+    ],
+    "globalExpertSource": "SFWSC & Tequila Matchmaker",
+    "globalExpertScore": "⭐ 글로벌 프리미엄 데킬라 표준"
   },
   "ib_signatory_100proof_speyside_m": {
     "name": "[시그나토리 100프루프] 스페이사이드 (M) 13~15년 (Signatory 100 Proof Speyside M · 시크릿 맥캘란)",
@@ -7022,7 +7396,9 @@
       "speyside m",
       "시크릿 스페이사이드 13년",
       "시크릿 맥캘란"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_signatory_100proof_linkwood": {
     "name": "[시그나토리 100프루프] 링크우드 10~14년 (Signatory 100 Proof Linkwood 57.1%)",
@@ -7063,7 +7439,9 @@
       "signatory 100 proof linkwood",
       "signatory linkwood",
       "링크우드 100프루프"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_signatory_100proof_glenrothes": {
     "name": "[시그나토리 100프루프] 글렌로티스 9~10년 (Signatory 100 Proof Glenrothes 57.1%)",
@@ -7104,7 +7482,9 @@
       "signatory 100 proof glenrothes",
       "signatory glenrothes",
       "글렌로티스 100프루프"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_signatory_100proof_staoisha": {
     "name": "[시그나토리 100프루프] 부나하벤 스토이샤 10년 (Signatory 100 Proof Staoisha 57.1%)",
@@ -7146,7 +7526,9 @@
       "signatory staoisha",
       "staoisha",
       "스토이샤 100프루프"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_signatory_edradour_10_ucf": {
     "name": "[시그나토리] 에드라두어 10년 언칠필터드 (Signatory Vintage Edradour 10 Un-Chillfiltered)",
@@ -7188,7 +7570,9 @@
       "signatory edradour",
       "edradour unchillfiltered",
       "signatory vintage edradour"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_signatory_symingtons_choice": {
     "name": "[시그나토리] 사이밍턴스 초이스 싱글캐스크 (Signatory Vintage Symington's Choice)",
@@ -7225,7 +7609,9 @@
       "symingtons choice",
       "symington's choice",
       "시그나토리 사이밍턴"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_dl_big_peat": {
     "name": "[더글라스 랭] 빅 피트 아일라 몰트 (Douglas Laing Big Peat Islay Blended Malt)",
@@ -7265,7 +7651,9 @@
       "bigpeat",
       "더글라스랭 빅피트",
       "빅피트 cs"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_dl_scallywag": {
     "name": "[더글라스 랭] 스칼리웩 스페이사이드 몰트 (Douglas Laing Scallywag / Winter Edition)",
@@ -7305,7 +7693,9 @@
       "더글라스랭 스칼리웩",
       "폭스테리어 위스키",
       "스칼리웩 윈터"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_dl_timorous_beastie": {
     "name": "[더글라스 랭] 티머러스 비스티 하이랜드 몰트 (Douglas Laing Timorous Beastie)",
@@ -7341,7 +7731,9 @@
       "timorous beastie",
       "timorousbeastie",
       "생쥐 위스키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_dl_rock_island": {
     "name": "[더글라스 랭] 락 아일랜드 아일랜드 몰트 (Douglas Laing Rock Island / Sherry Edition)",
@@ -7381,7 +7773,9 @@
       "rockisland",
       "rock oyster",
       "락오이스터"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_dl_epicurean": {
     "name": "[더글라스 랭] 디 에피큐리언 로우랜드 몰트 (Douglas Laing The Epicurean)",
@@ -7417,7 +7811,9 @@
       "the epicurean",
       "epicurean",
       "더글라스랭 에피큐리언"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_dl_gauldrons": {
     "name": "[더글라스 랭] 더 골드론 캠벨타운 몰트 (Douglas Laing The Gauldrons)",
@@ -7457,7 +7853,9 @@
       "the gauldrons",
       "gauldrons",
       "더글라스랭 골드론"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_compass_box_orchard_house": {
     "name": "[컴파스 박스] 오차드 하우스 (Compass Box Orchard House Blended Malt)",
@@ -7496,7 +7894,9 @@
       "오차드 하우스",
       "orchard house",
       "compass box orchard"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_compass_box_peat_monster": {
     "name": "[컴파스 박스] 피트 몬스터 (Compass Box The Peat Monster / CS)",
@@ -7535,7 +7935,9 @@
       "peat monster",
       "the peat monster",
       "컴파스박스 피트몬스터"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_compass_box_spaniard": {
     "name": "[컴파스 박스] 스파니아드 (Compass Box The Story of the Spaniard)",
@@ -7574,7 +7976,9 @@
       "story of the spaniard",
       "spaniard",
       "compass box spaniard"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_compass_box_spice_tree": {
     "name": "[컴파스 박스] 스파이스 트리 (Compass Box The Spice Tree)",
@@ -7612,7 +8016,9 @@
       "compass box spice tree",
       "컴파스박스 헤도니즘",
       "hedonism"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_elements_of_islay_peat": {
     "name": "[엘릭서] 엘리먼츠 오브 아일라 피트 / 풀프루프 (Elements of Islay Peat Pure & Full Proof)",
@@ -7653,7 +8059,9 @@
       "elementsofislay",
       "peat pure islay",
       "peat full proof"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_elements_of_islay_sherry": {
     "name": "[엘릭서] 엘리먼츠 오브 아일라 셰리·버번 캐스크 (Elements of Islay Sherry / Bourbon Cask)",
@@ -7692,7 +8100,9 @@
       "elements of islay sherry",
       "elements of islay bourbon",
       "elements of islay cask edit"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_port_askaig_8": {
     "name": "[엘릭서] 포트 아스케익 8년 / 100° 프루프 (Port Askaig 8 / 100° Proof Islay Single Malt)",
@@ -7732,7 +8142,9 @@
       "portaskaig",
       "port askaig 100 proof",
       "port askaig 8"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_port_askaig_12": {
     "name": "[엘릭서] 포트 아스케익 12년·15년 (Port Askaig 12 / 15 Autumn Edition Islay Single Malt)",
@@ -7771,7 +8183,9 @@
       "port askaig 12",
       "port askaig 15",
       "port askaig autumn"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_gm_discovery_bunnahabhain": {
     "name": "[G&M] 고든 앤 맥페일 디스커버리 부나하벤 10년·밀튼더프·쿨일라 (Gordon & MacPhail Discovery)",
@@ -7813,7 +8227,9 @@
       "디스커버리 부나하벤",
       "디스커버리 밀튼더프",
       "디스커버리 쿨일라"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_gm_linkwood_15": {
     "name": "[G&M] 고든 앤 맥페일 디스틸러리 라벨 링크우드 15년 (Gordon & MacPhail Linkwood 15)",
@@ -7852,7 +8268,9 @@
       "gordon macphail linkwood",
       "디스틸러리 라벨 링크우드",
       "linkwood 15 gordon"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_gm_connoisseurs_choice": {
     "name": "[G&M] 고든 앤 맥페일 코노세어스 초이스 C.S (Gordon & MacPhail Connoisseurs Choice)",
@@ -7889,7 +8307,9 @@
       "connoisseurs choice",
       "connoisseurschoice",
       "g&m 코노세어스"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_wilson_morgan": {
     "name": "[독립병입사] 윌슨 앤 모건 배럴 셀렉션 (Wilson & Morgan Barrel Selection)",
@@ -7930,7 +8350,9 @@
       "wilson morgan",
       "barrel selection",
       "배럴셀렉션"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_murray_mcdavid": {
     "name": "[독립병입사] 머레이 맥데이빗 (Murray McDavid Benchmark / Mission Gold)",
@@ -7968,7 +8390,9 @@
       "murraymcdavid",
       "mission gold",
       "cask craft"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_ad_rattray": {
     "name": "[독립병입사] A.D. 래트레이 캐스크 컬렉션 (A.D. Rattray Cask Collection)",
@@ -8007,7 +8431,9 @@
       "rattray",
       "stronachie",
       "스트로나키"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_boutiquey_whisky": {
     "name": "[독립병입사] 댓 부티크 위스키 컴퍼니 (That Boutique-y Whisky Company / TBWC)",
@@ -8045,7 +8471,9 @@
       "boutiquey",
       "tbwc",
       "부티크위스키컴퍼니"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_north_star": {
     "name": "[독립병입사] 노스 스타 스피리츠 (North Star Spirits / Vega)",
@@ -8083,7 +8511,9 @@
       "north star spirits",
       "northstarspirits",
       "vega whisky"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_infrequent_flyers": {
     "name": "[독립병입사] 인프리퀀트 플라이어 (Alistair Walker / Infrequent Flyers)",
@@ -8120,7 +8550,9 @@
       "infrequent flyers",
       "alistair walker",
       "알리스테어 워커"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_claxtons": {
     "name": "[독립병입사] 클랙스턴스 싱글캐스크 (Claxton's Single Cask / Exploration)",
@@ -8157,7 +8589,9 @@
       "claxtons",
       "claxton's",
       "exploration series"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_whisky_sponge": {
     "name": "[독립병입사] 위스키 스펀지 / 데카던트 드링크스 (Whisky Sponge / Decadent Drinks)",
@@ -8195,7 +8629,9 @@
       "decadent drinks",
       "equinox & solstice",
       "데카던트 드링크스"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_hunter_laing_scarabus": {
     "name": "[헌터 랭] 스카라부스 아일라 싱글몰트 (Hunter Laing Scarabus / Batch Strength)",
@@ -8233,7 +8669,9 @@
       "헌터랭 스카라부스",
       "scarabus batch strength",
       "scarabus 10"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_vintage_malt_finlaggan": {
     "name": "[빈티지 몰트] 핀라간 · 아일라크 · 쿠퍼스 초이스 (Finlaggan / The Ileach / Cooper's Choice)",
@@ -8274,7 +8712,9 @@
       "coopers choice",
       "cooper's choice",
       "vintage malt"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_ian_macleod_smokehead": {
     "name": "[이안 맥클라우드] 스모크헤드 · 치프틴스 (Smokehead / Chieftain's / Dun Bheagan)",
@@ -8315,7 +8755,9 @@
       "던비건",
       "dun bheagan",
       "ian macleod"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "⭐ 독립병입(IB) 추천"
   },
   "ib_lmdw_artist": {
     "name": "[LMDW] 라 메종 뒤 위스키 아티스트 콜렉티브 (La Maison du Whisky Artist Collective)",
@@ -8352,7 +8794,9 @@
       "artist collective",
       "la maison du whisky",
       "lmdw"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "ib_james_eadie": {
     "name": "[독립병입사] 제임스 이디 싱글캐스크 (James Eadie Single Cask / Trade Mark X)",
@@ -8389,7 +8833,9 @@
       "james eadie",
       "jameseadie",
       "trade mark x"
-    ]
+    ],
+    "globalExpertSource": "Whiskybase & 독립병입(IB) 컬렉터 DB",
+    "globalExpertScore": "🏆 소량 한정 독립병입 컬렉터 픽"
   },
   "cheongmyeongju": {
     "name": "중원 청명주 17도 (Chungju Cheongmyeongju)",
@@ -8495,7 +8941,9 @@
       "songsunju",
       "솔순주",
       "전주송순주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "hosanchun": {
     "name": "문경 호산춘 18도 (Mungyeong Hosanchun)",
@@ -8527,7 +8975,9 @@
       "호산춘",
       "문경호산춘",
       "hosanchun"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "samhae_soju": {
     "name": "삼해소주 45도 / 삼해주 16도 (Samhae Soju & Samhaeju)",
@@ -8562,7 +9012,9 @@
       "samhae",
       "samhaeju",
       "삼해 소주"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "ihwaju_bottle": {
     "name": "이화주 8~12도 [떠먹는 전통 막걸리] (Ihwaju Rice Curd Wine)",
@@ -8595,7 +9047,9 @@
       "ihwaju",
       "떠먹는막걸리",
       "이화곡"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "andong_soju_45": {
     "name": "명인 안동소주 45도 (Myeongin Andong Soju 45)",
@@ -8629,7 +9083,9 @@
       "박재서",
       "andong soju",
       "안동 소주 45"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "jindo_hongju_40": {
     "name": "진도 홍주 40도 (Jindo Hongju Heritage Red Spirit)",
@@ -8663,7 +9119,9 @@
       "홍주",
       "jindo hongju",
       "지초술"
-    ]
+    ],
+    "globalExpertSource": "대한민국 우리술 품평회 · 데일리샷",
+    "globalExpertScore": "⭐ 국내 대표 전통주·인기 주류"
   },
   "bowmore_21_sherry": {
     "name": "보모어 21년 셰리 오크 캐스크 (Bowmore 21 Years Old Sherry Oak Cask)",
@@ -14484,6 +14942,455 @@
       "chusa baek",
       "추사 사과소주",
       "예산사과와인"
+    ]
+  },
+  "wuliangye_52": {
+    "name": "우량예 52도 (Wuliangye 五粮液)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/dad1c231-590e-4885-a0d9-c8975c5c8b88.webp",
+    "smartOrderPrice": "320,000원 ~ 380,000원 (500ml)",
+    "smartOrderShop": "데일리샷 · 면세점 · 백화점",
+    "category": "중국 농향형 백주(고량주) 대표 명주 · 우량예",
+    "origin": "중국 (쓰촨성 이빈)",
+    "abv": "52.0%",
+    "salesRank": "마오타이와 중국 양대 국주 · 농향형 백주 1위",
+    "isLimited": false,
+    "localPrice": "중국 정가 약 1,000~1,499위안 / 데일리샷 320,000원~",
+    "marketPrice": "320,000원 ~ 420,000원",
+    "dutyOrResellPrice": "공항 면세점·데일리샷 32만 원대 인기",
+    "restaurantPrice": "중식 파인다이닝 보틀 550,000원 ~ 750,000원",
+    "trend": "수수·쌀·찹쌀·밀·옥수수 5가지 곡물로 빚어 화사한 과실향과 농후한 감칠맛을 자랑하는 중국 대표 농향형 백주",
+    "whereToBuy": "데일리샷, 신라/롯데 면세점, 백화점 주류관",
+    "globalExpertSource": "중국 국가명주 & IWSC",
+    "globalExpertScore": "👑 중국 양대 명주 (농향형 1위)",
+    "tasteDesc": "잘 익은 파인애플과 배, 볶은 곡물의 진한 과실향, 부드럽고 강렬한 52도의 감칠맛이 길게 남습니다.",
+    "sweet": "3/5",
+    "sour": "2/5",
+    "body": "5/5",
+    "scent": "5/5",
+    "foods": [
+      "북경오리",
+      "동파육",
+      "마라샹궈"
+    ],
+    "keywords": [
+      "우량예",
+      "오량액",
+      "wuliangye",
+      "五粮液",
+      "五糧液"
+    ]
+  },
+  "shuijingfang_52": {
+    "name": "수정방 52도 (Shuijingfang 水井坊)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/ef02d17f-d207-4a0a-b6f8-ae77eee68b15.webp",
+    "smartOrderPrice": "230,000원 ~ 295,000원 (500ml/750ml)",
+    "smartOrderShop": "데일리샷 · 이마트 · 면세점",
+    "category": "중국 프리미엄 농향형 백주(고량주) · 수정방",
+    "origin": "중국 (쓰촨성 청두)",
+    "abv": "52.0%",
+    "salesRank": "중국 3대 명주 · 국내 프리미엄 백주 선물 1위권",
+    "isLimited": false,
+    "localPrice": "해외 $150 ~ $195 / 면세점 $140대",
+    "marketPrice": "240,000원 ~ 310,000원",
+    "dutyOrResellPrice": "면세점·데일리샷 23만~28만 원대",
+    "restaurantPrice": "고급 중식당 보틀 420,000원 ~ 550,000원",
+    "trend": "600년 역사의 명나라 시대 양조장 유적에서 전통 효모를 이어받아 빚는 크리스탈 보틀 명주",
+    "whereToBuy": "데일리샷, 대형마트, 면세점, 백화점",
+    "globalExpertSource": "중국 무형문화유산 & IWSC",
+    "globalExpertScore": "🏆 중국 3대 프리미엄 명주",
+    "tasteDesc": "맑은 과일 꽃향과 배, 꿀, 묵직한 오향·곡물 여운이 52도임에도 매끄럽게 떨어집니다.",
+    "sweet": "3/5",
+    "sour": "1/5",
+    "body": "5/5",
+    "scent": "5/5",
+    "foods": [
+      "깐풍기",
+      "어향동고",
+      "팔보채"
+    ],
+    "keywords": [
+      "수정방",
+      "수이징팡",
+      "shuijingfang",
+      "水井坊"
+    ]
+  },
+  "yantai_gold_38": {
+    "name": "연태고량주 골드 34~38도 (Yantai Gold 高粱酒)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/c728a014-6a5b-4edd-9e0d-9b30aab6a832.webp",
+    "smartOrderPrice": "12,500원 ~ 16,900원 (500ml)",
+    "smartOrderShop": "데일리샷 · 이마트 · 롯데마트 · 편의점",
+    "category": "중국 대중 농향형 백주(고량주) · 산동 연태",
+    "origin": "중국 (산동성 옌타이)",
+    "abv": "34.2% ~ 38.0%",
+    "salesRank": "대한민국 중식당·데일리샷 백주 판매량 1위",
+    "isLimited": false,
+    "localPrice": "국내 마트·데일리샷 최저 12,500원 (500ml)",
+    "marketPrice": "12,500원 ~ 18,000원",
+    "dutyOrResellPrice": "이마트·트레이더스·데일리샷 상시 초특가",
+    "restaurantPrice": "중식당 보틀 35,000원 ~ 45,000원",
+    "trend": "부담 없는 도수와 진한 파인애플·배 향으로 한국에서 '연맥'(연태+맥주) 열풍을 이끄는 국민 고량주",
+    "whereToBuy": "전국 마트, 편의점, 데일리샷, 중식당",
+    "globalExpertSource": "DailyShot 백주 판매 1위 (4.9/5)",
+    "globalExpertScore": "⭐ 국내 백주 판매 1위 스테디셀러",
+    "tasteDesc": "파인애플, 잘 익은 배의 달콤한 과실향과 깔끔하고 부드러운 목넘김이 튀김 요리와 환상적입니다.",
+    "sweet": "3/5",
+    "sour": "1/5",
+    "body": "3/5",
+    "scent": "5/5",
+    "foods": [
+      "탕수육",
+      "양꼬치",
+      "짬뽕"
+    ],
+    "keywords": [
+      "연태고량주",
+      "연태 골드",
+      "연태고량",
+      "yantai gold",
+      "烟台古酿"
+    ]
+  },
+  "kongfujia_39": {
+    "name": "공부가주 39도 (Kongfujia 孔府家酒)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/04aae01b-e3e3-4ff2-9981-81fedc525976.webp",
+    "smartOrderPrice": "12,400원 ~ 16,500원 (500ml)",
+    "smartOrderShop": "데일리샷 · 대형마트 · 코스트코",
+    "category": "중국 10대 문화명주 농향형 백주 · 공부가주",
+    "origin": "중국 (산동성 곡부)",
+    "abv": "39.0%",
+    "salesRank": "연태고량주와 함께 국내 가성비 백주 양대 산맥",
+    "isLimited": false,
+    "localPrice": "데일리샷 최저 12,400원 (500ml)",
+    "marketPrice": "12,400원 ~ 17,500원",
+    "dutyOrResellPrice": "마트·데일리샷 1만 원대 초중반",
+    "restaurantPrice": "중식당 보틀 35,000원 ~ 45,000원",
+    "trend": "공자 가문의 2,000년 양조법을 계승해 도자기 항아리 병에 담은 중국 산동성 대표 문화명주",
+    "whereToBuy": "데일리샷, 이마트, 롯데마트, 중식당",
+    "globalExpertSource": "중국 10대 문화명주 & DailyShot 4.7/5",
+    "globalExpertScore": "⭐ 중국 10대 문화명주 (산동성 무형유산)",
+    "tasteDesc": "수수·밀·쌀 5곡의 고소한 단맛과 과일향, 39도의 깔끔하고 묵직한 피니시가 좋습니다.",
+    "sweet": "3/5",
+    "sour": "1/5",
+    "body": "3/5",
+    "scent": "4/5",
+    "foods": [
+      "유린기",
+      "마파두부",
+      "가지튀김"
+    ],
+    "keywords": [
+      "공부가주",
+      "공부가주 39",
+      "kongfujia",
+      "孔府家酒"
+    ]
+  },
+  "grey_goose": {
+    "name": "그레이 구스 보드카 (Grey Goose Vodka)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/smartorder_reservation/product/thumbnail/ff364f17-bdb5-41e4-8bc0-ad4e80673a6a.webp",
+    "smartOrderPrice": "45,000원 ~ 55,000원 (700ml/750ml)",
+    "smartOrderShop": "데일리샷 · 코스트코 · 이마트 · 면세점",
+    "category": "프랑스 슈퍼 프리미엄 보드카 · 그레이 구스",
+    "origin": "프랑스 (코냑 지방)",
+    "abv": "40.0%",
+    "salesRank": "세계 1위권 슈퍼 프리미엄 보드카",
+    "isLimited": false,
+    "localPrice": "해외 £36 ~ £45 / 데일리샷 최저 45,000원",
+    "marketPrice": "45,000원 ~ 58,000원",
+    "dutyOrResellPrice": "코스트코·면세점·데일리샷 4만 원대",
+    "restaurantPrice": "라운지 바 보틀 160,000원 ~ 220,000원",
+    "trend": "프랑스산 겨울 밀과 코냑 지하수 5단계 여과로 빚어 '세계에서 가장 맛있는 보드카'로 불리는 클래식",
+    "whereToBuy": "데일리샷, 코스트코, 대형마트, 면세점",
+    "globalExpertSource": "World's Best Tasting Vodka & SFWSC",
+    "globalExpertScore": "🏆 슈퍼 프리미엄 보드카 1위",
+    "tasteDesc": "알코올 자극이 적고 은은한 아몬드, 감귤류, 크리미한 겨울 밀의 깨끗한 여운이 남습니다.",
+    "sweet": "1/5",
+    "sour": "1/5",
+    "body": "3/5",
+    "scent": "2/5",
+    "foods": [
+      "캐비아",
+      "훈제 연어",
+      "올리브 마티니"
+    ],
+    "keywords": [
+      "그레이 구스",
+      "그레이구스",
+      "grey goose",
+      "grey goose vodka"
+    ]
+  },
+  "belvedere_vodka": {
+    "name": "벨베디어 보드카 (Belvedere Vodka)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/smartorder_reservation/product/thumbnail/7e578fe4-f95f-41c0-9658-fa1393af3110.webp",
+    "smartOrderPrice": "42,000원 ~ 55,000원 (700ml/750ml)",
+    "smartOrderShop": "데일리샷 · 면세점 · 와인앤모어",
+    "category": "폴란드 최초 슈퍼 프리미엄 호밀 보드카 · LVMH",
+    "origin": "폴란드",
+    "abv": "40.0%",
+    "salesRank": "세계 최초 슈퍼 프리미엄 보드카",
+    "isLimited": false,
+    "localPrice": "해외 £35 ~ £42 / 데일리샷 최저 42,000원",
+    "marketPrice": "42,000원 ~ 56,000원",
+    "dutyOrResellPrice": "면세점·데일리샷 4만 원대 초중반",
+    "restaurantPrice": "클럽·라운지 보틀 170,000원 ~ 240,000원",
+    "trend": "폴란드산 단코프스키 골드 호밀 100%를 4회 증류해 벨벳 같은 바닐라·화이트 페퍼 질감을 낸 명품 보드카",
+    "whereToBuy": "데일리샷, 와인앤모어, 면세점, 백화점",
+    "globalExpertSource": "IWSC & ISC 골드",
+    "globalExpertScore": "🏆 호밀 슈퍼 프리미엄 보드카",
+    "tasteDesc": "크리미한 바닐라와 아몬드, 은은한 흰 후추 스파이스가 길고 매끄럽게 마무리됩니다.",
+    "sweet": "1/5",
+    "sour": "1/5",
+    "body": "3/5",
+    "scent": "2/5",
+    "foods": [
+      "굴 요리",
+      "크림 파스타",
+      "스모크드 치즈"
+    ],
+    "keywords": [
+      "벨베디어",
+      "벨베디어 보드카",
+      "belvedere",
+      "belvedere vodka"
+    ]
+  },
+  "clase_azul_plata": {
+    "name": "클라세 아줄 플라타 (Clase Azul Plata Tequila)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/9ae58b0e-ec73-436d-b726-82ea71881838.webp",
+    "smartOrderPrice": "171,495원 ~ 215,000원 (750ml)",
+    "smartOrderShop": "데일리샷 · 면세점 · 바틀샵",
+    "category": "멕시코 울트라 프리미엄 블랑코 데킬라",
+    "origin": "멕시코 (할리스코)",
+    "abv": "40.0%",
+    "salesRank": "클라세 아줄 순수 아가베 원형 에디션",
+    "isLimited": false,
+    "localPrice": "해외 $120 ~ $145 / 데일리샷 최저 171,495원",
+    "marketPrice": "175,000원 ~ 225,000원",
+    "dutyOrResellPrice": "면세점·데일리샷 17만~20만 원대",
+    "restaurantPrice": "라운지 바 보틀 420,000원 ~ 550,000원",
+    "trend": "숙성을 거치지 않아 블루 웨버 아가베 본연의 청량한 단맛과 시트러스, 민트 향이 선명한 하이엔드 블랑코",
+    "whereToBuy": "데일리샷, 면세점, 리쿼샵",
+    "globalExpertSource": "DailyShot 5.0/5",
+    "globalExpertScore": "⭐ 순수 블루 아가베 블랑코",
+    "tasteDesc": "싱그러운 레몬그라스, 민트, 녹차, 구운 아가베의 맑고 부드러운 단맛이 깔끔하게 떨어집니다.",
+    "sweet": "3/5",
+    "sour": "2/5",
+    "body": "3/5",
+    "scent": "4/5",
+    "foods": [
+      "세비체",
+      "생굴",
+      "라임 타코"
+    ],
+    "keywords": [
+      "클라세 아줄 플라타",
+      "clase azul plata"
+    ]
+  },
+  "campari": {
+    "name": "캄파리 비터 (Campari Bitter Aperitivo)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/smartorder_reservation/product/thumbnail/9e7ae178-c5cf-4476-948f-45be82800557.webp",
+    "smartOrderPrice": "26,000원 ~ 33,000원 (750ml)",
+    "smartOrderShop": "데일리샷 · 이마트 · 와인앤모어 · 코스트코",
+    "category": "이탈리아 클래식 비터 아페리티보 리큐르 · 캄파리",
+    "origin": "이탈리아 (밀라노)",
+    "abv": "25.0%",
+    "salesRank": "네그로니·아메리카노·캄파리 소다 필수 베이스",
+    "isLimited": false,
+    "localPrice": "해외 €16 ~ €22 / 데일리샷 최저 28,000원",
+    "marketPrice": "26,000원 ~ 35,000원",
+    "dutyOrResellPrice": "1L 대용량 직구·마트 특가 2만 원대",
+    "restaurantPrice": "칵테일 바 네그로니 잔당 16,000원 ~ 22,000원",
+    "trend": "1860년부터 이어진 붉은빛 비터 허브 리큐르로 전 세계 바텐더가 사랑하는 네그로니의 심장",
+    "whereToBuy": "데일리샷, 이마트, 와인앤모어, 코스트코",
+    "globalExpertSource": "DailyShot 4.9/5 (홈텐딩 필수품)",
+    "globalExpertScore": "🏆 세계 클래식 칵테일 1위 비터",
+    "tasteDesc": "쌉싸름한 쓴 오렌지 껍질, 겐티안 뿌리, 허브와 상쾌한 시트러스의 강렬한 밸런스가 매력적입니다.",
+    "sweet": "2/5",
+    "sour": "3/5",
+    "body": "3/5",
+    "scent": "5/5",
+    "foods": [
+      "올리브",
+      "프로슈토 멜론",
+      "파르미자노 치즈"
+    ],
+    "keywords": [
+      "캄파리",
+      "campari"
+    ]
+  },
+  "aperol": {
+    "name": "아페롤 아페리티보 (Aperol Aperitivo)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/dd5023c6-51c6-4707-9e44-125553efa478.webp",
+    "smartOrderPrice": "25,000원 ~ 31,000원 (700ml)",
+    "smartOrderShop": "데일리샷 · 와인앤모어 · 이마트",
+    "category": "이탈리아 저도수 오렌지 허브 아페리티보 · 캄파리 그룹",
+    "origin": "이탈리아 (파도바)",
+    "abv": "11.0%",
+    "salesRank": "전 세계 여름 1위 칵테일 '아페롤 스프리츠' 베이스",
+    "isLimited": false,
+    "localPrice": "해외 €13 ~ €18 / 데일리샷 최저 26,700원",
+    "marketPrice": "25,000원 ~ 33,000원",
+    "dutyOrResellPrice": "데일리샷·마트 2만 원대 중반",
+    "restaurantPrice": "브런치·바 스프리츠 잔당 14,000원 ~ 18,000원",
+    "trend": "캄파리보다 훨씬 가볍고 달콤한 11도 오렌지 식전주로 프로세코·탄산수와 섞으면 최고의 아페롤 스프리츠 완성",
+    "whereToBuy": "데일리샷, 이마트, 와인앤모어, 대형마트",
+    "globalExpertSource": "DailyShot 4.8/5 & IBA 공식 칵테일 기주",
+    "globalExpertScore": "🍊 아페롤 스프리츠 공식 베이스",
+    "tasteDesc": "상큼한 스위트/비터 오렌지, 대황(루바브), 은은한 허브와 기분 좋은 단맛이 가볍게 이어집니다.",
+    "sweet": "4/5",
+    "sour": "3/5",
+    "body": "2/5",
+    "scent": "5/5",
+    "foods": [
+      "브루스케타",
+      "치즈 플래터",
+      "가벼운 샐러드"
+    ],
+    "keywords": [
+      "아페롤",
+      "aperol",
+      "아페롤 스프리츠"
+    ]
+  },
+  "cointreau": {
+    "name": "쿠앵트로 오렌지 리큐르 (Cointreau L'Unique)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/10e3c7b8-68fa-4647-bac5-fccd9e9a9bca.webp",
+    "smartOrderPrice": "25,000원 ~ 34,000원 (700ml)",
+    "smartOrderShop": "데일리샷 · 와인앤모어 · 이마트",
+    "category": "프랑스 프리미엄 트리플 섹 오렌지 리큐르 · 레미 쿠앵트로",
+    "origin": "프랑스 (앙제)",
+    "abv": "40.0%",
+    "salesRank": "마르가리타·코스모폴리탄·사이드카 정통 원조 리큐르",
+    "isLimited": false,
+    "localPrice": "해외 €22 ~ €28 / 데일리샷 최저 25,000원",
+    "marketPrice": "25,000원 ~ 36,000원",
+    "dutyOrResellPrice": "데일리샷·와인앤모어 2만 원대 후반",
+    "restaurantPrice": "칵테일 바 베이스 필수품",
+    "trend": "스위트·비터 오렌지 껍질 에센셜 오일을 구리 증류기로 추출해 40도임에도 크리스탈처럼 맑고 깔끔한 오렌지 리큐르",
+    "whereToBuy": "데일리샷, 이마트, 와인앤모어, 바틀샵",
+    "globalExpertSource": "SFWSC & IBA 칵테일 공식 권장",
+    "globalExpertScore": "🏆 트리플 섹 오렌지 리큐르 원조",
+    "tasteDesc": "생 오렌지 껍질의 강렬한 시트러스 아로마와 절제된 단맛, 깔끔하고 따뜻한 알코올 피니시.",
+    "sweet": "3/5",
+    "sour": "3/5",
+    "body": "2/5",
+    "scent": "5/5",
+    "foods": [
+      "오렌지 크레페",
+      "다크 초콜릿",
+      "칵테일 페어링"
+    ],
+    "keywords": [
+      "쿠앵트로",
+      "코앵트로",
+      "cointreau"
+    ]
+  },
+  "grand_marnier": {
+    "name": "그랑 마르니에 코르동 루주 (Grand Marnier Cordon Rouge)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/smartorder_reservation/product/thumbnail/1b5bc75d-89b1-4e71-9fc0-2c09e3f6da2b.webp",
+    "smartOrderPrice": "37,900원 ~ 48,000원 (700ml)",
+    "smartOrderShop": "데일리샷 · 와인앤모어 · 이마트",
+    "category": "프랑스 코냑 베이스 오렌지 리큐르 · 캄파리 그룹",
+    "origin": "프랑스 (코냑)",
+    "abv": "40.0%",
+    "salesRank": "코냑과 비터 오렌지가 결합된 하이엔드 오렌지 리큐르",
+    "isLimited": false,
+    "localPrice": "해외 £28 ~ £34 / 데일리샷 최저 37,900원",
+    "marketPrice": "37,900원 ~ 50,000원",
+    "dutyOrResellPrice": "데일리샷·대형마트 3만 원대 후반",
+    "restaurantPrice": "라운지 바 잔당 11,000원 ~ 15,000원",
+    "trend": "일반 중성 주정이 아닌 숙성 프랑스 코냑을 베이스로 사용해 디저트·니트·사이드카에 깊은 풍미를 더하는 명작",
+    "whereToBuy": "데일리샷, 이마트, 와인앤모어, 면세점",
+    "globalExpertSource": "SFWSC 골드",
+    "globalExpertScore": "⭐ 코냑 베이스 오렌지 리큐르",
+    "tasteDesc": "설탕에 절인 오렌지, 바닐라, 구운 헤이즐넛과 코냑 오크의 묵직하고 우아한 여운이 어우러집니다.",
+    "sweet": "4/5",
+    "sour": "2/5",
+    "body": "4/5",
+    "scent": "5/5",
+    "foods": [
+      "크레페 수제트",
+      "티라미수",
+      "다크 초콜릿"
+    ],
+    "keywords": [
+      "그랑 마르니에",
+      "그랑마르니에",
+      "grand marnier"
+    ]
+  },
+  "disaronno": {
+    "name": "디사론노 오리지날레 아마레또 (Disaronno Originale)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/smartorder_reservation/product/thumbnail/b9925022-f2fa-4cdb-89ea-329c90bbb800.webp",
+    "smartOrderPrice": "31,000원 ~ 42,000원 (700ml)",
+    "smartOrderShop": "데일리샷 · 이마트 · 와인앤모어 · 코스트코",
+    "category": "이탈리아 대표 아마레또 리큐르 · 디사론노",
+    "origin": "이탈리아 (사론노)",
+    "abv": "28.0%",
+    "salesRank": "갓파더·아마레또 사워 필수 · 데일리샷 리큐르 TOP 5",
+    "isLimited": false,
+    "localPrice": "해외 £20 ~ £26 / 데일리샷 최저 31,000원",
+    "marketPrice": "31,000원 ~ 43,000원",
+    "dutyOrResellPrice": "데일리샷·마트 3만 원대 초중반",
+    "restaurantPrice": "바 잔당 10,000원 ~ 14,000원",
+    "trend": "살구씨 오일과 17가지 허브·과일로 빚어 위스키에 타면 '갓파더', 레몬즙과 섞으면 '아마레또 사워'가 되는 명품",
+    "whereToBuy": "데일리샷, 이마트, 와인앤모어, 코스트코",
+    "globalExpertSource": "DailyShot 4.9/5 (559 리뷰)",
+    "globalExpertScore": "⭐ 세계 1위 이탈리아 아마레또",
+    "tasteDesc": "달콤하고 고소한 아몬드·살구씨, 체리와 바닐라, 은은한 허브 여운이 부드럽게 감돕니다.",
+    "sweet": "5/5",
+    "sour": "1/5",
+    "body": "3/5",
+    "scent": "5/5",
+    "foods": [
+      "티라미수",
+      "바닐라 젤라또",
+      "아몬드 비스코티"
+    ],
+    "keywords": [
+      "디사론노",
+      "아마레또",
+      "disaronno",
+      "amaretto"
+    ]
+  },
+  "kahlua": {
+    "name": "깔루아 커피 리큐르 (Kahlúa Coffee Liqueur)",
+    "imageUrl": "https://d1e2y5wc27crnp.cloudfront.net/media/core/product/thumbnail/dd5023c6-51c6-4707-9e44-125553efa478.webp",
+    "smartOrderPrice": "22,000원 ~ 29,800원 (700ml/1L)",
+    "smartOrderShop": "데일리샷 · 대형마트 · 편의점 · 코스트코",
+    "category": "멕시코 대표 아라비카 커피 리큐르 · 깔루아",
+    "origin": "멕시코 (베라크루즈)",
+    "abv": "16.0% ~ 20.0%",
+    "salesRank": "깔루아 밀크·에스프레소 마티니 필수 판매 1위",
+    "isLimited": false,
+    "localPrice": "해외 £15 ~ £20 / 데일리샷 1L 29,800원",
+    "marketPrice": "22,000원 ~ 31,000원",
+    "dutyOrResellPrice": "코스트코·마트·데일리샷 2만 원대",
+    "restaurantPrice": "바·카페 칵테일 잔당 9,000원 ~ 14,000원",
+    "trend": "100% 멕시코 아라비카 원두와 사탕수수 럼·바닐라를 블렌딩한 전 세계 판매 1위 커피 리큐르",
+    "whereToBuy": "전국 마트, 코스트코, 데일리샷, 편의점",
+    "globalExpertSource": "DailyShot 4.9/5 (247 리뷰)",
+    "globalExpertScore": "☕ 세계 1위 커피 리큐르",
+    "tasteDesc": "진한 에스프레소, 다크 초콜릿, 바닐라와 캐러멜이 달콤하고 부드럽게 어우러집니다.",
+    "sweet": "5/5",
+    "sour": "1/5",
+    "body": "4/5",
+    "scent": "5/5",
+    "foods": [
+      "브라우니",
+      "바닐라 아이스크림",
+      "티라미수"
+    ],
+    "keywords": [
+      "깔루아",
+      "칼루아",
+      "kahlua"
     ]
   }
 }
